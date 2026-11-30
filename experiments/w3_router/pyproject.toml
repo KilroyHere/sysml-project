@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "w3-agent-trace"
+version = "0.1.0"
+
+[project.entry-points."vllm.general_plugins"]
+w3_agent_trace = "w3trace.engine:register"
+
+[project.entry-points."vllm.stat_logger_plugins"]
+w3_agent_stats = "w3trace.stats:StepStats"
+
+[tool.setuptools]
+packages = ["w3trace"]

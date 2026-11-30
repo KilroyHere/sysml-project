@@ -1,0 +1,104 @@
+{
+  "original": {
+    "ts_ns": 1795986275965710315,
+    "mono_ns": 969633061007161,
+    "event": "experiment",
+    "run_id": "34225742a75448eabe7944c8186d1cdf",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 1
+  },
+  "preformat": {
+    "ts_ns": 1796000663135897161,
+    "mono_ns": 1004312006968912,
+    "event": "experiment",
+    "run_id": "e744ca72713e4abdba60753dcdea2b0e",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 1
+  }
+}

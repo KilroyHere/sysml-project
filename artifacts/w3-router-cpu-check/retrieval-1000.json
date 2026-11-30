@@ -1,0 +1,96 @@
+{
+  "private": {
+    "tasks": 1000,
+    "eligible_reference_tasks": 676,
+    "max_candidates": 106,
+    "profile_score_ms": {
+      "p50": 0.013806,
+      "p95": 0.016852
+    },
+    "max_score_difference": 1.0172869191471534e-07,
+    "policies": {
+      "recent": {
+        "exact_available": 293,
+        "exact_shown": 66,
+        "template_available": 528,
+        "template_shown": 244,
+        "lookup_ms": {
+          "p50": 0.061163999999999996,
+          "p95": 0.18106369999999963
+        },
+        "prompt_chars": {
+          "p50": 2855.0,
+          "p95": 4013.3499999999995
+        }
+      },
+      "relevant": {
+        "exact_available": 293,
+        "exact_shown": 274,
+        "template_available": 528,
+        "template_shown": 520,
+        "lookup_ms": {
+          "p50": 0.1237605,
+          "p95": 0.4004294499999998
+        },
+        "prompt_chars": {
+          "p50": 2778.0,
+          "p95": 4028.2
+        }
+      }
+    }
+  },
+  "shared": {
+    "tasks": 1000,
+    "eligible_reference_tasks": 676,
+    "max_candidates": 153,
+    "profile_score_ms": {
+      "p50": 0.013285,
+      "p95": 0.01645335
+    },
+    "max_score_difference": 1.0172869191471534e-07,
+    "policies": {
+      "recent": {
+        "exact_available": 372,
+        "exact_shown": 30,
+        "template_available": 597,
+        "template_shown": 126,
+        "lookup_ms": {
+          "p50": 0.098389,
+          "p95": 0.7825766
+        },
+        "prompt_chars": {
+          "p50": 2830.0,
+          "p95": 4039.0
+        }
+      },
+      "relevant": {
+        "exact_available": 372,
+        "exact_shown": 328,
+        "template_available": 597,
+        "template_shown": 578,
+        "lookup_ms": {
+          "p50": 0.23075099999999998,
+          "p95": 0.7756502499999999
+        },
+        "prompt_chars": {
+          "p50": 2863.0,
+          "p95": 4047.0
+        }
+      }
+    }
+  },
+  "questions_sha256": "8b8a6400e4562157b9971ba08e8557347a4643cb8825a8262534e83bd43a8d50",
+  "encoding_s_batched": 18.438649288960733,
+  "host": "login09",
+  "numpy": "2.3.5",
+  "full_catalog_ms": {
+    "256": {
+      "p50": 0.42197300000000004,
+      "p95": 0.43264600000000003
+    },
+    "1024": {
+      "p50": 1.584257,
+      "p95": 2.2029558999999996
+    }
+  }
+}

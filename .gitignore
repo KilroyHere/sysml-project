@@ -28,4 +28,9 @@ __pycache__/
 /output/
 /outputs/
 
+# Local render previews and duplicate transfer archives.
+/artifacts/w3-consolidated/qa/
+/artifacts/gold-62262467/export.tgz
+/artifacts/preformat-62262862/export.tgz
+
 # Keep experiment artifacts, including JSON, JSONL and logs, in Git.

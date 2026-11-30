@@ -1,0 +1,25 @@
+arm,metric,quartile,n,correct,accuracy,median_output,median_turns
+original,Accepted tokens,"(-0.001, 293.75]",225,76,33.78,280.0,2.0
+original,Accepted tokens,"(293.75, 460.5]",225,29,12.89,518.0,7.0
+original,Accepted tokens,"(460.5, 712.25]",225,7,3.11,732.0,11.0
+original,Accepted tokens,"(712.25, 14119.0]",225,4,1.78,1597.0,12.0
+original,Accepted fraction of output,"(0.435, 0.692]",225,40,17.78,596.0,6.0
+original,Accepted fraction of output,"(0.692, 0.775]",225,27,12.0,617.0,8.0
+original,Accepted fraction of output,"(0.775, 0.842]",224,24,10.71,665.5,9.0
+original,Accepted fraction of output,"(0.842, 1.01]",225,25,11.11,594.0,8.0
+original,Verification acceptance,"(0.286, 0.462]",225,38,16.89,561.0,6.0
+original,Verification acceptance,"(0.462, 0.545]",225,26,11.56,622.0,9.0
+original,Verification acceptance,"(0.545, 0.66]",224,26,11.61,661.5,8.5
+original,Verification acceptance,"(0.66, 0.993]",225,26,11.56,617.0,7.0
+gold,Accepted tokens,"(-0.001, 271.0]",227,80,35.24,273.0,2.0
+gold,Accepted tokens,"(271.0, 394.5]",223,49,21.97,446.0,6.0
+gold,Accepted tokens,"(394.5, 671.0]",225,35,15.56,652.0,8.0
+gold,Accepted tokens,"(671.0, 13423.0]",225,15,6.67,1570.0,11.0
+gold,Accepted fraction of output,"(0.414, 0.697]",225,41,18.22,552.0,5.0
+gold,Accepted fraction of output,"(0.697, 0.775]",226,44,19.47,573.5,7.0
+gold,Accepted fraction of output,"(0.775, 0.854]",223,53,23.77,515.0,7.0
+gold,Accepted fraction of output,"(0.854, 0.971]",225,41,18.22,497.0,7.0
+gold,Verification acceptance,"(0.148, 0.462]",225,40,17.78,533.0,6.0
+gold,Verification acceptance,"(0.462, 0.564]",225,48,21.33,571.0,7.0
+gold,Verification acceptance,"(0.564, 0.69]",224,47,20.98,491.5,7.0
+gold,Verification acceptance,"(0.69, 0.997]",225,44,19.56,533.0,7.0

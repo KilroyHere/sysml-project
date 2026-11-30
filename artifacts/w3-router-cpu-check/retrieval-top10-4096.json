@@ -1,0 +1,110 @@
+{
+  "private": {
+    "tasks": 1000,
+    "eligible_reference_tasks": 676,
+    "max_candidates": 106,
+    "profile_score_ms": {
+      "p50": 0.013355,
+      "p95": 0.0161965
+    },
+    "max_score_difference": 1.0172869191471534e-07,
+    "policies": {
+      "recent": {
+        "exact_available": 293,
+        "exact_shown": 102,
+        "template_available": 528,
+        "template_shown": 322,
+        "enough_candidates": 796,
+        "returned_k": 10,
+        "skipped_for_budget_calls": 858,
+        "lookup_ms": {
+          "p50": 0.1764845,
+          "p95": 0.7179571499999999
+        },
+        "prompt_chars": {
+          "p50": 3913.5,
+          "p95": 4083.0
+        }
+      },
+      "relevant": {
+        "exact_available": 293,
+        "exact_shown": 286,
+        "template_available": 528,
+        "template_shown": 521,
+        "enough_candidates": 796,
+        "returned_k": 28,
+        "skipped_for_budget_calls": 845,
+        "lookup_ms": {
+          "p50": 0.227269,
+          "p95": 0.8913361
+        },
+        "prompt_chars": {
+          "p50": 3914.5,
+          "p95": 4084.0
+        }
+      }
+    }
+  },
+  "shared": {
+    "tasks": 1000,
+    "eligible_reference_tasks": 676,
+    "max_candidates": 153,
+    "profile_score_ms": {
+      "p50": 0.013731,
+      "p95": 0.016591
+    },
+    "max_score_difference": 1.0172869191471534e-07,
+    "policies": {
+      "recent": {
+        "exact_available": 372,
+        "exact_shown": 45,
+        "template_available": 597,
+        "template_shown": 184,
+        "enough_candidates": 949,
+        "returned_k": 15,
+        "skipped_for_budget_calls": 968,
+        "lookup_ms": {
+          "p50": 0.424953,
+          "p95": 1.24230665
+        },
+        "prompt_chars": {
+          "p50": 3982.0,
+          "p95": 4088.0
+        }
+      },
+      "relevant": {
+        "exact_available": 372,
+        "exact_shown": 346,
+        "template_available": 597,
+        "template_shown": 581,
+        "enough_candidates": 949,
+        "returned_k": 33,
+        "skipped_for_budget_calls": 950,
+        "lookup_ms": {
+          "p50": 0.5451630000000001,
+          "p95": 1.5184455499999994
+        },
+        "prompt_chars": {
+          "p50": 3985.5,
+          "p95": 4086.05
+        }
+      }
+    }
+  },
+  "catalog_k": 10,
+  "catalog_chars": 4096,
+  "questions_sha256": "8b8a6400e4562157b9971ba08e8557347a4643cb8825a8262534e83bd43a8d50",
+  "encoding_s_batched": 18.438649288960733,
+  "host": "login09",
+  "numpy": "2.3.5",
+  "full_catalog_ms": {
+    "256": {
+      "p50": 0.4385735,
+      "p95": 0.47264855
+    },
+    "1024": {
+      "p50": 1.5146725,
+      "p95": 1.62282825
+    }
+  }
+}

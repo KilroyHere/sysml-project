@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "01-answers",
+    "title": "Final answers and accuracy",
+    "caption": "The median and tail use paired answered tasks. Deadline success and correctness include failures and cancellations."
+  },
+  {
+    "slug": "02-sql-cache",
+    "title": "SQL result caching",
+    "caption": "A completed cache hit and an in-flight coalescing event count separately. The execution panel includes uncached and bypassed agent SQL."
+  },
+  {
+    "slug": "03-suffix",
+    "title": "Suffix decoding",
+    "caption": "Coverage measures how often the proposer had a draft. Acceptance measures how often valid, verified draft tokens were retained."
+  },
+  {
+    "slug": "04-kv",
+    "title": "Prefix KV-cache reuse",
+    "caption": "Each arm kept an independent prefix KV cache on each GPU. Repeated input tokens across successive turns contribute to the denominator."
+  },
+  {
+    "slug": "05-context",
+    "title": "Context-aware SQL retrieval",
+    "caption": "The final panel links each reused source to the most recent catalog seen by the same task. Small denominators can make this rate volatile."
+  },
+  {
+    "slug": "06-tools",
+    "title": "Model turns and agent tool calls",
+    "caption": "The totals include tasks that failed. One tool request can issue multiple underlying SQL lookups."
+  },
+  {
+    "slug": "07-specialization",
+    "title": "How the four workers specialize",
+    "caption": "A larger within-minus-between gap indicates stronger separation of the questions actually served. NMI measures how predictive the worker assignment is of the W3 template."
+  },
+  {
+    "slug": "08-routing",
+    "title": "Routing and load balance",
+    "caption": "Preparation time compares the dispatch path the client actually waits for in each arm, including the baseline catalog embedding."
+  },
+  {
+    "slug": "09-dispatch",
+    "title": "Assignment decisions and retrieval overhead",
+    "caption": "The random arm encodes the question after assignment for SQL retrieval. Only the client preparation plots include that work in both arms."
+  },
+  {
+    "slug": "10-gpu",
+    "title": "GPU utilization and power",
+    "caption": "A bin covers 30 seconds of wall time. Device power is GPU-only. It excludes CPU encoding, DuckDB, and other node power."
+  },
+  {
+    "slug": "11-worker-assignments",
+    "title": "Assignments by worker",
+    "caption": "Worker labels follow the GPU process ID mapping within each arm. Both arms process the same 100 questions per cohort."
+  },
+  {
+    "slug": "12-worker-sql-cache",
+    "title": "SQL cache hits by worker",
+    "caption": "Each worker has a private SQL result cache. Sparse eligible SQL calls can produce large swings within a 100-question cohort."
+  },
+  {
+    "slug": "13-worker-suffix",
+    "title": "Suffix acceptance by worker",
+    "caption": "Each pair of lines compares the same worker index across the two arms. Per-worker rates pool draft tokens within each cohort."
+  },
+  {
+    "slug": "14-worker-kv",
+    "title": "Prefix KV-cache hits by worker",
+    "caption": "Prompt-token counts come from successful model replies recorded on the designated worker."
+  },
+  {
+    "slug": "15-worker-accuracy",
+    "title": "Execution accuracy by worker",
+    "caption": "Workers serve different questions across the two policies. These lines describe their assigned workloads."
+  },
+  {
+    "slug": "16-worker-gpu",
+    "title": "GPU compute utilization by worker",
+    "caption": "Each bin starts at the same elapsed time relative to the first task in its own run."
+  },
+  {
+    "slug": "17-template-mix",
+    "title": "Which queries went to each worker?",
+    "caption": "Percentages show where each template's questions were sent after warmup."
+  }
+]

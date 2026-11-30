@@ -1,0 +1,597 @@
+{
+  "window_size": 16,
+  "assignment_count": 64,
+  "unmatched_verification_events": 0,
+  "model_replies": 0,
+  "model_replies_without_engine_id": 0,
+  "engine_requests_joined": 0,
+  "workers_with_proposals": [],
+  "windows": [
+    {
+      "first": 1,
+      "last": 16,
+      "workers": [
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "t85": 1,
+            "h14": 1,
+            "t32": 1,
+            "h07": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "h19": 1,
+            "h03": 1,
+            "h14": 1,
+            "h04": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "h02": 1,
+            "h05": 1,
+            "t67": 1,
+            "h04": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "t19": 1,
+            "h08": 1,
+            "h05": 1,
+            "h06": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        }
+      ],
+      "routed_questions": {
+        "sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "mean_cosine_by_worker_pair": [
+          [
+            0.23291492149616508,
+            0.3079891378348051,
+            0.27932198024896093,
+            0.3650027350172927
+          ],
+          [
+            0.3079891378348051,
+            0.3688246318861425,
+            0.38822001889973146,
+            0.40101166178156666
+          ],
+          [
+            0.27932198024896093,
+            0.38822001889973146,
+            0.3754642156565547,
+            0.3937186402374101
+          ],
+          [
+            0.3650027350172927,
+            0.40101166178156666,
+            0.3937186402374101,
+            0.4315332434122738
+          ]
+        ],
+        "within": 0.35218425311278395,
+        "across": 0.3558773623366278,
+        "within_pairs": 24,
+        "across_pairs": 96
+      },
+      "routing_profiles_at_end": {
+        "sizes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_cosine_by_worker_pair": [
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "within": null,
+        "across": null,
+        "within_pairs": 0,
+        "across_pairs": 0
+      },
+      "router_ms_p50": 16.93,
+      "router_ms_p95": 92.836
+    },
+    {
+      "first": 17,
+      "last": 32,
+      "workers": [
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "t60": 1,
+            "t68": 1,
+            "t95": 1,
+            "t04": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "t67": 1,
+            "t15": 1,
+            "h02": 1,
+            "t53": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "t21": 1,
+            "t32": 1,
+            "t04": 1,
+            "t67": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "h01": 1,
+            "t96": 1,
+            "h18": 1,
+            "t78": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        }
+      ],
+      "routed_questions": {
+        "sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "mean_cosine_by_worker_pair": [
+          [
+            0.5596979123505197,
+            0.44269858111385374,
+            0.5136455319219841,
+            0.45552237975420795
+          ],
+          [
+            0.44269858111385374,
+            0.44779643413520503,
+            0.46503259000855196,
+            0.43219713788366704
+          ],
+          [
+            0.5136455319219841,
+            0.46503259000855196,
+            0.44876011409317723,
+            0.4548038626140877
+          ],
+          [
+            0.45552237975420795,
+            0.43219713788366704,
+            0.4548038626140877,
+            0.4023951483232023
+          ]
+        ],
+        "within": 0.46466240222552607,
+        "across": 0.4606500138827254,
+        "within_pairs": 24,
+        "across_pairs": 96
+      },
+      "routing_profiles_at_end": {
+        "sizes": [
+          8,
+          8,
+          4,
+          3
+        ],
+        "mean_cosine_by_worker_pair": [
+          [
+            0.5536986292656276,
+            0.45927511642498287,
+            0.40744019548260113,
+            0.32779601068126385
+          ],
+          [
+            0.45927511642498287,
+            0.5001726047515611,
+            0.37340788978822714,
+            0.33391928378961705
+          ],
+          [
+            0.40744019548260113,
+            0.37340788978822714,
+            0.5154549439329723,
+            0.292169546256599
+          ],
+          [
+            0.32779601068126385,
+            0.33391928378961705,
+            0.292169546256599,
+            0.5025162735407328
+          ]
+        ],
+        "within": 0.524748815949251,
+        "across": 0.39238270107577516,
+        "within_pairs": 65,
+        "across_pairs": 188
+      },
+      "router_ms_p50": 102.844,
+      "router_ms_p95": 232.69925
+    },
+    {
+      "first": 33,
+      "last": 48,
+      "workers": [
+        {
+          "raw": {
+            "assigned": 6,
+            "top_choice": 6
+          },
+          "templates": {
+            "t04": 1,
+            "t11": 1,
+            "h06": 1,
+            "h01": 2,
+            "h07": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 3,
+            "top_choice": 3
+          },
+          "templates": {
+            "t51": 1,
+            "t61": 1,
+            "h17": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "h21": 1,
+            "h18": 2,
+            "h13": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 3,
+            "top_choice": 3
+          },
+          "templates": {
+            "h08": 2,
+            "h02": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        }
+      ],
+      "routed_questions": {
+        "sizes": [
+          6,
+          3,
+          4,
+          3
+        ],
+        "mean_cosine_by_worker_pair": [
+          [
+            0.4467117177594861,
+            0.3753057349097001,
+            0.34569192162097123,
+            0.3635709166802882
+          ],
+          [
+            0.3753057349097001,
+            0.3387161190241783,
+            0.330487470940856,
+            0.3172879749432579
+          ],
+          [
+            0.34569192162097123,
+            0.330487470940856,
+            0.5789666843225072,
+            0.3301408698503989
+          ],
+          [
+            0.3635709166802882,
+            0.3172879749432579,
+            0.3301408698503989,
+            0.44862187488652455
+          ]
+        ],
+        "within": 0.46431443903923864,
+        "across": 0.3481668571129836,
+        "within_pairs": 27,
+        "across_pairs": 93
+      },
+      "routing_profiles_at_end": {
+        "sizes": [
+          14,
+          11,
+          8,
+          6
+        ],
+        "mean_cosine_by_worker_pair": [
+          [
+            0.5088772116063036,
+            0.4288312189460918,
+            0.3882076228800268,
+            0.3389295860693853
+          ],
+          [
+            0.4288312189460918,
+            0.45868075353076276,
+            0.3617411671983836,
+            0.3287954404389512
+          ],
+          [
+            0.3882076228800268,
+            0.3617411671983836,
+            0.5406291555309489,
+            0.32139290575524554
+          ],
+          [
+            0.3389295860693853,
+            0.3287954404389512,
+            0.32139290575524554,
+            0.5070470660688752
+          ]
+        ],
+        "within": 0.49882851876330836,
+        "across": 0.3749092897984961,
+        "within_pairs": 189,
+        "across_pairs": 552
+      },
+      "router_ms_p50": 18.933500000000002,
+      "router_ms_p95": 92.946
+    },
+    {
+      "first": 49,
+      "last": 64,
+      "workers": [
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "h10": 2,
+            "t78": 1,
+            "t48": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 4,
+            "top_choice": 4
+          },
+          "templates": {
+            "t53": 1,
+            "h14": 1,
+            "t64": 1,
+            "t15": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 6,
+            "top_choice": 6
+          },
+          "templates": {
+            "t38": 1,
+            "h18": 2,
+            "h22": 1,
+            "h12": 1,
+            "t94": 1
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        },
+        {
+          "raw": {
+            "assigned": 2,
+            "top_choice": 2
+          },
+          "templates": {
+            "h08": 2
+          },
+          "eligible_sql_hit_rate": null,
+          "coalescing_rate": null,
+          "kv_prompt_hit_fraction": null,
+          "suffix_acceptance": null
+        }
+      ],
+      "routed_questions": {
+        "sizes": [
+          4,
+          4,
+          6,
+          2
+        ],
+        "mean_cosine_by_worker_pair": [
+          [
+            0.5321323601997366,
+            0.3988061286841464,
+            0.3478669250124324,
+            0.2932001993498642
+          ],
+          [
+            0.3988061286841464,
+            0.39542493549402197,
+            0.33572167498519284,
+            0.31117331392522884
+          ],
+          [
+            0.3478669250124324,
+            0.33572167498519284,
+            0.37852186045102454,
+            0.2604144684012218
+          ],
+          [
+            0.2932001993498642,
+            0.31117331392522884,
+            0.2604144684012218,
+            0.5762423749653862
+          ]
+        ],
+        "within": 0.422121930567618,
+        "across": 0.33420637158592126,
+        "within_pairs": 28,
+        "across_pairs": 92
+      },
+      "routing_profiles_at_end": {
+        "sizes": [
+          18,
+          15,
+          14,
+          8
+        ],
+        "mean_cosine_by_worker_pair": [
+          [
+            0.5123489023840913,
+            0.4232429807325962,
+            0.37853482323428156,
+            0.3330721109951083
+          ],
+          [
+            0.4232429807325962,
+            0.45371063719338384,
+            0.3484617208158396,
+            0.32751484345672033
+          ],
+          [
+            0.37853482323428156,
+            0.3484617208158396,
+            0.4800034340439717,
+            0.297870461833741
+          ],
+          [
+            0.3330721109951083,
+            0.32751484345672033,
+            0.297870461833741,
+            0.5104633849103665
+          ]
+        ],
+        "within": 0.4880697247892916,
+        "across": 0.3641416954401148,
+        "within_pairs": 377,
+        "across_pairs": 1108
+      },
+      "router_ms_p50": 94.35249999999999,
+      "router_ms_p95": 223.83275
+    }
+  ]
+}
