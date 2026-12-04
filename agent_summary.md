@@ -8,7 +8,7 @@ All eleven completed arms replayed the first 1,000 questions from Aryan’s seed
 
 Each of four A100-40GB GPUs ran an independent Qwen3-8B vLLM worker capable of serving several tasks concurrently. An assignment pins the whole conversation to one worker. Workers have private prefix KV, suffix histories, SQL result caches and catalogs. The live agent has a 32,768-token context, a 1,024-token per-reply allowance and up to 15 assistant replies. Tools include schema inspection, table samples, SQL execution and retrieval of earlier SQL. A shared 32-worker CPU pool services tools and grading. Grading compares query results to the reference, so a different SQL spelling can earn full credit.
 
-Latency starts at scheduled task arrival and ends at final reply for tasks producing SQL. Accuracy uses all 1,000 submitted tasks. An unanswered task earns zero. Tool and GPU waits contribute to latency, and grading other tasks can contend for resources even though a task’s own subsequent grading time is outside its final-reply metric. The five-shot runs used a drain deadline. Their latency distributions exclude unfinished tasks.
+Latency runs from recorded arrival to final reply for tasks producing SQL. Accuracy counts all 1,000 submissions, including unanswered tasks as incorrect. A task’s grading time falls outside its latency, though grading competes with other tasks for CPU resources. The original four arms and the five-shot arms used a 180-second drain deadline. Unfinished tasks are absent from latency percentiles. All three-shot arms waited for completion.
 
 ## Results across runs
 
@@ -30,6 +30,24 @@ All latency columns are seconds. DB hit is completed result-cache hits divided b
 
 [Full precision metrics and cache counters](artifacts/w3-consolidated/all-methods.csv) · [Matched-task latency, TTFT and TPOT](artifacts/w3-repeat-and-fewshot/specialization/matched-latency.md)
 
+## Cache and decoding counters
+
+The following counters distinguish GPU prefix hits, verified suffix proposals and use of the CPU catalog. Prefix percentages weight tokens. Suffix acceptance uses valid proposed tokens as its denominator. Catalog use counts tasks with at least one catalog call. A catalog call may return relevant SQL even when no completed result-cache hit occurs.
+
+| Method | First-turn prefix hit | All-turn prefix hit | Suffix acceptance | Tasks calling catalog |
+|---|---:|---:|---:|---:|
+| Random assignment | 97.0% | 90.0% | 60.2% | 95.0% |
+| Semantic routing | 97.0% | 89.7% | 62.8% | 94.9% |
+| Semantic + gold seed (first 100) | 97.0% | 90.6% | 63.5% | 94.3% |
+| Semantic + CPU-preformatted cache | 97.0% | 92.3% | 63.5% | 94.5% |
+| 5-shot similarity order | 51.1% | 62.3% | 60.6% | 90.0% |
+| 5-shot canonical order | 57.3% | 65.9% | 58.9% | 88.9% |
+| 3-shot canonical control | 76.7% | 74.7% | 63.0% | 89.2% |
+| 3-shot frequency admission | 78.3% | 77.1% | 62.5% | 89.3% |
+| 3-shot admission + substitution | 83.7% | 80.7% | 62.8% | 89.7% |
+| 3-shot substitution + broad SQL cache and parsed keys (60 s) | 83.0% | 76.4% | 63.9% | 89.2% |
+| 3-shot substitution + broad SQL cache and parsed keys (90 s) | 81.9% | 79.0% | 63.7% | 89.3% |
+
 ## 1. Random assignment and semantic routing
 
 The random baseline already has private SQL reuse, context-aware retrieval, vLLM prefix caching and suffix decoding. This comparison tests the worker assignment decision. CPU MiniLM embeds each arriving question once. After a cold start, each worker’s profile tracks a rolling history of up to 64 examples. Because embeddings are normalized, dotting the incoming vector with the mean vector gives the mean of its cosine similarities to the history. Routing scores all four profiles and checks projected load with a 1.2× uniform-share target. The initial clustering uses distinct questions to give empty workers meaningful profiles.
@@ -50,7 +68,7 @@ Among the 918 questions answered in both runs, median latency fell from 24.84 to
 
 ## 3. Held-out demonstrations and prompt order
 
-The teacher bank contains 20 validated demonstrations drawn across the three databases (10 DS SF10, five H SF10 and five H SF100). Holdout identity is database tenant plus gold SQL. See the audit for overlap checks. The teachers used the SQL agent tools and each accepted answer was executed and verified. Prompt construction keeps the example question, recorded assistant messages, tool calls and final SQL. Long demonstration tool outputs are replaced by a truncation marker. The live system instructions, tool definitions and current schema appear once. Teacher traces served as demonstrations in these runs. No arm independently tested seeding the suffix tree with teacher tokens.
+The teacher bank contains 20 validated demonstrations drawn across the three databases (10 DS SF10, five H SF10 and five H SF100). Holdout identity is database tenant plus gold SQL. See the audit for overlap checks. The Codex CLI teachers used gpt-6.2-sol at high reasoning effort with the SQL agent tools and each accepted answer was executed and verified. Prompt construction keeps the example question, recorded assistant messages, tool calls and final SQL. Long demonstration tool outputs are replaced by a truncation marker. The live system instructions, tool definitions and current schema appear once. Teacher traces served as demonstrations in these runs. No arm independently tested seeding the suffix tree with teacher tokens.
 
 Five examples were retrieved from 20 by question similarity. Similarity order places the highest-ranked first. Canonical order sorts the same selected IDs by a fixed ordering to increase exact prefix reuse. The historical drain deadline canceled unfinished work three minutes after the last scheduled arrival. It canceled 342 tasks in similarity order and 274 in canonical order. Canonical order raised first-turn prefix hits from about 51% to 57% and correct answers from 194 to 209 by that deadline.
 
@@ -85,6 +103,8 @@ The final arm increased the agent SQL timeout from 60 to 90 s while retaining a 
 [Combined cached-SQL experiment](artifacts/w3-repeat-and-fewshot/62554329-combined-cache-results.json) · [60 vs. 90 seconds](artifacts/w3-repeat-and-fewshot/62560805-timeout90-results.json)
 
 ## Reproduction and data locations
+
+Download [the raw trace release](https://github.com/MadBonzz/sysml-project/releases/tag/w3-perlmutter-results-2026-12-04) for call-level, token-level and GPU analysis. Each zstd-compressed tar archive contains one run directory’s contents. Its name matches the run column of the metrics CSV. The [archive manifest](artifacts/w3-consolidated/raw-assets.json) lists the filename, byte length and SHA-256 in that order. The release includes the interrupted staging pilot as a separate archive.
 
 * The team copy on Perlmutter is `/global/cfs/cdirs/m4999/team19/shared/w3-router-pilot-1k`. Use `pilot-shared.jsonl` for the 1,000 questions with shared database paths. `pilot-original.jsonl` preserves the first 1,000 original records byte-for-byte. `SHA256SUMS` covers the published files. The three databases are under `tpch/` and `tpcds/`. The snapshots can be reused across arms without rebuilding.
 * Aryan’s original W3 bank, full streams and schemas are under `/global/cfs/cdirs/m4999/team19/ap2568/dbkv-data/w3/`. The reference full stream is `streams/w3_mix_s0.jsonl`, SHA-256 `88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490`. Historical launch checks use the full stream and select the first 1,000. The extracted pilot and path-rewritten pilot have different file hashes.

@@ -1,5 +1,7 @@
 # Reproduce the four W3 runs
 
+For historical runs, restore the corresponding [published runtime and per-arm settings](../../artifacts/w3-repeat-and-fewshot/published/README.md) before submission. This matters for the original plain-SELECT cache, the five-shot drain deadline, and the later admission and timeout arms. See [all eleven results](../../agent_summary.md).
+
 Each arm uses the same 1,000 W3 mixed-stream questions at 60 Poisson arrivals/minute. Each GPU job needs one Perlmutter node with four A100 40 GB GPUs. Random and semantic both use private SQL caches, live catalog retrieval, prefix caching and suffix decoding. Gold seed and CPU preformat each change the semantic arm separately.
 
 | Launcher variant | Published job | Change | Report |
@@ -41,7 +43,7 @@ For exact team-stream replay, use the original seed-0 stream and both schema bri
 ```bash
 export W3_DATA=/global/cfs/cdirs/m4999/team19/ap2568/dbkv-data/w3
 export W3_STREAM="$W3_DATA/streams/w3_mix_s0.jsonl"
-export W3_DB_ROOT="$SCRATCH/dbkv"
+export W3_DB_ROOT=/global/cfs/cdirs/m4999/team19/shared/w3-router-pilot-1k
 sha256sum "$W3_STREAM"
 ```
 

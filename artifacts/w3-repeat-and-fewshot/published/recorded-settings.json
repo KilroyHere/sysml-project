@@ -1,0 +1,630 @@
+{
+  "62253158": {
+    "ts_ns": 1795986276942061153,
+    "mono_ns": 999140441156261,
+    "event": "experiment",
+    "run_id": "0792b05fe9754476926fb0adfe97e59e",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "random",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 1
+  },
+  "62253159": {
+    "ts_ns": 1795986275965710315,
+    "mono_ns": 969633061007161,
+    "event": "experiment",
+    "run_id": "34225742a75448eabe7944c8186d1cdf",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 1
+  },
+  "62262467": {
+    "ts_ns": 1795999935180793676,
+    "mono_ns": 1010531618342024,
+    "event": "experiment",
+    "run_id": "44b14101e3f542e89cf1dc36d2f73109",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "gold_seed_count": 100,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 1
+  },
+  "62262862": {
+    "ts_ns": 1796000663135897161,
+    "mono_ns": 1004312006968912,
+    "event": "experiment",
+    "run_id": "e744ca72713e4abdba60753dcdea2b0e",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 1
+  },
+  "62262239": {
+    "ts_ns": 1795999733877734004,
+    "mono_ns": 890978339818192,
+    "event": "experiment",
+    "run_id": "2cefb0d534174ad2afbe71992c92ffb5",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "vram",
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 1
+  },
+  "62469189-truncated-similarity": {
+    "ts_ns": 1796269611420212608,
+    "mono_ns": 1290213064696016,
+    "event": "experiment",
+    "run_id": "bb2e032c28aa4e7ba3d11da59802d9d2",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 2
+  },
+  "62469189-truncated-canonical": {
+    "ts_ns": 1796271088177134008,
+    "mono_ns": 1291689821616203,
+    "event": "experiment",
+    "run_id": "6f9d61dcf3644d6fa715043d9730edf6",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": 180.0,
+    "db_workers": 32,
+    "seq": 2
+  },
+  "62475218-truncated-canonical": {
+    "ts_ns": 1796275962598363431,
+    "mono_ns": 31249039963559,
+    "event": "experiment",
+    "run_id": "23d76fc4fbe7479eb73d932adb2e6ae3",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": null,
+    "db_workers": 32,
+    "seq": 2
+  },
+  "62477400-truncated-canonical-admission": {
+    "ts_ns": 1796278669661144523,
+    "mono_ns": 1289312108676519,
+    "event": "experiment",
+    "run_id": "3b88d613f8bc4d539411cac6ca383a75",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": null,
+    "db_workers": 32,
+    "seq": 2
+  },
+  "62477400-truncated-canonical-substitute": {
+    "ts_ns": 1796280579716728735,
+    "mono_ns": 1291222164261090,
+    "event": "experiment",
+    "run_id": "d2a5b5ca5d5849d1a3bb1f8d4065a8b4",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": null,
+    "db_workers": 32,
+    "seq": 2
+  },
+  "62554329-truncated-canonical-substitute": {
+    "ts_ns": 1796342497335322139,
+    "mono_ns": 1323246513735694,
+    "event": "experiment",
+    "run_id": "79ade6df5265422c83c22d583a78ef4d",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": null,
+    "db_workers": 32,
+    "seq": 2
+  },
+  "62560805-truncated-canonical-substitute": {
+    "ts_ns": 1796346036297027815,
+    "mono_ns": 1368592260969982,
+    "event": "experiment",
+    "run_id": "71733954363e408d95c90dfc239c8e13",
+    "stream_sha256": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+    "model": "Qwen/Qwen3-8B",
+    "seed": 0,
+    "assignment_policy": "semantic",
+    "assignment_seed": 0,
+    "sql_cache_scope": "private",
+    "sql_cache_entries_total": 1024,
+    "agent_sql_timeout_s": 90,
+    "grading_sql_timeout_s": 60.0,
+    "awareness": "live",
+    "catalog_delivery": "tool",
+    "catalog_preformat": true,
+    "gold_seed_count": 0,
+    "comparison_job": "62253159",
+    "catalog_policy": "relevant",
+    "catalog_k": 10,
+    "catalog_chars": 32768,
+    "result_capture": "full",
+    "urls": [
+      "http://127.0.0.1:9120",
+      "http://127.0.0.1:9121",
+      "http://127.0.0.1:9122",
+      "http://127.0.0.1:9123"
+    ],
+    "agent_file_sha256": "5f284112b0340be3cb071dc9e3401189f25a3c4ebf41f6c3ccd9f769faa8835c",
+    "tools_sha256": "2a1af2cde03181495e6be1b9e64148c9d623035487dc8cd9fac41622455182aa",
+    "databases": [
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpcds/tpcds_sf10.duckdb",
+        "bytes": 3086495744,
+        "mtime_ns": 1795984489000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf10.duckdb",
+        "bytes": 2826711040,
+        "mtime_ns": 1795984485000000000
+      },
+      {
+        "path": "/pscratch/sd/s/sj945/dbkv/tpch/tpch_sf100.duckdb",
+        "bytes": 29009391616,
+        "mtime_ns": 1795985560000000000
+      }
+    ],
+    "rate": 60.0,
+    "n": 1000,
+    "warmup_s": 60,
+    "drain_s": null,
+    "db_workers": 32,
+    "seq": 2
+  }
+}

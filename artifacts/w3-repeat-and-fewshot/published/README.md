@@ -1,5 +1,19 @@
 # Replaying a published arm
 
+The [replay launcher](../../../experiments/w3_router/replay_published.sh) restores the recorded code, chooses the original settings for the supplied run ID, and starts four workers. Run setup from the [installation guide](../../../experiments/w3_router/REPRODUCE.md) first, setting `W3_MODEL_REVISION=b968826d9c46dd6066d109eabc6255188de91218` before downloading Qwen. Run the launcher **from the checkout** so it can find the bundled inputs. For example, on Perlmutter:
+
+```bash
+launcher="$PWD/experiments/w3_router/replay_published.sh"
+# Within a fresh four-GPU allocation, establish your own semantic reference.
+bash "$launcher" 62253159
+# In a subsequent allocation, substitute your semantic job ID here.
+read -r -p "Completed semantic job ID: " W3_COMPARISON_JOB
+export W3_COMPARISON_JOB
+bash "$launcher" 62560805-truncated-canonical-substitute
+```
+
+For a CPU-only check of snapshot extraction and model/agent identity, add `--prepare-only` after the run ID. For gold seeding, run the CPU gold-reference preparation from the guide using the same `W3_DB_ROOT` first. The helper redirects the hard-coded reference job ID used by three early launchers to your reference. The captured launchers themselves remain archived. [Recorded settings for each run](recorded-settings.json) give the model, database stamps, drain policy and other values actually logged.
+
 The archives named for each trace directory contain exactly the Python modules, launcher, package version lists and worker map captured there. Job 62262239 is the interrupted VRAM staging pilot. The full Slurm ID plus arm suffix matches the run column in the [metrics table](../../w3-consolidated/all-methods.csv). The two launch directories contain historical scripts with the original owner's scratch and node-local staging paths. Use these as provenance when moving to another account.
 
 1. Follow the [environment setup](../../../experiments/w3_router/REPRODUCE.md). Keep the stream at its full reference checksum and set `W3_DB_ROOT=/global/cfs/cdirs/m4999/team19/shared/w3-router-pilot-1k`. The shared files have the original sizes and modification times. Run the reference semantic arm in your own scratch for the follow-up comparison checks.
