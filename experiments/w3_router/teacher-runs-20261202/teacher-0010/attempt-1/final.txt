@@ -1,0 +1,23 @@
+```sql
+SELECT COUNT(DISTINCT ws.ws_order_number) AS order_count,
+       SUM(ws.ws_ext_ship_cost) AS total_shipping_cost,
+       SUM(ws.ws_net_profit) AS total_net_profit
+FROM web_sales AS ws
+JOIN date_dim AS ship_date ON ship_date.d_date_sk = ws.ws_ship_date_sk
+JOIN customer_address AS addr ON addr.ca_address_sk = ws.ws_ship_addr_sk
+JOIN web_site AS site ON site.web_site_sk = ws.ws_web_site_sk
+WHERE ship_date.d_date BETWEEN DATE '2000-04-06' AND DATE '2000-06-05'
+  AND addr.ca_state = 'WY'
+  AND site.web_company_name = 'anti'
+  AND EXISTS (
+      SELECT 1
+      FROM web_sales AS other
+      WHERE other.ws_order_number = ws.ws_order_number
+        AND other.ws_warehouse_sk <> ws.ws_warehouse_sk
+  )
+  AND EXISTS (
+      SELECT 1
+      FROM web_returns AS wr
+      WHERE wr.wr_order_number = ws.ws_order_number
+  );
+```

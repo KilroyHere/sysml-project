@@ -1,0 +1,51 @@
+```sql
+WITH line_sales AS (
+    SELECT cs_sold_date_sk AS sold_date_sk, cs_item_sk AS item_sk,
+           cs_quantity - COALESCE(cr_return_quantity, 0) AS net_units,
+           cs_ext_sales_price - COALESCE(cr_return_amount, 0) AS net_amount
+    FROM catalog_sales
+    LEFT JOIN catalog_returns
+      ON cr_order_number = cs_order_number AND cr_item_sk = cs_item_sk
+    UNION ALL
+    SELECT ss_sold_date_sk, ss_item_sk,
+           ss_quantity - COALESCE(sr_return_quantity, 0),
+           ss_ext_sales_price - COALESCE(sr_return_amt, 0)
+    FROM store_sales
+    LEFT JOIN store_returns
+      ON sr_ticket_number = ss_ticket_number AND sr_item_sk = ss_item_sk
+    UNION ALL
+    SELECT ws_sold_date_sk, ws_item_sk,
+           ws_quantity - COALESCE(wr_return_quantity, 0),
+           ws_ext_sales_price - COALESCE(wr_return_amt, 0)
+    FROM web_sales
+    LEFT JOIN web_returns
+      ON wr_order_number = ws_order_number AND wr_item_sk = ws_item_sk
+),
+annual AS (
+    SELECT d_year, i_brand_id AS brand_id, i_class_id AS class_id,
+           i_category_id AS category_id, i_manufact_id AS manufacturer_id,
+           SUM(net_units) AS net_units, SUM(net_amount) AS net_amount
+    FROM line_sales
+    JOIN date_dim ON d_date_sk = sold_date_sk
+    JOIN item ON i_item_sk = item_sk
+    WHERE d_year IN (1999, 2000) AND i_category = 'Men'
+    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id
+)
+SELECT prev.d_year AS previous_year, curr.d_year AS "year",
+       curr.brand_id, curr.class_id, curr.category_id, curr.manufacturer_id,
+       prev.net_units AS previous_net_units, curr.net_units AS current_net_units,
+       curr.net_units - prev.net_units AS unit_change,
+       curr.net_amount - prev.net_amount AS net_amount_change
+FROM annual AS curr
+JOIN annual AS prev
+  ON prev.d_year = curr.d_year - 1
+ AND prev.brand_id = curr.brand_id
+ AND prev.class_id = curr.class_id
+ AND prev.category_id = curr.category_id
+ AND prev.manufacturer_id = curr.manufacturer_id
+WHERE curr.d_year = 2000
+  AND prev.net_units > 0
+  AND curr.net_units * 10 < prev.net_units * 9
+ORDER BY unit_change, net_amount_change
+LIMIT 100;
+```

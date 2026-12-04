@@ -145,7 +145,8 @@ class TraceTests(unittest.TestCase):
         def call(task, worker, name):
             ctx = TURN.set(state(task, worker))
             try:
-                return tools.call(self.db, name, {"sql": sql} if name == "execute_sql" else {})[0]
+                statement = sql if task == "leader" else "SELECT id\nFROM items /* same rows */ ORDER BY id;"
+                return tools.call(self.db, name, {"sql": statement} if name == "execute_sql" else {})[0]
             finally:
                 TURN.reset(ctx)
 
@@ -175,6 +176,8 @@ class TraceTests(unittest.TestCase):
         records = list(events(self.trace.path))
         lookups = [e for e in records if e["event"] == "sql_lookup"]
         self.assertEqual([e["outcome"] for e in lookups], ["miss", "coalesced", "hit"])
+        self.assertEqual([e["matched_different_sql"] for e in lookups], [False, True, True])
+        self.assertEqual(catalog["sql"], sql)
         self.assertEqual(len({e["source"] for e in lookups}), 1)
         self.assertEqual(sum(len(e["rows"]) for e in records if e["event"] == "sql_rows"), 600)
         self.assertEqual(sum(e["event"] == "sql_end" for e in records), 1)

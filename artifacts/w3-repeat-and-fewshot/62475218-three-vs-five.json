@@ -1,0 +1,97 @@
+{
+  "five": {
+    "job": "62469189-truncated-canonical",
+    "drain_s": 180.0,
+    "distinct_sets": 282,
+    "all": {
+      "terminal": 1000,
+      "answered": 716,
+      "correct": 209,
+      "statuses": {
+        "answered": 716,
+        "no_sql": 6,
+        "exception": 3,
+        "llm_error:context": 1,
+        "drain_cancelled": 274
+      },
+      "median_answer_s": 86.363179394,
+      "mean_answer_s": 157.03744468190084,
+      "first_calls": 1000,
+      "first_prompt_tokens": 11878.609,
+      "first_uncached_tokens": 5069.297,
+      "first_hit_fraction": 0.5732415302162063
+    },
+    "common_window": {
+      "terminal": 726,
+      "answered": 716,
+      "correct": 209,
+      "statuses": {
+        "answered": 716,
+        "no_sql": 6,
+        "exception": 3,
+        "llm_error:context": 1
+      },
+      "median_answer_s": 86.363179394,
+      "mean_answer_s": 157.03744468190084,
+      "first_calls": 1000,
+      "first_prompt_tokens": 11878.609,
+      "first_uncached_tokens": 5069.297,
+      "first_hit_fraction": 0.5732415302162063
+    },
+    "matched": {
+      "latency": 85.442576096,
+      "ttft": 10.840673169353977,
+      "tpot": 33.20039041901533,
+      "correct": 209
+    }
+  },
+  "three": {
+    "job": "62475218-truncated-canonical",
+    "drain_s": null,
+    "distinct_sets": 172,
+    "all": {
+      "terminal": 1000,
+      "answered": 982,
+      "correct": 248,
+      "statuses": {
+        "answered": 982,
+        "no_sql": 12,
+        "exception": 6
+      },
+      "median_answer_s": 122.52334991800001,
+      "mean_answer_s": 222.2610492559338,
+      "first_calls": 1000,
+      "first_prompt_tokens": 8869.827,
+      "first_uncached_tokens": 2068.147,
+      "first_hit_fraction": 0.7668334455677659
+    },
+    "common_window": {
+      "terminal": 762,
+      "answered": 748,
+      "correct": 223,
+      "statuses": {
+        "answered": 748,
+        "no_sql": 9,
+        "exception": 5
+      },
+      "median_answer_s": 61.930840191,
+      "mean_answer_s": 119.82991698783155,
+      "first_calls": 1000,
+      "first_prompt_tokens": 8869.827,
+      "first_uncached_tokens": 2068.147,
+      "first_hit_fraction": 0.7668334455677659
+    },
+    "matched": {
+      "latency": 60.013496979,
+      "ttft": 0.25469951599734486,
+      "tpot": 12.37260505955159,
+      "correct": 214
+    }
+  },
+  "paired_answered": 707,
+  "common_window_accuracy_pairs": {
+    "both_correct": 164,
+    "only_five_correct": 45,
+    "only_three_correct": 59
+  }
+}

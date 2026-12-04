@@ -13,6 +13,11 @@ The [complete report](../../artifacts/w3-consolidated/W3%20SQL%20agent%20experim
 
 ## Install on a Perlmutter login node
 
+The W3 driver defaults to 90 seconds for model-issued `execute_sql` calls. Set
+`W3_AGENT_SQL_TIMEOUT_S=60` to reproduce the earlier 60-second agent budget.
+Grading keeps the frozen agent's 60-second budget. The experiment header records
+both budgets, and each SQL lookup records its applicable timeout.
+
 From the root of this checkout, deploy the code to your own scratch. The upstream frozen agent is fetched by Git revision. The setup needs network access for GitHub, Python packages and Hugging Face model files; compute jobs use the staged files offline.
 
 ```bash

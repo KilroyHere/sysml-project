@@ -1,0 +1,419 @@
+[
+  {
+    "fraction": 0.1,
+    "gap": null,
+    "first500": {
+      "tasks": 500,
+      "exact": 84
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 130
+    }
+  },
+  {
+    "fraction": 0.1,
+    "gap": 0,
+    "first500": {
+      "tasks": 500,
+      "exact": 84
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 130
+    }
+  },
+  {
+    "fraction": 0.1,
+    "gap": 0.005,
+    "first500": {
+      "tasks": 500,
+      "exact": 84,
+      "substituted": 14,
+      "sum_gap": 0.03190661470095317
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 130,
+      "substituted": 9,
+      "sum_gap": 0.021769235531489056
+    }
+  },
+  {
+    "fraction": 0.1,
+    "gap": 0.01,
+    "first500": {
+      "tasks": 500,
+      "exact": 84,
+      "substituted": 28,
+      "sum_gap": 0.13932987054189044
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 130,
+      "substituted": 24,
+      "sum_gap": 0.1257914106051127
+    }
+  },
+  {
+    "fraction": 0.1,
+    "gap": 0.01,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 84,
+      "substituted": 13,
+      "sum_gap": 0.055779854456583663
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 130,
+      "substituted": 22,
+      "sum_gap": 0.11178268988927206
+    }
+  },
+  {
+    "fraction": 0.1,
+    "gap": 0.02,
+    "first500": {
+      "tasks": 500,
+      "exact": 83,
+      "substituted": 42,
+      "sum_gap": 0.3281001746654511
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 130,
+      "substituted": 57,
+      "sum_gap": 0.5922979116439818
+    }
+  },
+  {
+    "fraction": 0.1,
+    "gap": 0.02,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 84,
+      "substituted": 20,
+      "sum_gap": 0.15086954832077026
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 130,
+      "substituted": 38,
+      "sum_gap": 0.33412454525629676
+    }
+  },
+  {
+    "fraction": 0.1,
+    "gap": 0.04,
+    "first500": {
+      "tasks": 500,
+      "exact": 83,
+      "substituted": 65,
+      "sum_gap": 0.9665638407071434
+    },
+    "last500": {
+      "tasks": 500,
+      "substituted": 86,
+      "sum_gap": 1.4209286967913313,
+      "exact": 130
+    }
+  },
+  {
+    "fraction": 0.1,
+    "gap": 0.04,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 84,
+      "substituted": 27,
+      "sum_gap": 0.3614708880583445
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 130,
+      "substituted": 52,
+      "sum_gap": 0.7333082457383473
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": null,
+    "first500": {
+      "tasks": 500,
+      "exact": 144
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 193
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": 0,
+    "first500": {
+      "tasks": 500,
+      "exact": 144
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 193
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": 0.005,
+    "first500": {
+      "tasks": 500,
+      "exact": 145,
+      "substituted": 21,
+      "sum_gap": 0.04946521917978923
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 195,
+      "substituted": 32,
+      "sum_gap": 0.07715363303820293
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": 0.01,
+    "first500": {
+      "tasks": 500,
+      "exact": 145,
+      "substituted": 31,
+      "sum_gap": 0.11928910017013548
+    },
+    "last500": {
+      "tasks": 500,
+      "substituted": 67,
+      "sum_gap": 0.33401088913281757,
+      "exact": 195
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": 0.01,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 144,
+      "substituted": 10,
+      "sum_gap": 0.03968321283658346
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 193,
+      "substituted": 39,
+      "sum_gap": 0.17981494466463724
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": 0.02,
+    "first500": {
+      "tasks": 500,
+      "exact": 144,
+      "substituted": 58,
+      "sum_gap": 0.49834441145261116
+    },
+    "last500": {
+      "tasks": 500,
+      "substituted": 112,
+      "sum_gap": 0.9814023673534397,
+      "exact": 195
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": 0.02,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 144,
+      "substituted": 16,
+      "sum_gap": 0.1203371783097585
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 193,
+      "substituted": 63,
+      "sum_gap": 0.5435499946276346
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": 0.04,
+    "first500": {
+      "tasks": 500,
+      "exact": 144,
+      "substituted": 84,
+      "sum_gap": 1.1290941238403323
+    },
+    "last500": {
+      "tasks": 500,
+      "substituted": 150,
+      "sum_gap": 2.0284017523129783,
+      "exact": 195
+    }
+  },
+  {
+    "fraction": 0.2,
+    "gap": 0.04,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 144,
+      "substituted": 23,
+      "sum_gap": 0.31632448236147565
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 193,
+      "substituted": 82,
+      "sum_gap": 1.0858742396036782
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": null,
+    "first500": {
+      "tasks": 500,
+      "exact": 164
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 253
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": 0,
+    "first500": {
+      "tasks": 500,
+      "exact": 164
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 253
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": 0.005,
+    "first500": {
+      "tasks": 500,
+      "exact": 165,
+      "substituted": 26,
+      "sum_gap": 0.058177083730697625
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 253,
+      "substituted": 32,
+      "sum_gap": 0.08318410317103066
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": 0.01,
+    "first500": {
+      "tasks": 500,
+      "exact": 164,
+      "substituted": 44,
+      "sum_gap": 0.19059860706329346
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 253,
+      "substituted": 70,
+      "sum_gap": 0.3625969489415486
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": 0.01,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 164,
+      "substituted": 21,
+      "sum_gap": 0.08958923816680907
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 253,
+      "substituted": 43,
+      "sum_gap": 0.21099489927291867
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": 0.02,
+    "first500": {
+      "tasks": 500,
+      "exact": 162,
+      "substituted": 77,
+      "sum_gap": 0.650042881568273
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 253,
+      "substituted": 100,
+      "sum_gap": 0.8070610165596012
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": 0.02,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 164,
+      "substituted": 31,
+      "sum_gap": 0.22072542707125348
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 253,
+      "substituted": 57,
+      "sum_gap": 0.43696302175521845
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": 0.04,
+    "first500": {
+      "tasks": 500,
+      "exact": 161,
+      "substituted": 111,
+      "sum_gap": 1.6091697116692856
+    },
+    "last500": {
+      "tasks": 500,
+      "substituted": 130,
+      "sum_gap": 1.6195562084515882,
+      "exact": 253
+    }
+  },
+  {
+    "fraction": 0.3,
+    "gap": 0.04,
+    "anchor_cosine": 0.65,
+    "first500": {
+      "tasks": 500,
+      "exact": 164,
+      "substituted": 41,
+      "sum_gap": 0.4890507558981578
+    },
+    "last500": {
+      "tasks": 500,
+      "exact": 253,
+      "substituted": 72,
+      "sum_gap": 0.8407468994458517
+    }
+  }
+]

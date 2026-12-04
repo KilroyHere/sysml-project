@@ -1,0 +1,57 @@
+<|im_start|>user
+all_sales = UNION of catalog, store and web sales for i_category = 'Men' with sales_cnt = quantity - coalesce(return quantity, 0) and sales_amt = ext_sales_price - coalesce(return amount, 0), summed by d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id. Self-join 2000 to 1999 on the four ids where curr sales_cnt / prev sales_cnt < 0.9; output prev_year, year_, ids, prev_yr_cnt, curr_yr_cnt, sales_cnt_diff, sales_amt_diff ordered by sales_cnt_diff, sales_amt_diff; limit 100.<|im_end|>
+<|im_start|>assistant
+```sql
+WITH net_sales AS (
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           cs.cs_quantity - COALESCE(cr.cr_return_quantity, 0) AS sales_cnt,
+           cs.cs_ext_sales_price - COALESCE(cr.cr_return_amount, 0) AS sales_amt
+    FROM catalog_sales AS cs
+    JOIN date_dim AS d ON d.d_date_sk = cs.cs_sold_date_sk
+    JOIN item AS i ON i.i_item_sk = cs.cs_item_sk
+    LEFT JOIN catalog_returns AS cr
+        ON cr.cr_order_number = cs.cs_order_number AND cr.cr_item_sk = cs.cs_item_sk
+    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)
+
+    UNION
+
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           ss.ss_quantity - COALESCE(sr.sr_return_quantity, 0),
+           ss.ss_ext_sales_price - COALESCE(sr.sr_return_amt, 0)
+    FROM store_sales AS ss
+    JOIN date_dim AS d ON d.d_date_sk = ss.ss_sold_date_sk
+    JOIN item AS i ON i.i_item_sk = ss.ss_item_sk
+    LEFT JOIN store_returns AS sr
+        ON sr.sr_ticket_number = ss.ss_ticket_number AND sr.sr_item_sk = ss.ss_item_sk
+    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)
+
+    UNION
+
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           ws.ws_quantity - COALESCE(wr.wr_return_quantity, 0),
+           ws.ws_ext_sales_price - COALESCE(wr.wr_return_amt, 0)
+    FROM web_sales AS ws
+    JOIN date_dim AS d ON d.d_date_sk = ws.ws_sold_date_sk
+    JOIN item AS i ON i.i_item_sk = ws.ws_item_sk
+    LEFT JOIN web_returns AS wr
+        ON wr.wr_order_number = ws.ws_order_number AND wr.wr_item_sk = ws.ws_item_sk
+    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)
+),
+all_sales AS (
+    SELECT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id,
+           SUM(sales_cnt) AS sales_cnt, SUM(sales_amt) AS sales_amt
+    FROM net_sales
+    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id
+)
+SELECT p.d_year AS prev_year, c.d_year AS year_,
+       c.i_brand_id, c.i_class_id, c.i_category_id, c.i_manufact_id,
+       p.sales_cnt AS prev_yr_cnt, c.sales_cnt AS curr_yr_cnt,
+       c.sales_cnt - p.sales_cnt AS sales_cnt_diff,
+       c.sales_amt - p.sales_amt AS sales_amt_diff
+FROM all_sales AS c
+JOIN all_sales AS p USING (i_brand_id, i_class_id, i_category_id, i_manufact_id)
+WHERE c.d_year = 2000 AND p.d_year = 1999
+  AND c.sales_cnt / NULLIF(p.sales_cnt, 0) < 0.9
+ORDER BY sales_cnt_diff, sales_amt_diff
+LIMIT 100;
+```<|im_end|>

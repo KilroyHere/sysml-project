@@ -1,0 +1,257 @@
+[
+  {
+    "role": "user",
+    "content": "all_sales = UNION of catalog, store and web sales for i_category = 'Men' with sales_cnt = quantity - coalesce(return quantity, 0) and sales_amt = ext_sales_price - coalesce(return amount, 0), summed by d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id. Self-join 2000 to 1999 on the four ids where curr sales_cnt / prev sales_cnt < 0.9; output prev_year, year_, ids, prev_yr_cnt, curr_yr_cnt, sales_cnt_diff, sales_amt_diff ordered by sales_cnt_diff, sales_amt_diff; limit 100."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_1",
+        "type": "function",
+        "function": {
+          "name": "describe_table",
+          "arguments": "{\"table\": \"catalog_sales\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_1",
+    "content": "cs_sold_date_sk BIGINT\ncs_sold_time_sk BIGINT\ncs_ship_date_sk BIGINT\ncs_bill_customer_sk BIGINT\ncs_bill_cdemo_sk BIGINT\ncs_bill_hdemo_sk BIGINT\ncs_bill_addr_sk BIGINT\ncs_ship_customer_sk BIGINT\ncs_ship_cdemo_sk BIGINT\ncs_ship_hdemo_sk BIGINT\ncs_ship_addr_sk BIGINT\ncs_call_center_sk BIGINT\ncs_catalog_page_sk BIGINT\ncs_ship_mode_sk BIGINT\ncs_warehouse_sk BIGINT\ncs_item_sk BIGINT\ncs_promo_sk BIGINT\ncs_order_number BIGINT\ncs_quantity BIGINT\ncs_wholesale_cost DECIMAL(7,2)\ncs_list_price DECIMAL(7,2)\ncs_sales_price DECIMAL(7,2)\ncs_ext_discount_amt DECIMAL(7,2)\ncs_ext_sales_price DECIMAL(7,2)\ncs_ext_wholesale_cost DECIMAL(7,2)\ncs_ext_list_price DECIMAL(7,2)\ncs_ext_tax DECIMAL(7,2)\ncs_coupon_amt DECIMAL(7,2)\ncs_ext_ship_cost DECIMAL(7,2)\ncs_net_paid DECIMAL(7,2)\ncs_net_paid_inc_tax DECIMAL(7,2)\ncs_net_paid_inc_ship DECIMAL(7,2)\ncs_net_paid_inc_ship_tax DECIMAL(7,2)\ncs_net_profit DECIMAL(7,2)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_0",
+        "type": "function",
+        "function": {
+          "name": "describe_table",
+          "arguments": "{\"table\": \"web_sales\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_0",
+    "content": "ws_sold_date_sk BIGINT\nws_sold_time_sk BIGINT\nws_ship_date_sk BIGINT\nws_item_sk BIGINT\nws_bill_customer_sk BIGINT\nws_bill_cdemo_sk BIGINT\nws_bill_hdemo_sk BIGINT\nws_bill_addr_sk BIGINT\nws_ship_customer_sk BIGINT\nws_ship_cdemo_sk BIGINT\nws_ship_hdemo_sk BIGINT\nws_ship_addr_sk BIGINT\nws_web_page_sk BIGINT\nws_web_site_sk BIGINT\nws_ship_mode_sk BIGINT\nws_warehouse_sk BIGINT\nws_promo_sk BIGINT\nws_order_number BIGINT\nws_quantity BIGINT\nws_wholesale_cost DECIMAL(7,2)\nws_list_price DECIMAL(7,2)\nws_sales_price DECIMAL(7,2)\nws_ext_discount_amt DECIMAL(7,2)\nws_ext_sales_price DECIMAL(7,2)\nws_ext_wholesale_cost DECIMAL(7,2)\nws_ext_list_price DECIMAL(7,2)\nws_ext_tax DECIMAL(7,2)\nws_coupon_amt DECIMAL(7,2)\nws_ext_ship_cost DECIMAL(7,2)\nws_net_paid DECIMAL(7,2)\nws_net_paid_inc_tax DECIMAL(7,2)\nws_net_paid_inc_ship DECIMAL(7,2)\nws_net_paid_inc_ship_tax DECIMAL(7,2)\nws_net_profit DECIMAL(7,2)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_6",
+        "type": "function",
+        "function": {
+          "name": "describe_table",
+          "arguments": "{\"table\": \"web_returns\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_6",
+    "content": "wr_returned_date_sk BIGINT\nwr_returned_time_sk BIGINT\nwr_item_sk BIGINT\nwr_refunded_customer_sk BIGINT\nwr_refunded_cdemo_sk BIGINT\nwr_refunded_hdemo_sk BIGINT\nwr_refunded_addr_sk BIGINT\nwr_returning_customer_sk BIGINT\nwr_returning_cdemo_sk BIGINT\nwr_returning_hdemo_sk BIGINT\nwr_returning_addr_sk BIGINT\nwr_web_page_sk BIGINT\nwr_reason_sk BIGINT\nwr_order_number BIGINT\nwr_return_quantity BIGINT\nwr_return_amt DECIMAL(7,2)\nwr_return_tax DECIMAL(7,2)\nwr_return_amt_inc_tax DECIMAL(7,2)\nwr_fee DECIMAL(7,2)\nwr_return_ship_cost DECIMAL(7,2)\nwr_refunded_cash DECIMAL(7,2)\nwr_reversed_charge DECIMAL(7,2)\nwr_account_credit DECIMAL(7,2)\nwr_net_loss DECIMAL(7,2)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_2",
+        "type": "function",
+        "function": {
+          "name": "describe_table",
+          "arguments": "{\"table\": \"date_dim\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_2",
+    "content": "d_date_sk BIGINT\nd_date_id VARCHAR\nd_date DATE\nd_month_seq BIGINT\nd_week_seq BIGINT\nd_quarter_seq BIGINT\nd_year BIGINT\nd_dow BIGINT\nd_moy BIGINT\nd_dom BIGINT\nd_qoy BIGINT\nd_fy_year BIGINT\nd_fy_quarter_seq BIGINT\nd_fy_week_seq BIGINT\nd_day_name VARCHAR\nd_quarter_name VARCHAR\nd_holiday VARCHAR\nd_weekend VARCHAR\nd_following_holiday VARCHAR\nd_first_dom BIGINT\nd_last_dom BIGINT\nd_same_day_ly BIGINT\nd_same_day_lq BIGINT\nd_current_day VARCHAR\nd_current_week VARCHAR\nd_current_month VARCHAR\nd_current_quarter VARCHAR\nd_current_year VARCHAR"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_3",
+        "type": "function",
+        "function": {
+          "name": "describe_table",
+          "arguments": "{\"table\": \"store_returns\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_3",
+    "content": "sr_returned_date_sk BIGINT\nsr_return_time_sk BIGINT\nsr_item_sk BIGINT\nsr_customer_sk BIGINT\nsr_cdemo_sk BIGINT\nsr_hdemo_sk BIGINT\nsr_addr_sk BIGINT\nsr_store_sk BIGINT\nsr_reason_sk BIGINT\nsr_ticket_number BIGINT\nsr_return_quantity BIGINT\nsr_return_amt DECIMAL(7,2)\nsr_return_tax DECIMAL(7,2)\nsr_return_amt_inc_tax DECIMAL(7,2)\nsr_fee DECIMAL(7,2)\nsr_return_ship_cost DECIMAL(7,2)\nsr_refunded_cash DECIMAL(7,2)\nsr_reversed_charge DECIMAL(7,2)\nsr_store_credit DECIMAL(7,2)\nsr_net_loss DECIMAL(7,2)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_5",
+        "type": "function",
+        "function": {
+          "name": "describe_table",
+          "arguments": "{\"table\": \"item\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_5",
+    "content": "i_item_sk BIGINT\ni_item_id VARCHAR\ni_rec_start_date DATE\ni_rec_end_date DATE\ni_item_desc VARCHAR\ni_current_price DECIMAL(7,2)\ni_wholesale_cost DECIMAL(7,2)\ni_brand_id BIGINT\ni_brand VARCHAR\ni_class_id BIGINT\ni_class VARCHAR\ni_category_id BIGINT\ni_category VARCHAR\ni_manufact_id BIGINT\ni_manufact VARCHAR\ni_size VARCHAR\ni_formulation VARCHAR\ni_color VARCHAR\ni_units VARCHAR\ni_container VARCHAR\ni_manager_id BIGINT\ni_product_name VARCHAR"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_4",
+        "type": "function",
+        "function": {
+          "name": "describe_table",
+          "arguments": "{\"table\": \"catalog_returns\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_4",
+    "content": "cr_returned_date_sk BIGINT\ncr_returned_time_sk BIGINT\ncr_item_sk BIGINT\ncr_refunded_customer_sk BIGINT\ncr_refunded_cdemo_sk BIGINT\ncr_refunded_hdemo_sk BIGINT\ncr_refunded_addr_sk BIGINT\ncr_returning_customer_sk BIGINT\ncr_returning_cdemo_sk BIGINT\ncr_returning_hdemo_sk BIGINT\ncr_returning_addr_sk BIGINT\ncr_call_center_sk BIGINT\ncr_catalog_page_sk BIGINT\ncr_ship_mode_sk BIGINT\ncr_warehouse_sk BIGINT\ncr_reason_sk BIGINT\ncr_order_number BIGINT\ncr_return_quantity BIGINT\ncr_return_amount DECIMAL(7,2)\ncr_return_tax DECIMAL(7,2)\ncr_return_amt_inc_tax DECIMAL(7,2)\ncr_fee DECIMAL(7,2)\ncr_return_ship_cost DECIMAL(7,2)\ncr_refunded_cash DECIMAL(7,2)\ncr_reversed_charge DECIMAL(7,2)\ncr_store_credit DECIMAL(7,2)\ncr_net_loss DECIMAL(7,2)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_7",
+        "type": "function",
+        "function": {
+          "name": "describe_table",
+          "arguments": "{\"table\": \"store_sales\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_7",
+    "content": "ss_sold_date_sk BIGINT\nss_sold_time_sk BIGINT\nss_item_sk BIGINT\nss_customer_sk BIGINT\nss_cdemo_sk BIGINT\nss_hdemo_sk BIGINT\nss_addr_sk BIGINT\nss_store_sk BIGINT\nss_promo_sk BIGINT\nss_ticket_number BIGINT\nss_quantity BIGINT\nss_wholesale_cost DECIMAL(7,2)\nss_list_price DECIMAL(7,2)\nss_sales_price DECIMAL(7,2)\nss_ext_discount_amt DECIMAL(7,2)\nss_ext_sales_price DECIMAL(7,2)\nss_ext_wholesale_cost DECIMAL(7,2)\nss_ext_list_price DECIMAL(7,2)\nss_ext_tax DECIMAL(7,2)\nss_coupon_amt DECIMAL(7,2)\nss_net_paid DECIMAL(7,2)\nss_net_paid_inc_tax DECIMAL(7,2)\nss_net_profit DECIMAL(7,2)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_8",
+        "type": "function",
+        "function": {
+          "name": "cached_queries",
+          "arguments": "{\"terms\": [\"all_sales\", \"sales_cnt_diff\", \"sales_amt_diff\", \"prev_yr_cnt\", \"Men\", \"1999\", \"2000\"]}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_8",
+    "content": "(no matching catalog entries yet)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_9",
+        "type": "function",
+        "function": {
+          "name": "cached_queries",
+          "arguments": "{}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_9",
+    "content": "(no matching catalog entries yet)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_10",
+        "type": "function",
+        "function": {
+          "name": "execute_sql",
+          "arguments": "{\"sql\": \"WITH net_sales AS (\\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\\n           cs.cs_quantity - COALESCE(cr.cr_return_quantity, 0) AS sales_cnt,\\n           cs.cs_ext_sales_price - COALESCE(cr.cr_return_amount, 0) AS sales_amt\\n    FROM catalog_sales AS cs\\n    JOIN date_dim AS d ON d.d_date_sk = cs.cs_sold_date_sk\\n    JOIN item AS i ON i.i_item_sk = cs.cs_item_sk\\n    LEFT JOIN catalog_returns AS cr\\n        ON cr.cr_order_number = cs.cs_order_number AND cr.cr_item_sk = cs.cs_item_sk\\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\\n\\n    UNION\\n\\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\\n           ss.ss_quantity - COALESCE(sr.sr_return_quantity, 0),\\n           ss.ss_ext_sales_price - COALESCE(sr.sr_return_amt, 0)\\n    FROM store_sales AS ss\\n    JOIN date_dim AS d ON d.d_date_sk = ss.ss_sold_date_sk\\n    JOIN item AS i ON i.i_item_sk = ss.ss_item_sk\\n    LEFT JOIN store_returns AS sr\\n        ON sr.sr_ticket_number = ss.ss_ticket_number AND sr.sr_item_sk = ss.ss_item_sk\\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\\n\\n    UNION\\n\\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\\n           ws.ws_quantity - COALESCE(wr.wr_return_quantity, 0),\\n           ws.ws_ext_sales_price - COALESCE(wr.wr_return_amt, 0)\\n    FROM web_sales AS ws\\n    JOIN date_dim AS d ON d.d_date_sk = ws.ws_sold_date_sk\\n    JOIN item AS i ON i.i_item_sk = ws.ws_item_sk\\n    LEFT JOIN web_returns AS wr\\n        ON wr.wr_order_number = ws.ws_order_number AND wr.wr_item_sk = ws.ws_item_sk\\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\\n),\\nall_sales AS (\\n    SELECT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id,\\n           SUM(sales_cnt) AS sales_cnt, SUM(sales_amt) AS sales_amt\\n    FROM net_sales\\n    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id\\n)\\nSELECT p.d_year AS prev_year, c.d_year AS year_,\\n       c.i_brand_id, c.i_class_id, c.i_category_id, c.i_manufact_id,\\n       p.sales_cnt AS prev_yr_cnt, c.sales_cnt AS curr_yr_cnt,\\n       c.sales_cnt - p.sales_cnt AS sales_cnt_diff,\\n       c.sales_amt - p.sales_amt AS sales_amt_diff\\nFROM all_sales AS c\\nJOIN all_sales AS p USING (i_brand_id, i_class_id, i_category_id, i_manufact_id)\\nWHERE c.d_year = 2000 AND p.d_year = 1999\\n  AND c.sales_cnt / NULLIF(p.sales_cnt, 0) < 0.9\\nORDER BY sales_cnt_diff, sales_amt_diff\\nLIMIT 100;\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_10",
+    "content": "prev_year | year_ | i_brand_id | i_class_id | i_category_id | i_manufact_id | prev_yr_cnt | curr_yr_cnt | sales_cnt_diff | sales_amt_diff\n1999 | 2000 | 2004001 | 4 | 2 | 112 | 47610 | 9529 | -38081 | -1715949.85\n1999 | 2000 | 2001001 | 1 | 2 | 343 | 37736 | 20 | -37716 | -1606242.37\n1999 | 2000 | 2003001 | 3 | 2 | 166 | 46038 | 8457 | -37581 | -1504084.65\n1999 | 2000 | 2003001 | 3 | 2 | 2 | 37457 | 222 | -37235 | -1549150.91\n1999 | 2000 | 2001001 | 1 | 2 | 211 | 36944 | 61 | -36883 | -1437684.75\n1999 | 2000 | 2003001 | 3 | 2 | 78 | 36745 | 206 | -36539 | -1558311.97\n1999 | 2000 | 2003001 | 3 | 2 | 246 | 54086 | 17875 | -36211 | -1824644.36\n1999 | 2000 | 2003001 | 3 | 2 | 120 | 53844 | 17853 | -35991 | -1591349.56\n1999 | 2000 | 2001001 | 1 | 2 | 139 | 44912 | 10118 | -34794 | -1400518.28\n1999 | 2000 | 2002001 | 2 | 2 | 71 | 44342 | 10739 | -33603 | -1549116.83\n1999 | 2000 | 2003001 | 3 | 2 | 130 | 41516 | 9831 | -31685 | -1441962.83\n1999 | 2000 | 2002001 | 2 | 2 | 41 | 47675 | 16336 | -31339 | -1258750.62\n1999 | 2000 | 2004001 | 4 | 2 | 87 | 47868 | 17121 | -30747 | -1422822.82\n1999 | 2000 | 2001001 | 1 | 2 | 822 | 30383 | 50 | -30333 | -1241571.63\n1999 | 2000 | 2003001 | 3 | 2 | 260 | 38919 | 9069 | -29850 | -1373292.61\n1999 | 2000 | 2002001 | 2 | 2 | 140 | 48408 | 18709 | -29699 | -1218421.38\n1999 | 2000 | 2004001 | 4 | 2 | 440 | 39047 | 9365 | -29682 | -1174185.82\n1999 | 2000 | 2003001 | 3 | 2 | 251 | 29679 | 159 | -29520 | -1283026.66\n1999 | 2000 | 2001001 | 1 | 2 | 873 | 29506 | 54 | -29452 | -1359812.93\n1999 | 2000 | 2003001 | 3 | 2 | 370 | 29224 | 319 | -28905 | -1157578.21\n1999 | 2000 | 2003001 | 3 | 2 | 10 | 28917 | 56 | -28861 | -1132012.28\n1999 | 2000 | 2003001 | 3 | 2 | 56 | 28843 | 4 | -28839 | -1166882.23\n1999 | 2000 | 2003001 | 3 | 2 | 207 | 54979 | 26164 | -28815 | -1208258.22\n1999 | 2000 | 2002001 | 2 | 2 | 50 | 44784 | 16062 | -28722 | -1182721.26\n1999 | 2000 | 2004001 | 4 | 2 | 319 | 46679 | 18007 | -28672 | -1153746.03\n1999 | 2000 | 2004001 | 4 | 2 | 234 | 28573 | 91 | -28482 | -1225837.27\n1999 | 2000 | 2004001 | 4 | 2 | 390 | 28592 | 160 | -28432 | -1290725.99\n1999 | 2000 | 2003001 | 3 | 2 | 38 | 28396 | 51 | -28345 | -1321817.56\n1999 | 2000 | 2004001 | 4 | 2 | 318 | 28323 | 414 | -27909 | -1205915.32\n1999 | 2000 | 2004001 | 4 | 2 | 86 | 27985 | 124 | -27861 | -1270232.13\n1999 | 2000 | 2003001 | 3 | 2 | 210 | 27952 | 155 | -27797 | -1223654.87\n1999 | 2000 | 2004001 | 4 | 2 | 293 | 27915 | 129 | -27786 | -1210961.43\n1999 | 2000 | 2004001 | 4 | 2 | 68 | 36602 | 8830 | -27772 | -1271672.68\n1999 | 2000 | 2001001 | 1 | 2 | 22 | 27852 | 91 | -27761 | -1238982.29\n1999 | 2000 | 2003001 | 3 | 2 | 497 | 27735 | 114 | -27621 | -1180098.01\n1999 | 2000 | 2002001 | 2 | 2 | 163 | 27559 | 70 | -27489 | -1191756.39\n1999 | 2000 | 2004001 | 4 | 2 | 200 | 35732 | 8265 | -27467 | -1163269.96\n1999 | 2000 | 2003001 | 3 | 2 | 225 | 35559 | 8133 | -27426 | -1143643.33\n1999 | 2000 | 2004001 | 4 | 2 | 150 | 38289 | 10884 | -27405 | -1253732.62\n1999 | 20\n...(truncated)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_11",
+        "type": "function",
+        "function": {
+          "name": "cached_queries",
+          "arguments": "{\"terms\": [\"all_sales\", \"sales_cnt_diff\", \"sales_amt_diff\", \"1999\", \"2000\"]}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_11",
+    "content": "(no matching catalog entries yet)"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "teacher-0011-item_12",
+        "type": "function",
+        "function": {
+          "name": "execute_sql",
+          "arguments": "{\"sql\": \"WITH main_result AS (WITH net_sales AS (\\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\\n           cs.cs_quantity - COALESCE(cr.cr_return_quantity, 0) AS sales_cnt,\\n           cs.cs_ext_sales_price - COALESCE(cr.cr_return_amount, 0) AS sales_amt\\n    FROM catalog_sales AS cs\\n    JOIN date_dim AS d ON d.d_date_sk = cs.cs_sold_date_sk\\n    JOIN item AS i ON i.i_item_sk = cs.cs_item_sk\\n    LEFT JOIN catalog_returns AS cr\\n        ON cr.cr_order_number = cs.cs_order_number AND cr.cr_item_sk = cs.cs_item_sk\\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\\n\\n    UNION\\n\\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\\n           ss.ss_quantity - COALESCE(sr.sr_return_quantity, 0),\\n           ss.ss_ext_sales_price - COALESCE(sr.sr_return_amt, 0)\\n    FROM store_sales AS ss\\n    JOIN date_dim AS d ON d.d_date_sk = ss.ss_sold_date_sk\\n    JOIN item AS i ON i.i_item_sk = ss.ss_item_sk\\n    LEFT JOIN store_returns AS sr\\n        ON sr.sr_ticket_number = ss.ss_ticket_number AND sr.sr_item_sk = ss.ss_item_sk\\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\\n\\n    UNION\\n\\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\\n           ws.ws_quantity - COALESCE(wr.wr_return_quantity, 0),\\n           ws.ws_ext_sales_price - COALESCE(wr.wr_return_amt, 0)\\n    FROM web_sales AS ws\\n    JOIN date_dim AS d ON d.d_date_sk = ws.ws_sold_date_sk\\n    JOIN item AS i ON i.i_item_sk = ws.ws_item_sk\\n    LEFT JOIN web_returns AS wr\\n        ON wr.wr_order_number = ws.ws_order_number AND wr.wr_item_sk = ws.ws_item_sk\\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\\n),\\nall_sales AS (\\n    SELECT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id,\\n           SUM(sales_cnt) AS sales_cnt, SUM(sales_amt) AS sales_amt\\n    FROM net_sales\\n    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id\\n)\\nSELECT p.d_year AS prev_year, c.d_year AS year_,\\n       c.i_brand_id, c.i_class_id, c.i_category_id, c.i_manufact_id,\\n       p.sales_cnt AS prev_yr_cnt, c.sales_cnt AS curr_yr_cnt,\\n       c.sales_cnt - p.sales_cnt AS sales_cnt_diff,\\n       c.sales_amt - p.sales_amt AS sales_amt_diff\\nFROM all_sales AS c\\nJOIN all_sales AS p USING (i_brand_id, i_class_id, i_category_id, i_manufact_id)\\nWHERE c.d_year = 2000 AND p.d_year = 1999\\n  AND c.sales_cnt / NULLIF(p.sales_cnt, 0) < 0.9\\nORDER BY sales_cnt_diff, sales_amt_diff\\nLIMIT 100), verification AS (WITH line_sales AS (\\n    SELECT cs_sold_date_sk AS sold_date, cs_item_sk AS item_key,\\n           cs_quantity - IFNULL(cr_return_quantity, 0) AS qty,\\n           cs_ext_sales_price - IFNULL(cr_return_amount, 0) AS amt\\n    FROM catalog_sales\\n    LEFT JOIN catalog_returns ON cs_item_sk = cr_item_sk AND cs_order_number = cr_order_number\\n    UNION ALL\\n    SELECT ss_sold_date_sk, ss_item_sk, ss_quantity - IFNULL(sr_return_quantity, 0),\\n           ss_ext_sales_price - IFNULL(sr_return_amt, 0)\\n    FROM store_sales\\n    LEFT JOIN store_returns ON ss_item_sk = sr_item_sk AND ss_ticket_number = sr_ticket_number\\n    UNION ALL\\n    SELECT ws_sold_date_sk, ws_item_sk, ws_quantity - IFNULL(wr_return_quantity, 0),\\n           ws_ext_sales_price - IFNULL(wr_return_amt, 0)\\n    FROM web_sales\\n    LEFT JOIN web_returns ON ws_item_sk = wr_item_sk AND ws_order_number = wr_order_number\\n),\\ndistinct_net AS (\\n    SELECT DISTINCT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id, qty, amt\\n    FROM line_sales\\n    JOIN item ON i_item_sk = item_key\\n    JOIN date_dim ON d_date_sk = sold_date\\n    WHERE i_category = 'Men' AND d_year BETWEEN 1999 AND 2000\\n      AND i_brand_id IS NOT NULL AND i_class_id IS NOT NULL\\n      AND i_category_id IS NOT NULL AND i_manufact_id IS NOT NULL\\n),\\ntotals AS (\\n    SELECT i_brand_id, i_class_id, i_category_id, i_manufact_id,\\n           SUM(qty) FILTER (WHERE d_year = 1999) AS old_qty,\\n           SUM(qty) FILTER (WHERE d_year = 2000) AS new_qty,\\n           SUM(amt) FILTER (WHERE d_year = 1999) AS old_amt,\\n           SUM(amt) FILTER (WHERE d_year = 2000) AS new_amt\\n    FROM distinct_net\\n    GROUP BY i_brand_id, i_class_id, i_category_id, i_manufact_id\\n)\\nSELECT 1999, 2000, i_brand_id, i_class_id, i_category_id, i_manufact_id,\\n       old_qty, new_qty, new_qty - old_qty, new_amt - old_amt\\nFROM totals\\nWHERE (old_qty > 0 AND 10 * new_qty < 9 * old_qty)\\n   OR (old_qty < 0 AND 10 * new_qty > 9 * old_qty)\\nORDER BY 9, 10\\nLIMIT 100)\\nSELECT (SELECT COUNT(*) FROM main_result) AS result_rows,\\n       (SELECT COUNT(*) FROM (SELECT * FROM main_result EXCEPT ALL SELECT * FROM verification)) AS missing_from_check,\\n       (SELECT COUNT(*) FROM (SELECT * FROM verification EXCEPT ALL SELECT * FROM main_result)) AS extra_in_check;\"}"
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "teacher-0011-item_12",
+    "content": "result_rows | missing_from_check | extra_in_check\n100 | 0 | 0"
+  },
+  {
+    "role": "assistant",
+    "content": "```sql\nWITH net_sales AS (\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           cs.cs_quantity - COALESCE(cr.cr_return_quantity, 0) AS sales_cnt,\n           cs.cs_ext_sales_price - COALESCE(cr.cr_return_amount, 0) AS sales_amt\n    FROM catalog_sales AS cs\n    JOIN date_dim AS d ON d.d_date_sk = cs.cs_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = cs.cs_item_sk\n    LEFT JOIN catalog_returns AS cr\n        ON cr.cr_order_number = cs.cs_order_number AND cr.cr_item_sk = cs.cs_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n\n    UNION\n\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           ss.ss_quantity - COALESCE(sr.sr_return_quantity, 0),\n           ss.ss_ext_sales_price - COALESCE(sr.sr_return_amt, 0)\n    FROM store_sales AS ss\n    JOIN date_dim AS d ON d.d_date_sk = ss.ss_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = ss.ss_item_sk\n    LEFT JOIN store_returns AS sr\n        ON sr.sr_ticket_number = ss.ss_ticket_number AND sr.sr_item_sk = ss.ss_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n\n    UNION\n\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           ws.ws_quantity - COALESCE(wr.wr_return_quantity, 0),\n           ws.ws_ext_sales_price - COALESCE(wr.wr_return_amt, 0)\n    FROM web_sales AS ws\n    JOIN date_dim AS d ON d.d_date_sk = ws.ws_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = ws.ws_item_sk\n    LEFT JOIN web_returns AS wr\n        ON wr.wr_order_number = ws.ws_order_number AND wr.wr_item_sk = ws.ws_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n),\nall_sales AS (\n    SELECT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id,\n           SUM(sales_cnt) AS sales_cnt, SUM(sales_amt) AS sales_amt\n    FROM net_sales\n    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id\n)\nSELECT p.d_year AS prev_year, c.d_year AS year_,\n       c.i_brand_id, c.i_class_id, c.i_category_id, c.i_manufact_id,\n       p.sales_cnt AS prev_yr_cnt, c.sales_cnt AS curr_yr_cnt,\n       c.sales_cnt - p.sales_cnt AS sales_cnt_diff,\n       c.sales_amt - p.sales_amt AS sales_amt_diff\nFROM all_sales AS c\nJOIN all_sales AS p USING (i_brand_id, i_class_id, i_category_id, i_manufact_id)\nWHERE c.d_year = 2000 AND p.d_year = 1999\n  AND c.sales_cnt / NULLIF(p.sales_cnt, 0) < 0.9\nORDER BY sales_cnt_diff, sales_amt_diff\nLIMIT 100;\n```"
+  }
+]

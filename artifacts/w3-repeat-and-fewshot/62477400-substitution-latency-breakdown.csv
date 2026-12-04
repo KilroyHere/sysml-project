@@ -1,0 +1,11 @@
+Component,Mean_s,Median_s,P90_s,P95_s,P99_s
+Semantic routing,0.0855,0.0316,0.1337,0.3874,1.048
+Preparation after routing,14.533,9.9083,35.8184,38.9106,44.5591
+vLLM queue,17.5584,0.2471,61.0685,107.4379,236.0586
+Scheduled to first token,2.8824,1.3613,7.1979,11.8475,24.0537
+Generating output,27.5786,11.3828,75.427,105.3121,198.833
+Other model-request time,0.82,0.5588,1.8256,2.4415,3.6726
+Before tool starts,76.2493,35.6861,227.1593,279.557,389.6219
+Tool execution,32.1921,0.9994,132.6492,247.2615,366.7295
+Other agent-loop time,0.0158,0.0078,0.0406,0.0552,0.0874
+Arrival to final SQL reply,171.915,95.4939,460.8655,570.7744,795.5019

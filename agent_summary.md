@@ -1,0 +1,97 @@
+# Agent-aware SQL serving on Perlmutter
+
+This is the experiment record for the Cornell team’s four-worker W3 pilot. CPU preformatting with semantic routing produced the lowest median time to final SQL (9.3 s). Three canonical demonstrations with ordinary prefix-cache management produced the highest execution accuracy (248/1,000), at a median of 122.5 s. Protecting frequent prefixes and substituting similar resident examples raised first-turn prefix reuse and shortened latency relative to the three-example control, with 19 fewer correct answers. Each reported arm represents one workload replay.
+
+## Workload and measurement
+
+All eleven completed arms replayed the first 1,000 questions from Aryan’s seed-0 mixed W3 stream at 60 Poisson arrivals/minute. An instance is one parameterized SQL query on one database. A template is the family that generates such instances. Multiple questions can express the same instance. The database files are immutable TPC-H SF10, TPC-H SF100, and TPC-DS SF10 snapshots. The separate 3,000-task repeat-factor variants and the 20 held-out teachers are workload assets. All timing and accuracy measurements below use the 1,000-task pilot.
+
+Each of four A100-40GB GPUs ran an independent Qwen3-8B vLLM worker capable of serving several tasks concurrently. An assignment pins the whole conversation to one worker. Workers have private prefix KV, suffix histories, SQL result caches and catalogs. The live agent has a 32,768-token context, a 1,024-token per-reply allowance and up to 15 assistant replies. Tools include schema inspection, table samples, SQL execution and retrieval of earlier SQL. A shared 32-worker CPU pool services tools and grading. Grading compares query results to the reference, so a different SQL spelling can earn full credit.
+
+Latency starts at scheduled task arrival and ends at final reply for tasks producing SQL. Accuracy uses all 1,000 submitted tasks. An unanswered task earns zero. Tool and GPU waits contribute to latency, and grading other tasks can contend for resources even though a task’s own subsequent grading time is outside its final-reply metric. The five-shot runs used a drain deadline. Their latency distributions exclude unfinished tasks.
+
+## Results across runs
+
+All latency columns are seconds. DB hit is completed result-cache hits divided by SQL lookups. Concurrent requests coalesced behind an in-flight execution have their own outcome. The linked CSV also includes first-turn and all-turn prefill hits, suffix acceptance, accepted tokens per 100 reported output tokens, catalog use and trace flush counts.
+
+| Method | Slurm job | Final SQL | Correct / submitted | Median | Mean | p90 | p95 | p99 | DB hit |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Random assignment | 62253158 | 946 | 12.4% | 26.1 | 55.9 | 130.6 | 197.0 | 367.3 | 13.82% |
+| Semantic routing | 62253159 | 963 | 13.0% | 16.6 | 47.7 | 135.2 | 204.1 | 354.8 | 15.55% |
+| Semantic + gold seed (first 100) | 62262467 | 932 | 19.5% | 15.7 | 34.7 | 66.5 | 145.7 | 312.2 | 15.52% |
+| Semantic + CPU-preformatted cache | 62262862 | 969 | 10.3% | 9.3 | 23.2 | 40.3 | 74.8 | 281.7 | 18.23% |
+| 5-shot similarity order | 62469189 | 649 | 19.4% | 87.1 | 146.5 | 355.8 | 444.6 | 660.2 | 1.03% |
+| 5-shot canonical order | 62469189 | 716 | 20.9% | 86.4 | 157.0 | 411.8 | 511.8 | 651.3 | 2.66% |
+| 3-shot canonical control | 62475218 | 982 | 24.8% | 122.5 | 222.3 | 603.0 | 717.8 | 935.2 | 1.67% |
+| 3-shot frequency admission | 62477400 | 983 | 22.6% | 146.6 | 230.4 | 594.3 | 701.2 | 894.6 | 1.45% |
+| 3-shot admission + substitution | 62477400 | 984 | 22.9% | 95.5 | 171.9 | 460.9 | 570.8 | 795.5 | 1.84% |
+| 3-shot substitution + broad SQL cache and parsed keys (60 s) | 62554329 | 984 | 23.4% | 107.2 | 167.5 | 412.0 | 536.6 | 812.7 | 4.54% |
+| 3-shot substitution + broad SQL cache and parsed keys (90 s) | 62560805 | 982 | 21.7% | 101.1 | 174.8 | 489.4 | 619.6 | 839.2 | 4.80% |
+
+[Full precision metrics and cache counters](artifacts/w3-consolidated/all-methods.csv) · [Matched-task latency, TTFT and TPOT](artifacts/w3-repeat-and-fewshot/specialization/matched-latency.md)
+
+## 1. Random assignment and semantic routing
+
+The random baseline already has private SQL reuse, context-aware retrieval, vLLM prefix caching and suffix decoding. This comparison tests the worker assignment decision. CPU MiniLM embeds each arriving question once. After a cold start, each worker’s profile tracks a rolling history of up to 64 examples. Because embeddings are normalized, dotting the incoming vector with the mean vector gives the mean of its cosine similarities to the history. Routing scores all four profiles and checks projected load with a 1.2× uniform-share target. The initial clustering uses distinct questions to give empty workers meaningful profiles.
+
+Among the 918 questions answered in both runs, median latency fell from 24.84 to 16.31 s. The matched p95 rose from 194.83 to 200.72 s. Specialization improved typical response time while expensive SQL and waiting still dominated the tail. Correct answers rose from 124 to 130. The original figure book also uses post-warm-up cohorts for some plots. Use the cohort printed on the plot when comparing it with the all-arrival table above.
+
+[Routing figure book](artifacts/w3-router-20261129-1k60/comparative-figures.pdf) · [Combined original reports](artifacts/w3-consolidated/W3%20SQL%20agent%20experiments.pdf)
+
+## 2. Gold seeding and preformatting
+
+**Gold seeding.** For the first 100 arrivals, the broker publishes verified reference SQL and results to the private catalog after the task. Subsequent admissions use model-generated results. Suffix histories continue to use model output. Positions 101–1,000 are therefore the primary test of whether access to better *past* answers helps. Correctness over those 900 rose from 116 to 179. Paired outcomes included 113 gains and 50 losses. Gold occupied 36.13% of eligible candidate slots and 49.01% of displayed slots in the exposure analysis. Selection depends on the task and available history, so the observed association between individual gold exposures and correctness does not isolate the effect of any one retrieved row.
+
+**VRAM staging pilot.** The prototype staged a complete catalog response at assignment. All first 196 tasks received one. None of the first 322 catalog calls consumed it because the calls supplied extra search terms that triggered live retrieval. The run stopped early and has no full-workload score.
+
+**CPU preformatting.** Each worker formats a catalog entry when it is published or updated. The tool can then rank current entries using the question and optional search terms and assemble the envelope from preformatted entries. The top-ten search combines semantic and lexical scores with weights 0.8 and 0.2. In the formatting replay, the measured operation fell from 73.8 to 1.05 microseconds. The live matched median fell from 16.38 to 9.25 s. The much larger end-to-end gain includes changes in waiting, tool traffic and concurrent execution order. Accuracy fell from 130 to 103 correct in the live comparison. A single replay cannot attribute those 27 changes solely to serialization.
+
+[Gold exposure and paired analysis](artifacts/gold-62262467/report.pdf) · [Preformatting timings and attribution](artifacts/preformat-62262862/report.pdf)
+
+## 3. Held-out demonstrations and prompt order
+
+The teacher bank contains 20 validated demonstrations drawn across the three databases (10 DS SF10, five H SF10 and five H SF100). Holdout identity is database tenant plus gold SQL. See the audit for overlap checks. The teachers used the SQL agent tools and each accepted answer was executed and verified. Prompt construction keeps the example question, recorded assistant messages, tool calls and final SQL. Long demonstration tool outputs are replaced by a truncation marker. The live system instructions, tool definitions and current schema appear once. Teacher traces served as demonstrations in these runs. No arm independently tested seeding the suffix tree with teacher tokens.
+
+Five examples were retrieved from 20 by question similarity. Similarity order places the highest-ranked first. Canonical order sorts the same selected IDs by a fixed ordering to increase exact prefix reuse. The historical drain deadline canceled unfinished work three minutes after the last scheduled arrival. It canceled 342 tasks in similarity order and 274 in canonical order. Canonical order raised first-turn prefix hits from about 51% to 57% and correct answers from 194 to 209 by that deadline.
+
+In the five-shot specialization analysis, 282 distinct unordered sets appeared out of 15,504 possible. Of the observed sets, 110 appeared once. The ten most common accounted for 189 assignments. The four workers received 216, 245, 286 and 253 assignments. At the first 100-task window the within-worker and across-worker mean cosines were about 0.392 and 0.369. In the last window they were 0.411 and 0.321. The widening separation varied between windows. Replaying a longer stream could change both membership and queue length.
+
+With three canonical examples, 748 tasks produced final SQL and 223 were correct by the five-shot deadline. Median latency on that answered subset was 61.93 s. With the same run allowed to finish, 982 produced SQL and 248 were correct. Only 25 of the additional 234 answers were correct. Deadline survivors are a selected subset, so extrapolating early answered accuracy to all arrivals overestimates accuracy here.
+
+[Teacher and workload audit](artifacts/w3-repeat-and-fewshot/audit.json) · [Three vs. five deadline comparison](artifacts/w3-repeat-and-fewshot/62475218-comparison.md) · [Specialization and load plots](artifacts/w3-repeat-and-fewshot/specialization/specialization.pdf)
+
+## 4. Frequency admission and resident-set substitution
+
+The three-shot control uses ordinary vLLM prefix caching. Frequency admission tracks naturally requested demonstration sets per worker on CPU and protects selected prefixes within a budget of 20% of KV blocks. Prefix blocks can be shared between combinations. A challenger needs greater observed frequency to displace protected content. Ordinary caching continues in the remaining space.
+
+Substitution additionally considers a resident alternative when the natural set cannot supply the protected hit. An alternative must share two of three example IDs, be compatible with the schema, and lose at most 0.02 in mean question-to-example similarity. Only the natural set earns demand credit. A rephrasing replay measured a median mean-score gap of 0.02222 for single-example swaps, providing a workload-specific scale for the threshold.
+
+First-turn prefix hit rates were 76.68%, 78.27% and 83.71% for control, admission and substitution. The verified protected hits were 337/337 and 523/523 for the two policies. Substitution changed 171 assignments. The three arms answered respectively 27, 24 and 16 of those 171 questions correctly. Assignment and execution histories also differed between runs. Higher prefix reuse reduced uncached prefill, but did not preserve all of the accuracy of the control.
+
+In the substitution run, mean final-reply time was 171.92 s. Per answered task, mean waiting for tool execution to start was about 76.25 s, tool execution 32.19 s, token generation 27.58 s and vLLM queuing 17.56 s. The catalog tool itself executed in about 1.1 ms/call but waited about 14.79 s/call to start. SQL execution accounted for much more CPU work. Prompt caching alone cannot remove those waits.
+
+[Admission and substitution outcomes](artifacts/w3-repeat-and-fewshot/62477400-policy-comparison.json) · [Latency decomposition](artifacts/w3-repeat-and-fewshot/62477400-substitution-latency-breakdown.csv) · [Tool breakdown](artifacts/w3-repeat-and-fewshot/62477400-substitution-tools.csv)
+
+## 5. Broader SQL eligibility, parsed keys and execution timeouts
+
+Few-shot prompts changed how agents used SQL. Exact SQL repeated on the same worker and database in roughly 38–40% of calls, yet 431 of 737 repeats bypassed the cache in the substitution run. The original plain-SELECT rule excluded common table expressions introduced with WITH. Failed executions also left no result to reuse. These mechanisms explain why repeated SQL could coexist with a low hit rate.
+
+The combined arm tests two changes together. The broker checks DuckDB’s parsed read-only query, including CTE bindings, set operations, windows and function stability. It admits eligible computations over the immutable W3 snapshot. Its key retains the database identity, parsed SQL and fetch limit while ignoring source positions. Sampling, external or session-dependent inputs and unsafe unordered limits bypass reuse. A completed hit and a caller joining an in-flight execution are counted separately.
+
+Relative to ordinary substitution, bypasses fell from 1,240 to 77. Completed hits rose from 36/1,961 to 72/1,587, coalesced calls from 56 to 61, and physical executions fell from 1,869 to 1,454. Correct answers rose from 229 to 234. The p95 fell by 34 s, while the median rose by 12 s. The combined run cannot separate eligibility and key normalization effects.
+
+The final arm increased the agent SQL timeout from 60 to 90 s while retaining a 60 s grading timeout. Agent executions timing out fell from 413/1,454 to 288/1,375. SF100 accounted for 404 and 285 timeouts respectively. Twenty eventually successful executions above 60 s entered the cache. Three of those entries later yielded six completed hits and two coalesced calls. Aggregate agent DB work rose from 7.85 to 8.58 hours. Completed cache hits were 72 vs. 71, and the mean and tail latency increased. The longer timeout rescued some reusable results, but the pilot did not show enough subsequent reuse to repay the extra work.
+
+[Combined cached-SQL experiment](artifacts/w3-repeat-and-fewshot/62554329-combined-cache-results.json) · [60 vs. 90 seconds](artifacts/w3-repeat-and-fewshot/62560805-timeout90-results.json)
+
+## Reproduction and data locations
+
+* The team copy on Perlmutter is `/global/cfs/cdirs/m4999/team19/shared/w3-router-pilot-1k`. Use `pilot-shared.jsonl` for the 1,000 questions with shared database paths. `pilot-original.jsonl` preserves the first 1,000 original records byte-for-byte. `SHA256SUMS` covers the published files. The three databases are under `tpch/` and `tpcds/`. The snapshots can be reused across arms without rebuilding.
+* Aryan’s original W3 bank, full streams and schemas are under `/global/cfs/cdirs/m4999/team19/ap2568/dbkv-data/w3/`. The reference full stream is `streams/w3_mix_s0.jsonl`, SHA-256 `88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490`. Historical launch checks use the full stream and select the first 1,000. The extracted pilot and path-rewritten pilot have different file hashes.
+* Recorded runs reside under `/pscratch/sd/s/sj945/w3-router/traces/<run>`. The CSV’s run column distinguishes arms sharing a Slurm ID. Scratch is subject to retention policies. Source snapshots and launch provenance are in the published runtime bundle. The editable agent, router, broker and reducers live in [the experiment directory](experiments/w3_router/).
+* [Setup and original arm commands](experiments/w3_router/REPRODUCE.md) cover the environment, reference checks, DB placement and report regeneration. For later arms use the frozen per-run settings described in [the published input and runtime inventory](artifacts/w3-repeat-and-fewshot/published/). Start with four fresh workers and identical data, model, rate and timeout settings when comparing arms. Do not substitute the latest broker for the historical plain-SELECT control.
+* [Alternative workloads](artifacts/w3-repeat-and-fewshot/summary.json) use 1,500 instances repeated twice and 375 instances repeated eight times. They change workload repeatability without requiring new physical databases. Neither is a measured 3,000-task GPU result in this report.
+
+## Interpretation
+
+These runs address different objectives. For low median latency the strongest measured arm was semantic routing with the preformatted live catalog. For highest observed execution accuracy it was the three-example canonical control. For understanding the tradeoff, compare shared-deadline completions, latency on matched question IDs, SQL work and prefix hits together. Question-level pairing controls workload identity, but concurrency changes completion order and therefore which cache entries are visible. Multiple replay seeds or repeated schedules would be needed to estimate run-to-run variance. A suffix proposal frequency or position cutoff remains an untested idea.

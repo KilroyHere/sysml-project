@@ -2,6 +2,8 @@
 
 ## W3 SQL agent experiments
 
+The [experiment record](agent_summary.md) covers all eleven completed Perlmutter arms, including few-shot demonstrations, prefix admission and substitution, broader SQL caching, and the 90-second timeout. It includes the team dataset location and links to the [full metric table](artifacts/w3-consolidated/all-methods.csv).
+
 The W3 study compares uniform random assignment, load-aware semantic routing, gold-seeded SQL caches and CPU-preformatted cache entries on four A100 workers. The [complete 30-page report](artifacts/w3-consolidated/W3%20SQL%20agent%20experiments.pdf) includes all 17 original routing figures and both follow-up analyses. An [editable Word copy](artifacts/w3-consolidated/W3%20SQL%20agent%20experiments.docx) is also available.
 
 The [reproduction guide](experiments/w3_router/REPRODUCE.md) covers the workload, database builds, model and agent setup, four Slurm launches, trace validation, and offline analysis. Standalone PDFs are available for the [random baseline](artifacts/w3-router-20261129-1k60/baseline.pdf), [semantic routing](artifacts/w3-router-20261129-1k60/W3%20semantic%20routing%20report.pdf), [gold seeding](artifacts/gold-62262467/report.pdf), and [CPU preformatting](artifacts/preformat-62262862/report.pdf).

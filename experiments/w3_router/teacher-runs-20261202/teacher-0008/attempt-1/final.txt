@@ -1,0 +1,47 @@
+```sql
+WITH return_dates AS (
+    SELECT d_date_sk
+    FROM date_dim
+    WHERE d_week_seq IN (
+        SELECT d_week_seq
+        FROM date_dim
+        WHERE d_date IN (DATE '2001-04-14', DATE '1999-03-02', DATE '2002-04-23')
+    )
+),
+sr_items AS (
+    SELECT i.i_item_id AS item_id, SUM(r.sr_return_quantity) AS sr_item_qty
+    FROM store_returns AS r
+    JOIN item AS i ON i.i_item_sk = r.sr_item_sk
+    JOIN return_dates AS d ON d.d_date_sk = r.sr_returned_date_sk
+    GROUP BY i.i_item_id
+),
+cr_items AS (
+    SELECT i.i_item_id AS item_id, SUM(r.cr_return_quantity) AS cr_item_qty
+    FROM catalog_returns AS r
+    JOIN item AS i ON i.i_item_sk = r.cr_item_sk
+    JOIN return_dates AS d ON d.d_date_sk = r.cr_returned_date_sk
+    GROUP BY i.i_item_id
+),
+wr_items AS (
+    SELECT i.i_item_id AS item_id, SUM(r.wr_return_quantity) AS wr_item_qty
+    FROM web_returns AS r
+    JOIN item AS i ON i.i_item_sk = r.wr_item_sk
+    JOIN return_dates AS d ON d.d_date_sk = r.wr_returned_date_sk
+    GROUP BY i.i_item_id
+),
+totals AS (
+    SELECT s.item_id, s.sr_item_qty, c.cr_item_qty, w.wr_item_qty,
+           s.sr_item_qty + c.cr_item_qty + w.wr_item_qty AS total_qty
+    FROM sr_items AS s
+    JOIN cr_items AS c USING (item_id)
+    JOIN wr_items AS w USING (item_id)
+)
+SELECT item_id,
+       sr_item_qty, sr_item_qty / total_qty / 3.0 * 100 AS sr_dev,
+       cr_item_qty, cr_item_qty / total_qty / 3.0 * 100 AS cr_dev,
+       wr_item_qty, wr_item_qty / total_qty / 3.0 * 100 AS wr_dev,
+       total_qty / 3.0 AS average
+FROM totals
+ORDER BY item_id, sr_item_qty
+LIMIT 100;
+```

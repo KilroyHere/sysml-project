@@ -48,7 +48,7 @@ w3=${W3_DATA:-/global/cfs/cdirs/m4999/team19/ap2568/dbkv-data/w3}
 stream=${W3_STREAM:-$w3/streams/w3_mix_s0.jsonl}
 model=${W3_MODEL_PATH:-$(cat "$base/agent-model.path")}
 if [[ ${W3_VARIANT:-custom} =~ ^(cpuformat|vram|gold100)$ ]]; then
-    "$SCRATCH/envs/dbkv-env/bin/python" "$code/check_pilot_reference.py" "$base" "$code" "$data" "$w3" "$stream" "$model"
+    "${W3_RUNTIME_ENV:-$SCRATCH/envs/dbkv-env}/bin/python" "$code/check_pilot_reference.py" "$base" "$code" "$data" "$w3" "$stream" "$model"
 fi
 for f in "$model/config.json" "$stream" "$w3/brief_tpch_compact.txt" "$w3/brief_tpcds_compact.txt" \
     "$data/tpch/tpch_sf10.duckdb" "$data/tpch/tpch_sf100.duckdb" "$data/tpcds/tpcds_sf10.duckdb"; do
@@ -56,14 +56,29 @@ for f in "$model/config.json" "$stream" "$w3/brief_tpch_compact.txt" "$w3/brief_
 done
 if [[ ${1:-} == --check-only ]]; then exit 0; fi
 out=$base/traces/${SLURM_JOB_ID:?}
+if [[ -n ${W3_FEWSHOT_ORDER:-} ]]; then
+    case "$W3_FEWSHOT_ORDER" in similarity|canonical) ;; *) exit 2 ;; esac
+    case "${W3_FEWSHOT_CONTENT:?}" in full|truncated|compact) ;; *) exit 2 ;; esac
+    out="$out-$W3_FEWSHOT_CONTENT-$W3_FEWSHOT_ORDER"
+fi
+if [[ -n ${W3_DEMO_POLICY:-} ]]; then
+    case "$W3_DEMO_POLICY" in admission|substitute) ;; *) exit 2 ;; esac
+    [[ ${W3_FEWSHOT_K:-5} == 3 && ${W3_FEWSHOT_ORDER:-} == canonical && -s "$W3_DEMO_LAYOUTS" ]]
+    out="$out-$W3_DEMO_POLICY"
+fi
 mkdir -p "$(dirname "$out")"
 mkdir "$out"
+if [[ -n ${W3_DEMO_POLICY:-} ]]; then
+    cp "$W3_DEMO_LAYOUTS" "$out/token-layouts.json"
+    export W3_DEMO_LAYOUTS="$out/token-layouts.json"
+fi
 export W3_TRACE_DIR="$out" HF_HOME=$SCRATCH/huggingface HF_HUB_OFFLINE=1
 export VLLM_CACHE_ROOT=$SCRATCH/cache/vllm TRITON_CACHE_DIR=$SCRATCH/cache/triton
 export FLASHINFER_WORKSPACE_BASE=$SCRATCH/cache TORCHINDUCTOR_CACHE_DIR=$SCRATCH/cache/inductor
 export VLLM_PLUGINS=w3_agent_trace,w3_agent_stats
 export VLLM_USE_V2_MODEL_RUNNER=0
-source "$SCRATCH/envs/dbkv-env/bin/activate"
+export VIRTUAL_ENV="${W3_RUNTIME_ENV:-$SCRATCH/envs/dbkv-env}"
+export PATH="$VIRTUAL_ENV/bin:$PATH"
 # Triton builds a Python extension when each engine first uses the GPU.
 python_headers=$(python -c 'import sysconfig; print(sysconfig.get_path("include"))')
 if [[ ! -r "$python_headers/Python.h" ]]; then
@@ -74,6 +89,11 @@ export CPATH="$python_headers${CPATH:+:$CPATH}"
 python -m pip freeze > "$out/agent-versions.txt"
 cp "$code/versions.txt" "$out/router-versions.txt"
 cp "$code"/{router,encoder,run_agents,sql_context,prepare_gold}.py "$out/"
+if [[ -n ${W3_FEWSHOT_ORDER:-} ]]; then
+    cp "$code/fewshot.py" "$W3_FEWSHOT_PLAN" "$W3_FEWSHOT_BANK" "$out/"
+    export W3_FEWSHOT_PLAN="$out/$(basename "$W3_FEWSHOT_PLAN")"
+    export W3_FEWSHOT_BANK="$out/$(basename "$W3_FEWSHOT_BANK")"
+fi
 cp -r "$code/w3trace" "$out/"
 mkdir "$out/agent"
 cp "$base/agent"/{run_w,tools_duckdb}.py "$out/agent/"
@@ -100,7 +120,7 @@ for i in 0 1 2 3; do
     port=$((9120+i))
     urls+=("http://127.0.0.1:$port")
     printf '%s\t%s\t%s\n' "$i" "${gpus[i]}" "$port" >> "$out/workers.tsv"
-    CUDA_VISIBLE_DEVICES=${gpus[i]} W3_WORKER=$i setsid vllm serve "$model" \
+    CUDA_VISIBLE_DEVICES=${gpus[i]} W3_WORKER=$i setsid "$VIRTUAL_ENV/bin/python" "$VIRTUAL_ENV/bin/vllm" serve "$model" \
         --served-model-name Qwen/Qwen3-8B --port "$port" --host 127.0.0.1 --tensor-parallel-size 1 \
         --max-model-len 32768 --gpu-memory-utilization 0.90 --seed 0 --enable-prefix-caching \
         --enable-per-request-metrics --enable-prompt-tokens-details --enable-auto-tool-choice \

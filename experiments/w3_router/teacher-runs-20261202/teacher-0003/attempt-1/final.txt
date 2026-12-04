@@ -1,0 +1,23 @@
+```sql
+WITH prefix_customers AS (
+    SELECT c_custkey, LEFT(c_phone, 2) AS phone_prefix, c_acctbal
+    FROM customer
+    WHERE LEFT(c_phone, 2) IN ('33', '22', '13', '12', '17', '23', '27')
+)
+SELECT c.phone_prefix,
+       COUNT(*) AS customer_count,
+       SUM(c.c_acctbal) AS total_balance
+FROM prefix_customers AS c
+WHERE c.c_acctbal > (
+    SELECT AVG(c_acctbal)
+    FROM prefix_customers
+    WHERE c_acctbal > 0
+)
+AND NOT EXISTS (
+    SELECT 1
+    FROM orders AS o
+    WHERE o.o_custkey = c.c_custkey
+)
+GROUP BY c.phone_prefix
+ORDER BY c.phone_prefix;
+```

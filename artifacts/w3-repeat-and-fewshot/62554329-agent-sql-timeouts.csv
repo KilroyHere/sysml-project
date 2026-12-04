@@ -1,0 +1,10 @@
+run,database,agent_database_executions,agent_database_timeouts
+62262862-preformat-no-fewshot,tpch_sf100,259,120
+62262862-preformat-no-fewshot,tpch_sf10,104,0
+62262862-preformat-no-fewshot,tpcds_sf10,517,26
+62477400-three-shot-substitution,tpch_sf100,562,362
+62477400-three-shot-substitution,tpch_sf10,166,0
+62477400-three-shot-substitution,tpcds_sf10,1141,38
+62554329-combined-cache,tpch_sf100,544,404
+62554329-combined-cache,tpch_sf10,153,0
+62554329-combined-cache,tpcds_sf10,757,9

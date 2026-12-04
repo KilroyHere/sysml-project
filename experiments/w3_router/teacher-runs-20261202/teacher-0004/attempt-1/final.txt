@@ -1,0 +1,15 @@
+```sql
+WITH supplier_revenue AS (
+    SELECT l_suppkey,
+           SUM(l_extendedprice * (1 - l_discount)) AS revenue
+    FROM lineitem
+    WHERE l_shipdate >= DATE '1996-08-01'
+      AND l_shipdate < DATE '1996-11-01'
+    GROUP BY l_suppkey
+)
+SELECT s.s_suppkey, s.s_name, s.s_address, s.s_phone, r.revenue
+FROM supplier_revenue AS r
+JOIN supplier AS s ON s.s_suppkey = r.l_suppkey
+WHERE r.revenue = (SELECT MAX(revenue) FROM supplier_revenue)
+ORDER BY s.s_suppkey;
+```

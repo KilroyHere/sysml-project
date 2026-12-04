@@ -1,0 +1,24 @@
+```sql
+SELECT
+    COUNT(DISTINCT cs.cs_order_number) AS "order count",
+    SUM(cs.cs_ext_ship_cost) AS "total ship cost",
+    SUM(cs.cs_net_profit) AS "total net profit"
+FROM catalog_sales AS cs
+JOIN date_dim AS d ON d.d_date_sk = cs.cs_ship_date_sk
+JOIN customer_address AS ca ON ca.ca_address_sk = cs.cs_ship_addr_sk
+JOIN call_center AS cc ON cc.cc_call_center_sk = cs.cs_call_center_sk
+WHERE d.d_date BETWEEN DATE '2000-12-10' AND DATE '2001-02-08'
+  AND ca.ca_state = 'MT'
+  AND cc.cc_county = 'Walker County'
+  AND EXISTS (
+      SELECT 1
+      FROM catalog_sales AS other
+      WHERE other.cs_order_number = cs.cs_order_number
+        AND other.cs_warehouse_sk <> cs.cs_warehouse_sk
+  )
+  AND NOT EXISTS (
+      SELECT 1
+      FROM catalog_returns AS cr
+      WHERE cr.cr_order_number = cs.cs_order_number
+  );
+```

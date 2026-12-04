@@ -1,0 +1,20 @@
+```sql
+SELECT ca.ca_zip, SUM(cs.cs_sales_price) AS total_sales_price
+FROM catalog_sales AS cs
+JOIN customer AS c ON c.c_customer_sk = cs.cs_bill_customer_sk
+JOIN customer_address AS ca ON ca.ca_address_sk = c.c_current_addr_sk
+JOIN date_dim AS d ON d.d_date_sk = cs.cs_sold_date_sk
+WHERE d.d_year = 1999
+  AND d.d_qoy = 4
+  AND (
+    cs.cs_sales_price > 500
+    OR ca.ca_state IN ('CA', 'WA', 'GA')
+    OR LEFT(ca.ca_zip, 5) IN (
+      '85669', '86197', '88274', '83405', '86475',
+      '85392', '85460', '80348', '81792'
+    )
+  )
+GROUP BY ca.ca_zip
+ORDER BY ca.ca_zip
+LIMIT 100;
+```

@@ -1,0 +1,15 @@
+```sql
+SELECT
+    i.i_brand_id AS brand_id,
+    i.i_brand AS brand,
+    SUM(s.ss_ext_sales_price) AS ext_price
+FROM store_sales AS s
+JOIN item AS i ON i.i_item_sk = s.ss_item_sk
+JOIN date_dim AS d ON d.d_date_sk = s.ss_sold_date_sk
+WHERE d.d_year = 2001
+  AND d.d_moy = 9
+  AND i.i_manager_id = 31
+GROUP BY i.i_brand_id, i.i_brand
+ORDER BY ext_price DESC, brand_id ASC
+LIMIT 100;
+```

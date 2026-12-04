@@ -1,0 +1,407 @@
+<|im_start|>user
+all_sales = UNION of catalog, store and web sales for i_category = 'Men' with sales_cnt = quantity - coalesce(return quantity, 0) and sales_amt = ext_sales_price - coalesce(return amount, 0), summed by d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id. Self-join 2000 to 1999 on the four ids where curr sales_cnt / prev sales_cnt < 0.9; output prev_year, year_, ids, prev_yr_cnt, curr_yr_cnt, sales_cnt_diff, sales_amt_diff ordered by sales_cnt_diff, sales_amt_diff; limit 100.<|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "describe_table", "arguments": {"table": "catalog_sales"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+cs_sold_date_sk BIGINT
+cs_sold_time_sk BIGINT
+cs_ship_date_sk BIGINT
+cs_bill_customer_sk BIGINT
+cs_bill_cdemo_sk BIGINT
+cs_bill_hdemo_sk BIGINT
+cs_bill_addr_sk BIGINT
+cs_ship_customer_sk BIGINT
+cs_ship_cdemo_sk BIGINT
+cs_ship_hdemo_sk BIGINT
+cs_ship_addr_sk BIGINT
+cs_call_center_sk BIGINT
+cs_catalog_page_sk BIGINT
+cs_ship_mode_sk BIGINT
+cs_warehouse_sk BIGINT
+cs_item_sk BIGINT
+cs_promo_sk BIGINT
+cs_order_number BIGINT
+cs_quantity BIGINT
+cs_wholesale_cost DECIMAL(7,2)
+cs_list_price DECIMAL(7,2)
+cs_sales_price DECIMAL(7,2)
+cs_ext_discount_amt DECIMAL(7,2)
+cs_ext_sales_price DECIMAL(7,2)
+cs_ext_wholesale_cost DECIMAL(7,2)
+cs_ext_list_price DECIMAL(7,2)
+cs_ext_tax DECIMAL(7,2)
+cs_coupon_amt DECIMAL(7,2)
+cs_ext_ship_cost DECIMAL(7,2)
+cs_net_paid DECIMAL(7,2)
+cs_net_paid_inc_tax DECIMAL(7,2)
+cs_net_paid_inc_ship DECIMAL(7,2)
+cs_net_paid_inc_ship_tax DECIMAL(7,2)
+cs_net_profit DECIMAL(7,2)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "describe_table", "arguments": {"table": "web_sales"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+ws_sold_date_sk BIGINT
+ws_sold_time_sk BIGINT
+ws_ship_date_sk BIGINT
+ws_item_sk BIGINT
+ws_bill_customer_sk BIGINT
+ws_bill_cdemo_sk BIGINT
+ws_bill_hdemo_sk BIGINT
+ws_bill_addr_sk BIGINT
+ws_ship_customer_sk BIGINT
+ws_ship_cdemo_sk BIGINT
+ws_ship_hdemo_sk BIGINT
+ws_ship_addr_sk BIGINT
+ws_web_page_sk BIGINT
+ws_web_site_sk BIGINT
+ws_ship_mode_sk BIGINT
+ws_warehouse_sk BIGINT
+ws_promo_sk BIGINT
+ws_order_number BIGINT
+ws_quantity BIGINT
+ws_wholesale_cost DECIMAL(7,2)
+ws_list_price DECIMAL(7,2)
+ws_sales_price DECIMAL(7,2)
+ws_ext_discount_amt DECIMAL(7,2)
+ws_ext_sales_price DECIMAL(7,2)
+ws_ext_wholesale_cost DECIMAL(7,2)
+ws_ext_list_price DECIMAL(7,2)
+ws_ext_tax DECIMAL(7,2)
+ws_coupon_amt DECIMAL(7,2)
+ws_ext_ship_cost DECIMAL(7,2)
+ws_net_paid DECIMAL(7,2)
+ws_net_paid_inc_tax DECIMAL(7,2)
+ws_net_paid_inc_ship DECIMAL(7,2)
+ws_net_paid_inc_ship_tax DECIMAL(7,2)
+ws_net_profit DECIMAL(7,2)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "describe_table", "arguments": {"table": "web_returns"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+wr_returned_date_sk BIGINT
+wr_returned_time_sk BIGINT
+wr_item_sk BIGINT
+wr_refunded_customer_sk BIGINT
+wr_refunded_cdemo_sk BIGINT
+wr_refunded_hdemo_sk BIGINT
+wr_refunded_addr_sk BIGINT
+wr_returning_customer_sk BIGINT
+wr_returning_cdemo_sk BIGINT
+wr_returning_hdemo_sk BIGINT
+wr_returning_addr_sk BIGINT
+wr_web_page_sk BIGINT
+wr_reason_sk BIGINT
+wr_order_number BIGINT
+wr_return_quantity BIGINT
+wr_return_amt DECIMAL(7,2)
+wr_return_tax DECIMAL(7,2)
+wr_return_amt_inc_tax DECIMAL(7,2)
+wr_fee DECIMAL(7,2)
+wr_return_ship_cost DECIMAL(7,2)
+wr_refunded_cash DECIMAL(7,2)
+wr_reversed_charge DECIMAL(7,2)
+wr_account_credit DECIMAL(7,2)
+wr_net_loss DECIMAL(7,2)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "describe_table", "arguments": {"table": "date_dim"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+d_date_sk BIGINT
+d_date_id VARCHAR
+d_date DATE
+d_month_seq BIGINT
+d_week_seq BIGINT
+d_quarter_seq BIGINT
+d_year BIGINT
+d_dow BIGINT
+d_moy BIGINT
+d_dom BIGINT
+d_qoy BIGINT
+d_fy_year BIGINT
+d_fy_quarter_seq BIGINT
+d_fy_week_seq BIGINT
+d_day_name VARCHAR
+d_quarter_name VARCHAR
+d_holiday VARCHAR
+d_weekend VARCHAR
+d_following_holiday VARCHAR
+d_first_dom BIGINT
+d_last_dom BIGINT
+d_same_day_ly BIGINT
+d_same_day_lq BIGINT
+d_current_day VARCHAR
+d_current_week VARCHAR
+d_current_month VARCHAR
+d_current_quarter VARCHAR
+d_current_year VARCHAR
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "describe_table", "arguments": {"table": "store_returns"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+sr_returned_date_sk BIGINT
+sr_return_time_sk BIGINT
+sr_item_sk BIGINT
+sr_customer_sk BIGINT
+sr_cdemo_sk BIGINT
+sr_hdemo_sk BIGINT
+sr_addr_sk BIGINT
+sr_store_sk BIGINT
+sr_reason_sk BIGINT
+sr_ticket_number BIGINT
+sr_return_quantity BIGINT
+sr_return_amt DECIMAL(7,2)
+sr_return_tax DECIMAL(7,2)
+sr_return_amt_inc_tax DECIMAL(7,2)
+sr_fee DECIMAL(7,2)
+sr_return_ship_cost DECIMAL(7,2)
+sr_refunded_cash DECIMAL(7,2)
+sr_reversed_charge DECIMAL(7,2)
+sr_store_credit DECIMAL(7,2)
+sr_net_loss DECIMAL(7,2)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "describe_table", "arguments": {"table": "item"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+i_item_sk BIGINT
+i_item_id VARCHAR
+i_rec_start_date DATE
+i_rec_end_date DATE
+i_item_desc VARCHAR
+i_current_price DECIMAL(7,2)
+i_wholesale_cost DECIMAL(7,2)
+i_brand_id BIGINT
+i_brand VARCHAR
+i_class_id BIGINT
+i_class VARCHAR
+i_category_id BIGINT
+i_category VARCHAR
+i_manufact_id BIGINT
+i_manufact VARCHAR
+i_size VARCHAR
+i_formulation VARCHAR
+i_color VARCHAR
+i_units VARCHAR
+i_container VARCHAR
+i_manager_id BIGINT
+i_product_name VARCHAR
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "describe_table", "arguments": {"table": "catalog_returns"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+cr_returned_date_sk BIGINT
+cr_returned_time_sk BIGINT
+cr_item_sk BIGINT
+cr_refunded_customer_sk BIGINT
+cr_refunded_cdemo_sk BIGINT
+cr_refunded_hdemo_sk BIGINT
+cr_refunded_addr_sk BIGINT
+cr_returning_customer_sk BIGINT
+cr_returning_cdemo_sk BIGINT
+cr_returning_hdemo_sk BIGINT
+cr_returning_addr_sk BIGINT
+cr_call_center_sk BIGINT
+cr_catalog_page_sk BIGINT
+cr_ship_mode_sk BIGINT
+cr_warehouse_sk BIGINT
+cr_reason_sk BIGINT
+cr_order_number BIGINT
+cr_return_quantity BIGINT
+cr_return_amount DECIMAL(7,2)
+cr_return_tax DECIMAL(7,2)
+cr_return_amt_inc_tax DECIMAL(7,2)
+cr_fee DECIMAL(7,2)
+cr_return_ship_cost DECIMAL(7,2)
+cr_refunded_cash DECIMAL(7,2)
+cr_reversed_charge DECIMAL(7,2)
+cr_store_credit DECIMAL(7,2)
+cr_net_loss DECIMAL(7,2)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "describe_table", "arguments": {"table": "store_sales"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+ss_sold_date_sk BIGINT
+ss_sold_time_sk BIGINT
+ss_item_sk BIGINT
+ss_customer_sk BIGINT
+ss_cdemo_sk BIGINT
+ss_hdemo_sk BIGINT
+ss_addr_sk BIGINT
+ss_store_sk BIGINT
+ss_promo_sk BIGINT
+ss_ticket_number BIGINT
+ss_quantity BIGINT
+ss_wholesale_cost DECIMAL(7,2)
+ss_list_price DECIMAL(7,2)
+ss_sales_price DECIMAL(7,2)
+ss_ext_discount_amt DECIMAL(7,2)
+ss_ext_sales_price DECIMAL(7,2)
+ss_ext_wholesale_cost DECIMAL(7,2)
+ss_ext_list_price DECIMAL(7,2)
+ss_ext_tax DECIMAL(7,2)
+ss_coupon_amt DECIMAL(7,2)
+ss_net_paid DECIMAL(7,2)
+ss_net_paid_inc_tax DECIMAL(7,2)
+ss_net_profit DECIMAL(7,2)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "cached_queries", "arguments": {"terms": ["all_sales", "sales_cnt_diff", "sales_amt_diff", "prev_yr_cnt", "Men", "1999", "2000"]}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+(no matching catalog entries yet)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "cached_queries", "arguments": {}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+(no matching catalog entries yet)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "execute_sql", "arguments": {"sql": "WITH net_sales AS (\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           cs.cs_quantity - COALESCE(cr.cr_return_quantity, 0) AS sales_cnt,\n           cs.cs_ext_sales_price - COALESCE(cr.cr_return_amount, 0) AS sales_amt\n    FROM catalog_sales AS cs\n    JOIN date_dim AS d ON d.d_date_sk = cs.cs_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = cs.cs_item_sk\n    LEFT JOIN catalog_returns AS cr\n        ON cr.cr_order_number = cs.cs_order_number AND cr.cr_item_sk = cs.cs_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n\n    UNION\n\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           ss.ss_quantity - COALESCE(sr.sr_return_quantity, 0),\n           ss.ss_ext_sales_price - COALESCE(sr.sr_return_amt, 0)\n    FROM store_sales AS ss\n    JOIN date_dim AS d ON d.d_date_sk = ss.ss_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = ss.ss_item_sk\n    LEFT JOIN store_returns AS sr\n        ON sr.sr_ticket_number = ss.ss_ticket_number AND sr.sr_item_sk = ss.ss_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n\n    UNION\n\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           ws.ws_quantity - COALESCE(wr.wr_return_quantity, 0),\n           ws.ws_ext_sales_price - COALESCE(wr.wr_return_amt, 0)\n    FROM web_sales AS ws\n    JOIN date_dim AS d ON d.d_date_sk = ws.ws_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = ws.ws_item_sk\n    LEFT JOIN web_returns AS wr\n        ON wr.wr_order_number = ws.ws_order_number AND wr.wr_item_sk = ws.ws_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n),\nall_sales AS (\n    SELECT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id,\n           SUM(sales_cnt) AS sales_cnt, SUM(sales_amt) AS sales_amt\n    FROM net_sales\n    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id\n)\nSELECT p.d_year AS prev_year, c.d_year AS year_,\n       c.i_brand_id, c.i_class_id, c.i_category_id, c.i_manufact_id,\n       p.sales_cnt AS prev_yr_cnt, c.sales_cnt AS curr_yr_cnt,\n       c.sales_cnt - p.sales_cnt AS sales_cnt_diff,\n       c.sales_amt - p.sales_amt AS sales_amt_diff\nFROM all_sales AS c\nJOIN all_sales AS p USING (i_brand_id, i_class_id, i_category_id, i_manufact_id)\nWHERE c.d_year = 2000 AND p.d_year = 1999\n  AND c.sales_cnt / NULLIF(p.sales_cnt, 0) < 0.9\nORDER BY sales_cnt_diff, sales_amt_diff\nLIMIT 100;"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+prev_year | year_ | i_brand_id | i_class_id | i_category_id | i_manufact_id | prev_yr_cnt | curr_yr_cnt | sales_cnt_diff | sales_amt_diff
+1999 | 2000 | 2004001 | 4 | 2 | 112 | 47610 | 9529 | -38081 | -1715949.85
+1999 | 2000 | 2001001 | 1 | 2 | 343 | 37736 | 20 | -37716 | -1606242.37
+1999 | 2000 | 2003001 | 3 | 2 | 166 | 46038 | 8457 | -37581 | -1504084.65
+1999 | 2000 | 2003001 | 3 | 2 | 2 | 37457 | 222 | -37235 | -1549150.91
+1999 | 2000 | 2001001 | 1 | 2 | 211 | 36944 | 61 | -36883 | -1437684.75
+1999 | 2000 | 2003001 | 3 | 2 | 78 | 36745 | 206 | -36539 | -1558311.97
+1999 | 2000 | 2003001 | 3 | 2 | 246 | 54086 | 17875 | -36211 | -1824644.36
+1999 | 2000 | 2003001 | 3 | 2 | 120 | 53844 | 17853 | -35991 | -1591349.56
+1999 | 2000 | 2001001 | 1 | 2 | 139 | 44912 | 10118 | -34794 | -1400518.28
+1999 | 2000 | 2002001 | 2 | 2 | 71 | 44342 | 10739 | -33603 | -1549116.83
+1999 | 2000 | 2003001 | 3 | 2 | 130 | 41516 | 9831 | -31685 | -1441962.83
+1999 | 2000 | 2002001 | 2 | 2 | 41 | 47675 | 16336 | -31339 | -1258750.62
+1999 | 2000 | 2004001 | 4 | 2 | 87 | 47868 | 17121 | -30747 | -1422822.82
+1999 | 2000 | 2001001 | 1 | 2 | 822 | 30383 | 50 | -30333 | -1241571.63
+1999 | 2000 | 2003001 | 3 | 2 | 260 | 38919 | 9069 | -29850 | -1373292.61
+1999 | 2000 | 2002001 | 2 | 2 | 140 | 48408 | 18709 | -29699 | -1218421.38
+1999 | 2000 | 2004001 | 4 | 2 | 440 | 39047 | 9365 | -29682 | -1174185.82
+1999 | 2000 | 2003001 | 3 | 2 | 251 | 29679 | 159 | -29520 | -1283026.66
+1999 | 2000 | 2001001 | 1 | 2 | 873 | 29506 | 54 | -29452 | -1359812.93
+1999 | 2000 | 2003001 | 3 | 2 | 370 | 29224 | 319 | -28905 | -1157578.21
+1999 | 2000 | 2003001 | 3 | 2 | 10 | 28917 | 56 | -28861 | -1132012.28
+1999 | 2000 | 2003001 | 3 | 2 | 56 | 28843 | 4 | -28839 | -1166882.23
+1999 | 2000 | 2003001 | 3 | 2 | 207 | 54979 | 26164 | -28815 | -1208258.22
+1999 | 2000 | 2002001 | 2 | 2 | 50 | 44784 | 16062 | -28722 | -1182721.26
+1999 | 2000 | 2004001 | 4 | 2 | 319 | 46679 | 18007 | -28672 | -1153746.03
+1999 | 2000 | 2004001 | 4 | 2 | 234 | 28573 | 91 | -28482 | -1225837.27
+1999 | 2000 | 2004001 | 4 | 2 | 390 | 28592 | 160 | -28432 | -1290725.99
+1999 | 2000 | 2003001 | 3 | 2 | 38 | 28396 | 51 | -28345 | -1321817.56
+1999 | 2000 | 2004001 | 4 | 2 | 318 | 28323 | 414 | -27909 | -1205915.32
+1999 | 2000 | 2004001 | 4 | 2 | 86 | 27985 | 124 | -27861 | -1270232.13
+1999 | 2000 | 2003001 | 3 | 2 | 210 | 27952 | 155 | -27797 | -1223654.87
+1999 | 2000 | 2004001 | 4 | 2 | 293 | 27915 | 129 | -27786 | -1210961.43
+1999 | 2000 | 2004001 | 4 | 2 | 68 | 36602 | 8830 | -27772 | -1271672.68
+1999 | 2000 | 2001001 | 1 | 2 | 22 | 27852 | 91 | -27761 | -1238982.29
+1999 | 2000 | 2003001 | 3 | 2 | 497 | 27735 | 114 | -27621 | -1180098.01
+1999 | 2000 | 2002001 | 2 | 2 | 163 | 27559 | 70 | -27489 | -1191756.39
+1999 | 2000 | 2004001 | 4 | 2 | 200 | 35732 | 8265 | -27467 | -1163269.96
+1999 | 2000 | 2003001 | 3 | 2 | 225 | 35559 | 8133 | -27426 | -1143643.33
+1999 | 2000 | 2004001 | 4 | 2 | 150 | 38289 | 10884 | -27405 | -1253732.62
+1999 | 20
+...(truncated)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "cached_queries", "arguments": {"terms": ["all_sales", "sales_cnt_diff", "sales_amt_diff", "1999", "2000"]}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+(no matching catalog entries yet)
+</tool_response><|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "execute_sql", "arguments": {"sql": "WITH main_result AS (WITH net_sales AS (\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           cs.cs_quantity - COALESCE(cr.cr_return_quantity, 0) AS sales_cnt,\n           cs.cs_ext_sales_price - COALESCE(cr.cr_return_amount, 0) AS sales_amt\n    FROM catalog_sales AS cs\n    JOIN date_dim AS d ON d.d_date_sk = cs.cs_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = cs.cs_item_sk\n    LEFT JOIN catalog_returns AS cr\n        ON cr.cr_order_number = cs.cs_order_number AND cr.cr_item_sk = cs.cs_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n\n    UNION\n\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           ss.ss_quantity - COALESCE(sr.sr_return_quantity, 0),\n           ss.ss_ext_sales_price - COALESCE(sr.sr_return_amt, 0)\n    FROM store_sales AS ss\n    JOIN date_dim AS d ON d.d_date_sk = ss.ss_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = ss.ss_item_sk\n    LEFT JOIN store_returns AS sr\n        ON sr.sr_ticket_number = ss.ss_ticket_number AND sr.sr_item_sk = ss.ss_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n\n    UNION\n\n    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,\n           ws.ws_quantity - COALESCE(wr.wr_return_quantity, 0),\n           ws.ws_ext_sales_price - COALESCE(wr.wr_return_amt, 0)\n    FROM web_sales AS ws\n    JOIN date_dim AS d ON d.d_date_sk = ws.ws_sold_date_sk\n    JOIN item AS i ON i.i_item_sk = ws.ws_item_sk\n    LEFT JOIN web_returns AS wr\n        ON wr.wr_order_number = ws.ws_order_number AND wr.wr_item_sk = ws.ws_item_sk\n    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)\n),\nall_sales AS (\n    SELECT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id,\n           SUM(sales_cnt) AS sales_cnt, SUM(sales_amt) AS sales_amt\n    FROM net_sales\n    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id\n)\nSELECT p.d_year AS prev_year, c.d_year AS year_,\n       c.i_brand_id, c.i_class_id, c.i_category_id, c.i_manufact_id,\n       p.sales_cnt AS prev_yr_cnt, c.sales_cnt AS curr_yr_cnt,\n       c.sales_cnt - p.sales_cnt AS sales_cnt_diff,\n       c.sales_amt - p.sales_amt AS sales_amt_diff\nFROM all_sales AS c\nJOIN all_sales AS p USING (i_brand_id, i_class_id, i_category_id, i_manufact_id)\nWHERE c.d_year = 2000 AND p.d_year = 1999\n  AND c.sales_cnt / NULLIF(p.sales_cnt, 0) < 0.9\nORDER BY sales_cnt_diff, sales_amt_diff\nLIMIT 100), verification AS (WITH line_sales AS (\n    SELECT cs_sold_date_sk AS sold_date, cs_item_sk AS item_key,\n           cs_quantity - IFNULL(cr_return_quantity, 0) AS qty,\n           cs_ext_sales_price - IFNULL(cr_return_amount, 0) AS amt\n    FROM catalog_sales\n    LEFT JOIN catalog_returns ON cs_item_sk = cr_item_sk AND cs_order_number = cr_order_number\n    UNION ALL\n    SELECT ss_sold_date_sk, ss_item_sk, ss_quantity - IFNULL(sr_return_quantity, 0),\n           ss_ext_sales_price - IFNULL(sr_return_amt, 0)\n    FROM store_sales\n    LEFT JOIN store_returns ON ss_item_sk = sr_item_sk AND ss_ticket_number = sr_ticket_number\n    UNION ALL\n    SELECT ws_sold_date_sk, ws_item_sk, ws_quantity - IFNULL(wr_return_quantity, 0),\n           ws_ext_sales_price - IFNULL(wr_return_amt, 0)\n    FROM web_sales\n    LEFT JOIN web_returns ON ws_item_sk = wr_item_sk AND ws_order_number = wr_order_number\n),\ndistinct_net AS (\n    SELECT DISTINCT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id, qty, amt\n    FROM line_sales\n    JOIN item ON i_item_sk = item_key\n    JOIN date_dim ON d_date_sk = sold_date\n    WHERE i_category = 'Men' AND d_year BETWEEN 1999 AND 2000\n      AND i_brand_id IS NOT NULL AND i_class_id IS NOT NULL\n      AND i_category_id IS NOT NULL AND i_manufact_id IS NOT NULL\n),\ntotals AS (\n    SELECT i_brand_id, i_class_id, i_category_id, i_manufact_id,\n           SUM(qty) FILTER (WHERE d_year = 1999) AS old_qty,\n           SUM(qty) FILTER (WHERE d_year = 2000) AS new_qty,\n           SUM(amt) FILTER (WHERE d_year = 1999) AS old_amt,\n           SUM(amt) FILTER (WHERE d_year = 2000) AS new_amt\n    FROM distinct_net\n    GROUP BY i_brand_id, i_class_id, i_category_id, i_manufact_id\n)\nSELECT 1999, 2000, i_brand_id, i_class_id, i_category_id, i_manufact_id,\n       old_qty, new_qty, new_qty - old_qty, new_amt - old_amt\nFROM totals\nWHERE (old_qty > 0 AND 10 * new_qty < 9 * old_qty)\n   OR (old_qty < 0 AND 10 * new_qty > 9 * old_qty)\nORDER BY 9, 10\nLIMIT 100)\nSELECT (SELECT COUNT(*) FROM main_result) AS result_rows,\n       (SELECT COUNT(*) FROM (SELECT * FROM main_result EXCEPT ALL SELECT * FROM verification)) AS missing_from_check,\n       (SELECT COUNT(*) FROM (SELECT * FROM verification EXCEPT ALL SELECT * FROM main_result)) AS extra_in_check;"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+result_rows | missing_from_check | extra_in_check
+100 | 0 | 0
+</tool_response><|im_end|>
+<|im_start|>assistant
+```sql
+WITH net_sales AS (
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           cs.cs_quantity - COALESCE(cr.cr_return_quantity, 0) AS sales_cnt,
+           cs.cs_ext_sales_price - COALESCE(cr.cr_return_amount, 0) AS sales_amt
+    FROM catalog_sales AS cs
+    JOIN date_dim AS d ON d.d_date_sk = cs.cs_sold_date_sk
+    JOIN item AS i ON i.i_item_sk = cs.cs_item_sk
+    LEFT JOIN catalog_returns AS cr
+        ON cr.cr_order_number = cs.cs_order_number AND cr.cr_item_sk = cs.cs_item_sk
+    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)
+
+    UNION
+
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           ss.ss_quantity - COALESCE(sr.sr_return_quantity, 0),
+           ss.ss_ext_sales_price - COALESCE(sr.sr_return_amt, 0)
+    FROM store_sales AS ss
+    JOIN date_dim AS d ON d.d_date_sk = ss.ss_sold_date_sk
+    JOIN item AS i ON i.i_item_sk = ss.ss_item_sk
+    LEFT JOIN store_returns AS sr
+        ON sr.sr_ticket_number = ss.ss_ticket_number AND sr.sr_item_sk = ss.ss_item_sk
+    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)
+
+    UNION
+
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           ws.ws_quantity - COALESCE(wr.wr_return_quantity, 0),
+           ws.ws_ext_sales_price - COALESCE(wr.wr_return_amt, 0)
+    FROM web_sales AS ws
+    JOIN date_dim AS d ON d.d_date_sk = ws.ws_sold_date_sk
+    JOIN item AS i ON i.i_item_sk = ws.ws_item_sk
+    LEFT JOIN web_returns AS wr
+        ON wr.wr_order_number = ws.ws_order_number AND wr.wr_item_sk = ws.ws_item_sk
+    WHERE i.i_category = 'Men' AND d.d_year IN (1999, 2000)
+),
+all_sales AS (
+    SELECT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id,
+           SUM(sales_cnt) AS sales_cnt, SUM(sales_amt) AS sales_amt
+    FROM net_sales
+    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id
+)
+SELECT p.d_year AS prev_year, c.d_year AS year_,
+       c.i_brand_id, c.i_class_id, c.i_category_id, c.i_manufact_id,
+       p.sales_cnt AS prev_yr_cnt, c.sales_cnt AS curr_yr_cnt,
+       c.sales_cnt - p.sales_cnt AS sales_cnt_diff,
+       c.sales_amt - p.sales_amt AS sales_amt_diff
+FROM all_sales AS c
+JOIN all_sales AS p USING (i_brand_id, i_class_id, i_category_id, i_manufact_id)
+WHERE c.d_year = 2000 AND p.d_year = 1999
+  AND c.sales_cnt / NULLIF(p.sales_cnt, 0) < 0.9
+ORDER BY sales_cnt_diff, sales_amt_diff
+LIMIT 100;
+```<|im_end|>

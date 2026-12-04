@@ -1,0 +1,141 @@
+{
+  "arms": {
+    "control": {
+      "run": "62554329-truncated-canonical-substitute",
+      "answers": 984,
+      "correct": 234,
+      "median_s": 107.205895125,
+      "mean_s": 167.49441712640652,
+      "p90_s": 412.0127616258,
+      "p95_s": 536.6358768880999,
+      "p99_s": 812.6955055143097,
+      "first_prefill_pct": 83.01878065939188,
+      "all_prefill_pct": 76.37060217337968,
+      "db_hit_pct": 4.536862003780718,
+      "suffix_accept_pct": 63.93708994826716,
+      "accepted_per_100_reported_output": 81.22143092675782,
+      "catalog_task_pct": 89.2,
+      "accuracy_pct": 23.4,
+      "engine_flush_markers": 8,
+      "stream": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+      "rate": 60.0,
+      "drain": null,
+      "lookups": {
+        "substitutions": 195,
+        "miss": 1377,
+        "hit": 72,
+        "bypass": 77,
+        "coalesced": 61
+      },
+      "bypass_reasons": {
+        "not_single_parameter_free_select": 52,
+        "unstable_or_unverified_function": 3,
+        "unordered_limit": 14,
+        "non_benchmark_source": 8
+      },
+      "sql_timing": {
+        "by_database": {
+          "tpch_sf100": {
+            "executed": 544,
+            "timeouts": 404,
+            "success_over_60s": 1
+          },
+          "tpch_sf10": {
+            "executed": 153
+          },
+          "tpcds_sf10": {
+            "executed": 757,
+            "timeouts": 9
+          }
+        },
+        "work_seconds": {
+          "tool_internal_work_s": 260.4260662139859,
+          "agent_sql_work_s": 28257.809298108798,
+          "grading_work_s": 11841.328367196955
+        },
+        "successful_over_60s_stored": 1,
+        "distinct_over_60s_with_later_hit": 0,
+        "later_completed_hits": 0,
+        "joined_over_60s": 0
+      }
+    },
+    "combined": {
+      "run": "62560805-truncated-canonical-substitute",
+      "answers": 982,
+      "correct": 217,
+      "median_s": 101.118277746,
+      "mean_s": 174.75622482553462,
+      "p90_s": 489.4197685549,
+      "p95_s": 619.5860820667992,
+      "p99_s": 839.2175910137089,
+      "first_prefill_pct": 81.9143599359319,
+      "all_prefill_pct": 79.02817881839559,
+      "db_hit_pct": 4.797297297297297,
+      "suffix_accept_pct": 63.66807077671859,
+      "accepted_per_100_reported_output": 81.38848975270362,
+      "catalog_task_pct": 89.3,
+      "accuracy_pct": 21.7,
+      "engine_flush_markers": 8,
+      "stream": "88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490",
+      "rate": 60.0,
+      "drain": null,
+      "lookups": {
+        "substitutions": 181,
+        "miss": 1290,
+        "hit": 71,
+        "bypass": 85,
+        "coalesced": 34
+      },
+      "bypass_reasons": {
+        "not_single_parameter_free_select": 47,
+        "session_dependent": 11,
+        "unordered_limit": 26,
+        "non_benchmark_source": 1
+      },
+      "sql_timing": {
+        "by_database": {
+          "tpch_sf100": {
+            "executed": 434,
+            "success_over_60s": 20,
+            "timeouts": 285
+          },
+          "tpch_sf10": {
+            "executed": 138
+          },
+          "tpcds_sf10": {
+            "executed": 803,
+            "timeouts": 3
+          }
+        },
+        "work_seconds": {
+          "tool_internal_work_s": 328.69490718329325,
+          "agent_sql_work_s": 30878.68670335831,
+          "grading_work_s": 11368.22672117711
+        },
+        "successful_over_60s_stored": 20,
+        "distinct_over_60s_with_later_hit": 3,
+        "later_completed_hits": 6,
+        "joined_over_60s": 2
+      }
+    }
+  },
+  "paired": {
+    "matched": 967,
+    "gained_correct": 50,
+    "lost_correct": 67,
+    "control": {
+      "mean": 167.54216946844053,
+      "median": 107.907538478,
+      "p90": 411.9599059926,
+      "p95": 536.5118149681999,
+      "p99": 796.4269433931607
+    },
+    "combined": {
+      "mean": 175.0929404917146,
+      "median": 101.191996845,
+      "p90": 489.88164254619994,
+      "p95": 616.8686370007993,
+      "p99": 842.0851328250607
+    }
+  }
+}

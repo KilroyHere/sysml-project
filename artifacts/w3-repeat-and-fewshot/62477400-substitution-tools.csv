@@ -1,0 +1,6 @@
+tool,answered_tasks_calling,calls,mean_wait_s,median_wait_s,p95_wait_s,mean_execution_s,median_execution_s,p95_execution_s,mean_wait_per_answered_task_s,mean_execution_per_answered_task_s
+execute_sql,821,1950,15.723971,9.095332,44.676525,16.231173,0.658634,62.148874,31.160308,32.165434
+describe_table,530,1913,14.672571,4.988384,44.337033,0.012857,0.000111,0.095807,28.525029,0.024995
+cached_queries,884,1099,14.789150,7.451268,43.815377,0.001111,0.000421,0.002962,16.517557,0.001241
+list_tables,4,4,11.417471,0.782031,37.724325,0.107813,0.000749,0.365381,0.046412,0.000438
+sample_rows,0,0,,,,,,,0,0

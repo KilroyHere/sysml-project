@@ -1,0 +1,14 @@
+```sql
+WITH sales AS (
+    SELECT ws.ws_ext_discount_amt,
+           AVG(ws.ws_ext_discount_amt) OVER (PARTITION BY ws.ws_item_sk) AS item_avg_discount
+    FROM web_sales AS ws
+    JOIN item AS i ON i.i_item_sk = ws.ws_item_sk
+    JOIN date_dim AS d ON d.d_date_sk = ws.ws_sold_date_sk
+    WHERE i.i_manufact_id = 578
+      AND d.d_date BETWEEN DATE '2001-02-25' AND DATE '2001-05-26'
+)
+SELECT SUM(ws_ext_discount_amt) AS total_discount
+FROM sales
+WHERE ws_ext_discount_amt > 1.3 * item_avg_discount;
+```

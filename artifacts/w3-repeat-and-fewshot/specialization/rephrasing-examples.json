@@ -1,0 +1,3142 @@
+[
+  {
+    "tenant": "tpch_sf100",
+    "template": "h19",
+    "qid": "w3mix-s0-0002",
+    "variant_qid": "w3mix-s0-0254",
+    "question": "What is the discounted revenue from air shipments delivered in person for three part groups: Brand#53 parts in small containers (SM CASE, BOX, PACK, PKG) of size 1-5 ordered in quantities 6 to 16; Brand#51 parts in medium containers (MED BAG, BOX, PKG, PACK) of size 1-10 with quantity 14 to 24; and Brand#25 parts in large containers (LG CASE, BOX, PACK, PKG) of size 1-15 with quantity 26 to 36? One total.",
+    "rephrasing": "I need a single revenue number (extended price after discount) for lines shipped by air or regular air with the instruction to deliver in person, where the line fits one of three profiles: brand Brand#53 in a small case, box, pack or package, size between 1 and 5, quantity 6 through 16; brand Brand#51 in a medium bag, box, package or pack, size 1 to 10, quantity 14 through 24; or brand Brand#25 in a large case, box, pack or package, size 1 to 15, quantity 26 through 36.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0004",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0016",
+      "teacher-0006"
+    ],
+    "cosine": 0.6536307853505473,
+    "gap": 0.0036495526631672437
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h14",
+    "qid": "w3mix-s0-0006",
+    "variant_qid": "w3mix-s0-0008",
+    "question": "Can you work out how big a slice of our discounted revenue was driven by promotions, for things that shipped during January of 1993? Treat a part as promotional if its type begins with PROMO, and give me that share as a percentage.",
+    "rephrasing": "Promo revenue % of shipments in January 1993.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0006",
+      "teacher-0007"
+    ],
+    "cosine": 0.751721528433014,
+    "gap": 0.013286014397939083
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h14",
+    "qid": "w3mix-s0-0006",
+    "variant_qid": "w3mix-s0-0160",
+    "question": "Can you work out how big a slice of our discounted revenue was driven by promotions, for things that shipped during January of 1993? Treat a part as promotional if its type begins with PROMO, and give me that share as a percentage.",
+    "rephrasing": "What percentage of revenue in January 1993 came from promotional parts? Use line items shipped that month, revenue = extended price x (1 - discount), promotional = part type starting with 'PROMO'. One number.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0004"
+    ],
+    "cosine": 0.8311544781605641,
+    "gap": 0.013286014397939083
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t32",
+    "qid": "w3mix-s0-0009",
+    "variant_qid": "w3mix-s0-0306",
+    "question": "For manufacturer #311, add up the extended discount amounts of catalog sales sold 1998-01-18 through 1998-04-18 (inclusive) whose discount is above 1.3x the item's mean ext discount in that date range.",
+    "rephrasing": "What is the total excess discount amount on catalog sales of manufacturer 311's items between 1998-01-18 and 1998-04-18, where excess means the sale's extended discount is more than 1.3 times that item's average extended discount over the same period? One number.",
+    "exact": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0018"
+    ],
+    "cosine": 0.7814294348778169,
+    "gap": 0.04441918929417932
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t67",
+    "qid": "w3mix-s0-0011",
+    "variant_qid": "w3mix-s0-0322",
+    "question": "For 1999, compute store sales (sales price times quantity) at every rollup level of category > class > brand > product name > year > quarter > month > store id, rank the rows within each category by sales (highest = 1), and keep the top 100 per category. Show the eight attributes, the sales and the rank, sorted by those columns in order with nulls first; 100 rows.",
+    "rephrasing": "GROUP BY ROLLUP(i_category, i_class, i_brand, i_product_name, d_year, d_qoy, d_moy, s_store_id) over store_sales in the 12 months of 1999, sumsales = sum(coalesce(ss_sales_price*ss_quantity, 0)); rk = rank() over (partition by i_category order by sumsales desc); keep rk <= 100. Output all columns plus sumsales, rk, ordered by every column nulls first; limit 100.",
+    "exact": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0011"
+    ],
+    "alternative": [
+      "teacher-0011",
+      "teacher-0000",
+      "teacher-0018"
+    ],
+    "cosine": 0.7363587483077261,
+    "gap": 0.030357857545216915
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h06",
+    "qid": "w3mix-s0-0013",
+    "variant_qid": "w3mix-s0-0206",
+    "question": "Here's a what-if: looking at everything shipped in calendar year 1995, take the small lines (fewer than 24 units) that got a discount of about 7%, meaning anywhere from 0.06 to 0.08, and add up extended price multiplied by the discount. I just need that single total.",
+    "rephrasing": "Discount revenue for 1995 shipments, discount 0.06-0.08 inclusive, quantity < 24: sum(extprice*discount).",
+    "exact": [
+      "teacher-0007",
+      "teacher-0016",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0009"
+    ],
+    "cosine": 0.7007434735951062,
+    "gap": 0.04955450693766272
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h04",
+    "qid": "w3mix-s0-0014",
+    "variant_qid": "w3mix-s0-0244",
+    "question": "For orders placed during the three months from July 1997 through September 1997, how many orders in each priority class had at least one line item received later than its commit date? List the priority and the count, ordered by priority.",
+    "rephrasing": "Count orders with o_orderdate >= '1997-07-01' and o_orderdate < '1997-10-01' for which some lineitem row has l_commitdate < l_receiptdate; group by o_orderpriority, order by o_orderpriority.",
+    "exact": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0000"
+    ],
+    "cosine": 0.5896364108481479,
+    "gap": 0.04382401704788208
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0015",
+    "variant_qid": "w3mix-s0-0749",
+    "question": "I'm curious how much business flowed between IRAN and ROMANIA over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "rephrasing": "What was the shipping volume between IRAN and ROMANIA in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0010",
+      "teacher-0016"
+    ],
+    "cosine": 0.8697729061575397,
+    "gap": 0.03563380241394043
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h01",
+    "qid": "w3mix-s0-0018",
+    "variant_qid": "w3mix-s0-0824",
+    "question": "I'm trying to see how much we had billed and shipped as of September 17, 1998, which is 75 days before December 1, 1998. Could you split all lines shipped up to then by return flag and status, and for each combination tell me the total quantity, the total extended price, that total after discount, the total after discount plus tax, the average quantity, average extended price and average discount, and how many lines there were? Order it by return flag and then status.",
+    "rephrasing": "Give me a pricing summary of every line item shipped on or before September 17, 1998, grouped by return flag and line status: total quantity, total base price, total discounted price, total charge including tax, average quantity, average price, average discount and the number of line items. Sort by return flag, then line status.",
+    "exact": [
+      "teacher-0016",
+      "teacher-0007",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0016",
+      "teacher-0015",
+      "teacher-0007"
+    ],
+    "cosine": 0.7210830872125631,
+    "gap": 0.03383588790893555
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t04",
+    "qid": "w3mix-s0-0025",
+    "variant_qid": "w3mix-s0-0141",
+    "question": "year_total per c_customer_id, d_year and channel (store_sales/ss_customer_sk, catalog_sales/cs_bill_customer_sk, web_sales/ws_bill_customer_sk) = sum(((ext_list_price - ext_wholesale_cost - ext_discount_amt) + ext_sales_price) / 2). Keep customers with all three 2000 totals > 0 where catalog 2001/2000 > store 2001/2000 and catalog ratio > web ratio; return customer_id, customer_first_name, customer_last_name, customer_preferred_cust_flag ORDER BY those four, LIMIT 100.",
+    "rephrasing": "Customers whose catalog growth 2000->2001 beat store and web growth (yearly value = ((list - wholesale - discount) + sales price)/2): id, first, last, preferred flag. Sorted, 100.",
+    "exact": [
+      "teacher-0011",
+      "teacher-0000",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0000",
+      "teacher-0011"
+    ],
+    "cosine": 0.6652790595074533,
+    "gap": 0.025208860635757446
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t67",
+    "qid": "w3mix-s0-0031",
+    "variant_qid": "w3mix-s0-0322",
+    "question": "1999 store sales rollup category\u2192store id, top 100 per category by sales. First 100 rows.",
+    "rephrasing": "GROUP BY ROLLUP(i_category, i_class, i_brand, i_product_name, d_year, d_qoy, d_moy, s_store_id) over store_sales in the 12 months of 1999, sumsales = sum(coalesce(ss_sales_price*ss_quantity, 0)); rk = rank() over (partition by i_category order by sumsales desc); keep rk <= 100. Output all columns plus sumsales, rk, ordered by every column nulls first; limit 100.",
+    "exact": [
+      "teacher-0011",
+      "teacher-0018",
+      "teacher-0001"
+    ],
+    "alternative": [
+      "teacher-0011",
+      "teacher-0000",
+      "teacher-0018"
+    ],
+    "cosine": 0.6537940286668477,
+    "gap": 0.02407502134641004
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h06",
+    "qid": "w3mix-s0-0036",
+    "variant_qid": "w3mix-s0-0189",
+    "question": "Discount revenue for 1997 shipments, discount 0.07-0.09 inclusive, quantity < 25: sum(extprice*discount).",
+    "rephrasing": "How much additional revenue would we have earned in 1997 without discounts between 0.07 and 0.09 on line items with quantity below 25? That is the sum of extended price times discount over lines shipped in 1997. One number.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.7594168502476419,
+    "gap": 0.009401480356852177
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h18",
+    "qid": "w3mix-s0-0037",
+    "variant_qid": "w3mix-s0-0315",
+    "question": "Who are our large-volume customers? List orders whose total quantity across line items exceeds 312, with customer name, customer key, order key, order date, order total price and total quantity; most expensive orders first, then by order date; top 100.",
+    "rephrasing": "Orders with total line quantity > 312: customer name, custkey, orderkey, orderdate, totalprice, summed qty. Totalprice desc, date; 100.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0003",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0003",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "cosine": 0.715939729544625,
+    "gap": 0.03493381539980572
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h13",
+    "qid": "w3mix-s0-0038",
+    "variant_qid": "w3mix-s0-0479",
+    "question": "I'd like a histogram of how many orders each customer has, with customers who never ordered counted as zero. Leave out any order whose comment contains the word 'unusual' somewhere before 'accounts'. For each order count, tell me how many customers fall into it, most common bucket first and larger counts first when tied.",
+    "rephrasing": "Left join customer to orders on c_custkey = o_custkey AND o_comment NOT LIKE '%unusual%accounts%'; count o_orderkey per c_custkey as c_count, then count(*) AS custdist per c_count. ORDER BY custdist DESC, c_count DESC.",
+    "exact": [
+      "teacher-0003",
+      "teacher-0002",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0000",
+      "teacher-0003"
+    ],
+    "cosine": 0.580100213066438,
+    "gap": 0.003993670145670536
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h13",
+    "qid": "w3mix-s0-0038",
+    "variant_qid": "w3mix-s0-0589",
+    "question": "I'd like a histogram of how many orders each customer has, with customers who never ordered counted as zero. Leave out any order whose comment contains the word 'unusual' somewhere before 'accounts'. For each order count, tell me how many customers fall into it, most common bucket first and larger counts first when tied.",
+    "rephrasing": "Orders-per-customer distribution, excluding comments matching '%unusual%accounts%': c_count, custdist; custdist desc, c_count desc.",
+    "exact": [
+      "teacher-0003",
+      "teacher-0002",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0000",
+      "teacher-0003",
+      "teacher-0002"
+    ],
+    "cosine": 0.6249971576248865,
+    "gap": 0.003993670145670536
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t51",
+    "qid": "w3mix-s0-0039",
+    "variant_qid": "w3mix-s0-0192",
+    "question": "2002: item/day pairs where cumulative web sales beat cumulative store sales. First 100 by item, date.",
+    "rephrasing": "For 2002, track each item's year-to-date sales (sales price) day by day on the web and in stores, and show the days on which the item's running web total was ahead of its running store total. Return item key, date, web and store running totals, and the running maximum of each; ordered by item then date; 100 rows.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0018",
+      "teacher-0001"
+    ],
+    "cosine": 0.6975062340492081,
+    "gap": 0.01102321346600843
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t61",
+    "qid": "w3mix-s0-0041",
+    "variant_qid": "w3mix-s0-0521",
+    "question": "Jewelry, May 1998, GMT -5 stores and customers: promo (dmail/email/TV) store sales vs all store sales, plus percent.",
+    "rephrasing": "What share of Jewelry store revenue in May 1998 came from promoted sales (promotions run by direct mail, email or TV), considering only stores in GMT offset -5 and customers whose current address is in the same offset? Return promotional sales, total sales and the promotional percentage.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0005"
+    ],
+    "alternative": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0008"
+    ],
+    "cosine": 0.7681276213355674,
+    "gap": 0.0025844474633534564
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0045",
+    "variant_qid": "w3mix-s0-0250",
+    "question": "What was the shipping volume between FRANCE and MOZAMBIQUE in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "rephrasing": "FRANCE/MOZAMBIQUE two-way trade, ships 1995-1996: revenue by supplier nation, customer nation, ship year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "cosine": 0.8064859282896186,
+    "gap": 0.014835039774576786
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h01",
+    "qid": "w3mix-s0-0047",
+    "variant_qid": "w3mix-s0-0824",
+    "question": "Lineitem summary through 1998-09-17 (75 days before 1998-12-01): per returnflag/linestatus, sums of qty, base price, disc price, charge; avg qty, price, discount; row count.",
+    "rephrasing": "Give me a pricing summary of every line item shipped on or before September 17, 1998, grouped by return flag and line status: total quantity, total base price, total discounted price, total charge including tax, average quantity, average price, average discount and the number of line items. Sort by return flag, then line status.",
+    "exact": [
+      "teacher-0016",
+      "teacher-0006",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0016",
+      "teacher-0015",
+      "teacher-0007"
+    ],
+    "cosine": 0.7171520004967494,
+    "gap": 0.014230787754058838
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h10",
+    "qid": "w3mix-s0-0049",
+    "variant_qid": "w3mix-s0-0879",
+    "question": "I'm putting together a list of customers who might be unhappy. Focus on orders they placed in the three months from May 1994 through July 1994, and for each customer total the discounted value of the lines they sent back (return flag R). Give me the 20 with the largest returned amount, along with their customer key, name, account balance, nation, address, phone number and comment.",
+    "rephrasing": "Top 20 customers by returned-line revenue, orders 1994-05-01 to 1994-08-01 exclusive: custkey, name, revenue, acctbal, nation, address, phone, comment.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0016",
+      "teacher-0015"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0004",
+      "teacher-0018"
+    ],
+    "cosine": 0.6177035839345735,
+    "gap": 0.0549015998840332
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h18",
+    "qid": "w3mix-s0-0051",
+    "variant_qid": "w3mix-s0-0454",
+    "question": "Who are our large-volume customers? List orders whose total quantity across line items exceeds 315, with customer name, customer key, order key, order date, order total price and total quantity; most expensive orders first, then by order date; top 100.",
+    "rephrasing": "I'd like to find the really big orders, anything where the quantities on all the line items add up to more than 315 units. For each one show me who ordered it (name and customer key), the order key and date, the order's total price and the summed quantity. Sort by total price from highest down, earlier dates first on ties, and stop at 100 rows.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0003",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0015",
+      "teacher-0018"
+    ],
+    "cosine": 0.8126094955627725,
+    "gap": 0.011705597241719545
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h08",
+    "qid": "w3mix-s0-0052",
+    "variant_qid": "w3mix-s0-0811",
+    "question": "INDONESIA supplier share of ASIA customer revenue on 'SMALL ANODIZED BRASS', per order year 1995-1996.",
+    "rephrasing": "What market share did INDONESIA suppliers have among ASIA customers for 'SMALL ANODIZED BRASS' parts in 1995 and 1996? For each order year give INDONESIA's share of the discounted revenue (extended price x (1 - discount)), ordered by year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0012"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0017"
+    ],
+    "cosine": 0.8719020970993411,
+    "gap": 8.589029312133789e-05
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h14",
+    "qid": "w3mix-s0-0054",
+    "variant_qid": "w3mix-s0-0271",
+    "question": "Promo revenue % of shipments in November 1997.",
+    "rephrasing": "Can you work out how big a slice of our discounted revenue was driven by promotions, for things that shipped during November of 1997? Treat a part as promotional if its type begins with PROMO, and give me that share as a percentage.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0007",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0016"
+    ],
+    "cosine": 0.7574521700545874,
+    "gap": 0.048585851987202944
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h14",
+    "qid": "w3mix-s0-0054",
+    "variant_qid": "w3mix-s0-0903",
+    "question": "Promo revenue % of shipments in November 1997.",
+    "rephrasing": "Over lineitem joined to part with l_shipdate >= '1997-11-01' and < '1997-12-01', compute 100 * sum(CASE WHEN p_type LIKE 'PROMO%' THEN l_extendedprice*(1-l_discount) ELSE 0 END) / sum(l_extendedprice*(1-l_discount)) AS promo_revenue.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0007",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0016"
+    ],
+    "cosine": 0.5044193671755377,
+    "gap": 0.048585851987202944
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h08",
+    "qid": "w3mix-s0-0055",
+    "variant_qid": "w3mix-s0-0119",
+    "question": "What market share did SAUDI ARABIA suppliers have among MIDDLE EAST customers for 'SMALL ANODIZED TIN' parts in 1995 and 1996? For each order year give SAUDI ARABIA's share of the discounted revenue (extended price x (1 - discount)), ordered by year.",
+    "rephrasing": "Within the MIDDLE EAST region, I'd like to know what fraction of the money customers spent on SMALL ANODIZED TIN parts went to suppliers located in SAUDI ARABIA. Please do it separately for orders placed in 1995 and in 1996, counting revenue as extended price after discount, and list each year with its share in year order.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0012",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0017",
+      "teacher-0007"
+    ],
+    "cosine": 0.8340174873391659,
+    "gap": 0.02414599061012268
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h08",
+    "qid": "w3mix-s0-0055",
+    "variant_qid": "w3mix-s0-0643",
+    "question": "What market share did SAUDI ARABIA suppliers have among MIDDLE EAST customers for 'SMALL ANODIZED TIN' parts in 1995 and 1996? For each order year give SAUDI ARABIA's share of the discounted revenue (extended price x (1 - discount)), ordered by year.",
+    "rephrasing": "SAUDI ARABIA supplier share of MIDDLE EAST customer revenue on 'SMALL ANODIZED TIN', per order year 1995-1996.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0012",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0012",
+      "teacher-0019"
+    ],
+    "cosine": 0.8751430600630706,
+    "gap": 0.007527430852254269
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h15",
+    "qid": "w3mix-s0-0069",
+    "variant_qid": "w3mix-s0-0671",
+    "question": "Who was the top supplier in the quarter starting January 1993? Find the supplier(s) with the highest total discounted revenue from line items shipped from 1993-01-01 up to 1993-04-01 (exclusive) and show supplier key, name, address, phone and total revenue, ordered by supplier key.",
+    "rephrasing": "Highest-revenue supplier for shipments January 1993 to March 1993: suppkey, name, address, phone, revenue.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0012"
+    ],
+    "cosine": 0.7287518763285373,
+    "gap": 0.01273876428604126
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h17",
+    "qid": "w3mix-s0-0070",
+    "variant_qid": "w3mix-s0-0512",
+    "question": "sum(l_extendedprice) / 7.0 AS avg_yearly over lineitem join part where p_brand = 'Brand#31', p_container = 'LG CASE' and l_quantity < 0.2 * avg(l_quantity) of the same part (correlated on l_partkey = p_partkey).",
+    "rephrasing": "What would be the average yearly revenue loss if we stopped filling small orders of Brand#31 parts packed in 'LG CASE'? Small means a line quantity under 20% of that part's average line quantity; report the total extended price of such lines divided by 7 years.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0009",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0017"
+    ],
+    "cosine": 0.45408051014871925,
+    "gap": 0.06149691343307495
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t62",
+    "qid": "w3mix-s0-0071",
+    "variant_qid": "w3mix-s0-0616",
+    "question": "Web shipping lag report for 2000 (by ship date): per first-20-chars warehouse name, sm_type and web_name, the number of web_sales lines shipped within 30 days, 31-60, 61-90, 91-120 and more than 120 days after sale. Order by warehouse, ship mode type, site name; limit 100.",
+    "rephrasing": "For web orders shipped in 2000, count orders by shipping delay (ship date minus sold date: up to 30 days, 31-60, 61-90, 91-120, over 120) for each warehouse (first 20 characters of its name), ship mode type and web site name. Sort by those three columns, nulls first; 100 rows.",
+    "exact": [
+      "teacher-0010",
+      "teacher-0008",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0010",
+      "teacher-0008",
+      "teacher-0002"
+    ],
+    "cosine": 0.769823677065611,
+    "gap": 0.03772821029027307
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t59",
+    "qid": "w3mix-s0-0072",
+    "variant_qid": "w3mix-s0-0237",
+    "question": "For each store and each week of 1998, compare sales by day of week with the same week a year later (1999): show store name, store id, week sequence and seven ratios (Sunday through Saturday) of the 1998 day's sales to the 1999 day's sales. Order by store name, store id, week; 100 rows.",
+    "rephrasing": "How well did each store's weekday pattern hold up from 1998 into 1999? For every week in 1998, divide that store's Sunday sales by its Sunday sales in the matching week 52 weeks later, and do the same for Monday through Saturday. I'd like the store name, store id, the week number (week sequence) and those seven ratios, sorted by store name, id and week, first 100 rows.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0018",
+      "teacher-0001"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0018",
+      "teacher-0005"
+    ],
+    "cosine": 0.857174483823193,
+    "gap": 0.018351227045059204
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h21",
+    "qid": "w3mix-s0-0075",
+    "variant_qid": "w3mix-s0-0504",
+    "question": "ROMANIA suppliers that were the sole late supplier on filled multi-supplier orders: s_name, numwait; numwait desc, name; 100.",
+    "rephrasing": "I want to name and shame suppliers from ROMANIA. Look at completed orders (status F) that involved more than one supplier, and find cases where this supplier's line was received after its commit date but every other supplier on that order was on time. For each supplier, how many such lines are there? Show the name and the count, worst offenders first, alphabetical on ties, up to 100.",
+    "exact": [
+      "teacher-0012",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "alternative": [
+      "teacher-0012",
+      "teacher-0002",
+      "teacher-0004"
+    ],
+    "cosine": 0.6505071195561954,
+    "gap": 0.04709364970525104
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h08",
+    "qid": "w3mix-s0-0079",
+    "variant_qid": "w3mix-s0-0748",
+    "question": "What market share did IRAN suppliers have among MIDDLE EAST customers for 'STANDARD ANODIZED NICKEL' parts in 1995 and 1996? For each order year give IRAN's share of the discounted revenue (extended price x (1 - discount)), ordered by year.",
+    "rephrasing": "Within the MIDDLE EAST region, I'd like to know what fraction of the money customers spent on STANDARD ANODIZED NICKEL parts went to suppliers located in IRAN. Please do it separately for orders placed in 1995 and in 1996, counting revenue as extended price after discount, and list each year with its share in year order.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0018",
+      "teacher-0012"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0007",
+      "teacher-0012"
+    ],
+    "cosine": 0.8394297174648796,
+    "gap": 0.017198572556177794
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h15",
+    "qid": "w3mix-s0-0081",
+    "variant_qid": "w3mix-s0-0130",
+    "question": "For goods shipped over the three months from the start of February 1997 to the end of April 1997, I'd like to know which supplier brought in the most money after discounts. Give me their key, name, address and phone along with the revenue figure, and if several suppliers tie for the top, list all of them by supplier key.",
+    "rephrasing": "Highest-revenue supplier for shipments February 1997 to April 1997: suppkey, name, address, phone, revenue.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0012"
+    ],
+    "cosine": 0.7194761024112852,
+    "gap": 0.014388422171274784
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h02",
+    "qid": "w3mix-s0-0083",
+    "variant_qid": "w3mix-s0-0530",
+    "question": "Cheapest EUROPE suppliers for size-41 parts with type ending 'COPPER': acctbal, supplier, nation, partkey, mfgr, address, phone, comment. Sort acctbal desc, nation, supplier, partkey; 100 rows.",
+    "rephrasing": "For part rows with p_size = 41 and p_type LIKE '%COPPER', return s_acctbal, s_name, n_name, p_partkey, p_mfgr, s_address, s_phone, s_comment for suppliers in region 'EUROPE' whose ps_supplycost equals the minimum ps_supplycost of that part among EUROPE suppliers. ORDER BY s_acctbal DESC, n_name, s_name, p_partkey LIMIT 100.",
+    "exact": [
+      "teacher-0012",
+      "teacher-0017",
+      "teacher-0011"
+    ],
+    "alternative": [
+      "teacher-0011",
+      "teacher-0000",
+      "teacher-0012"
+    ],
+    "cosine": 0.6675234932457653,
+    "gap": 0.044010256727536556
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h02",
+    "qid": "w3mix-s0-0083",
+    "variant_qid": "w3mix-s0-0712",
+    "question": "Cheapest EUROPE suppliers for size-41 parts with type ending 'COPPER': acctbal, supplier, nation, partkey, mfgr, address, phone, comment. Sort acctbal desc, nation, supplier, partkey; 100 rows.",
+    "rephrasing": "In the EUROPE region, which suppliers offer COPPER parts of size 41 at the lowest supply cost available in that region? For each such part list the supplier's account balance, supplier name, nation, part key, manufacturer, supplier address, phone and comment, ordered by account balance descending, then nation, supplier name and part key; top 100.",
+    "exact": [
+      "teacher-0012",
+      "teacher-0017",
+      "teacher-0011"
+    ],
+    "alternative": [
+      "teacher-0012",
+      "teacher-0017",
+      "teacher-0004"
+    ],
+    "cosine": 0.8526118925614548,
+    "gap": 0.0016379952430725098
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h02",
+    "qid": "w3mix-s0-0083",
+    "variant_qid": "w3mix-s0-0899",
+    "question": "Cheapest EUROPE suppliers for size-41 parts with type ending 'COPPER': acctbal, supplier, nation, partkey, mfgr, address, phone, comment. Sort acctbal desc, nation, supplier, partkey; 100 rows.",
+    "rephrasing": "We're sourcing COPPER parts in size 41 and want to know, part by part, which supplier based in EUROPE quotes the cheapest supply cost among all suppliers in that region. Please show the supplier's account balance and name, their nation, the part key and manufacturer, and the supplier's address, phone and comment. Wealthiest suppliers first (by account balance), then by nation, supplier name and part key, and only the first 100.",
+    "exact": [
+      "teacher-0012",
+      "teacher-0017",
+      "teacher-0011"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0017",
+      "teacher-0012"
+    ],
+    "cosine": 0.763070888467633,
+    "gap": 0.0016379952430725098
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h06",
+    "qid": "w3mix-s0-0084",
+    "variant_qid": "w3mix-s0-0581",
+    "question": "Discount revenue for 1993 shipments, discount 0.02-0.04 inclusive, quantity < 24: sum(extprice*discount).",
+    "rephrasing": "How much additional revenue would we have earned in 1993 without discounts between 0.02 and 0.04 on line items with quantity below 24? That is the sum of extended price times discount over lines shipped in 1993. One number.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.7745680469973232,
+    "gap": 0.0031683842341104773
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t77",
+    "qid": "w3mix-s0-0090",
+    "variant_qid": "w3mix-s0-0564",
+    "question": "Sales, returns and profit net of return losses for August 20, 2001 through September 19, 2001, by channel: per store for the store channel, per call center for the catalog channel, and per web page for the web channel, with channel subtotals and a grand total. Show channel, id, sales, returns and profit, ordered by channel, id, returns descending; 100 rows.",
+    "rephrasing": "Could you put together a 30-day channel report for August 20, 2001 to September 19, 2001? For stores break it out by store, for the catalog by call center, and for the web by web page; for each give me total sales, total returns, and profit after subtracting return losses. Add a subtotal for each channel and an overall total line, sort by channel and id (with the larger returns first among ties), and cap it at 100 lines.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0016",
+      "teacher-0010"
+    ],
+    "cosine": 0.751507961545259,
+    "gap": 0.01974475383758545
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t07",
+    "qid": "w3mix-s0-0093",
+    "variant_qid": "w3mix-s0-0560",
+    "question": "Show item id and four averages (quantity, list price, coupon amount, sales price) of 2000 in-store purchases by male, widowed, college-educated shoppers, counting only promotions where email is 'N' or event is 'N'; ordered by item id, top 100.",
+    "rephrasing": "Per item id: avg ss_quantity, avg list price, avg coupon amt, avg sales price over 2000 store sales where the customer demographic is gender M, marital status W, education 'College', and the promo has channel_email = 'N' or channel_event = 'N'. Sort by item id, limit 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0009",
+      "teacher-0008",
+      "teacher-0011"
+    ],
+    "cosine": 0.734257706803802,
+    "gap": 0.011885176102320316
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h10",
+    "qid": "w3mix-s0-0094",
+    "variant_qid": "w3mix-s0-0327",
+    "question": "I'm putting together a list of customers who might be unhappy. Focus on orders they placed in the three months from June 1994 through August 1994, and for each customer total the discounted value of the lines they sent back (return flag R). Give me the 20 with the largest returned amount, along with their customer key, name, account balance, nation, address, phone number and comment.",
+    "rephrasing": "Top 20 customers by returned-line revenue, orders 1994-06-01 to 1994-09-01 exclusive: custkey, name, revenue, acctbal, nation, address, phone, comment.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0016",
+      "teacher-0015"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0004",
+      "teacher-0008"
+    ],
+    "cosine": 0.6226659849943342,
+    "gap": 0.0281009475390116
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h10",
+    "qid": "w3mix-s0-0094",
+    "variant_qid": "w3mix-s0-0768",
+    "question": "I'm putting together a list of customers who might be unhappy. Focus on orders they placed in the three months from June 1994 through August 1994, and for each customer total the discounted value of the lines they sent back (return flag R). Give me the 20 with the largest returned amount, along with their customer key, name, account balance, nation, address, phone number and comment.",
+    "rephrasing": "Which 20 customers caused the most lost revenue through returned items on orders placed in the quarter starting June 1994? For each, show customer key, name, lost revenue (discounted extended price of returned lines), account balance, nation, address, phone and comment, largest loss first.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0016",
+      "teacher-0015"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0010"
+    ],
+    "cosine": 0.6418210637650636,
+    "gap": 0.055123090744018555
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t75",
+    "qid": "w3mix-s0-0098",
+    "variant_qid": "w3mix-s0-0168",
+    "question": "Books: brand/class/manufacturer combos whose net (post-return) all-channel units dropped >10% from 2000 to 2001. Counts and diffs, worst first, 100.",
+    "rephrasing": "I'm worried about shrinking lines in Books. Combining stores, catalog and web, and netting out returns, find each brand/class/category/manufacturer combination whose units sold in 2001 came in under 90 percent of what it sold in 2000. For each, show both years, the four ids, last year's and this year's net units, the change in units and the change in net sales dollars. Largest declines first (by units, then dollars), up to 100 rows.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0004",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0011",
+      "teacher-0007"
+    ],
+    "cosine": 0.5824114331917907,
+    "gap": 0.03891762097676593
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h14",
+    "qid": "w3mix-s0-0101",
+    "variant_qid": "w3mix-s0-0313",
+    "question": "Promo revenue % of shipments in April 1995.",
+    "rephrasing": "What percentage of revenue in April 1995 came from promotional parts? Use line items shipped that month, revenue = extended price x (1 - discount), promotional = part type starting with 'PROMO'. One number.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0015"
+    ],
+    "cosine": 0.7576713771720306,
+    "gap": 0.017385919888814272
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h04",
+    "qid": "w3mix-s0-0103",
+    "variant_qid": "w3mix-s0-0590",
+    "question": "Count orders with o_orderdate >= '1997-09-01' and o_orderdate < '1997-12-01' for which some lineitem row has l_commitdate < l_receiptdate; group by o_orderpriority, order by o_orderpriority.",
+    "rephrasing": "Orders dated 1997-09-01 up to (not incl.) 1997-12-01 with any line received after commit date: count per orderpriority, sorted by priority.",
+    "exact": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0000"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "cosine": 0.7475629060649049,
+    "gap": 0.01275656620661414
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h21",
+    "qid": "w3mix-s0-0104",
+    "variant_qid": "w3mix-s0-0148",
+    "question": "UNITED KINGDOM suppliers that were the sole late supplier on filled multi-supplier orders: s_name, numwait; numwait desc, name; 100.",
+    "rephrasing": "Which UNITED KINGDOM suppliers kept multi-supplier orders waiting? Count, per supplier, the line items in finished ('F') orders where that supplier was the only one to deliver late (receipt after commit date) while the other suppliers on the same order delivered on time. Show supplier name and count, most waiting first, then by name; top 100.",
+    "exact": [
+      "teacher-0012",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0012",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "cosine": 0.7573500651405906,
+    "gap": 0.008957326412200928
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0105",
+    "variant_qid": "w3mix-s0-0240",
+    "question": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('SAUDI ARABIA', 'MOROCCO') or ('MOROCCO', 'SAUDI ARABIA') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "rephrasing": "What was the shipping volume between SAUDI ARABIA and MOROCCO in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "cosine": 0.5595360905882817,
+    "gap": 0.04866008957227075
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0105",
+    "variant_qid": "w3mix-s0-0499",
+    "question": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('SAUDI ARABIA', 'MOROCCO') or ('MOROCCO', 'SAUDI ARABIA') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "rephrasing": "I'm curious how much business flowed between SAUDI ARABIA and MOROCCO over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0010"
+    ],
+    "cosine": 0.5481864996341211,
+    "gap": 0.04866008957227075
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0105",
+    "variant_qid": "w3mix-s0-0738",
+    "question": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('SAUDI ARABIA', 'MOROCCO') or ('MOROCCO', 'SAUDI ARABIA') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "rephrasing": "SAUDI ARABIA/MOROCCO two-way trade, ships 1995-1996: revenue by supplier nation, customer nation, ship year.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "cosine": 0.621496863675603,
+    "gap": 0.04866008957227075
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t50",
+    "qid": "w3mix-s0-0107",
+    "variant_qid": "w3mix-s0-0543",
+    "question": "Per store (name, company id, street number, street name, street type, suite, city, county, state, zip), bucket the returns processed in 2000 month 12 by how many days after the sale they came back: 30 days, 31-60, 61-90, 91-120, more than 120. Same ticket/item/customer on sale and return. Order by the store columns as listed, 100 max.",
+    "rephrasing": "For store returns made in December 2000, matched to their original sale (same ticket, item and customer), count returns per store by days between sale and return: 30 or fewer, 31-60, 61-90, 91-120, over 120. Show store name, company id, street number, street name, street type, suite number, city, county, state, zip and the five counts, ordered by those store columns; 100 rows.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0005"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0018"
+    ],
+    "cosine": 0.7785496619536573,
+    "gap": 0.006430397431055723
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t50",
+    "qid": "w3mix-s0-0107",
+    "variant_qid": "w3mix-s0-0696",
+    "question": "Per store (name, company id, street number, street name, street type, suite, city, county, state, zip), bucket the returns processed in 2000 month 12 by how many days after the sale they came back: 30 days, 31-60, 61-90, 91-120, more than 120. Same ticket/item/customer on sale and return. Order by the store columns as listed, 100 max.",
+    "rephrasing": "How long after purchase did customers return items to each store in December 2000? Give each store's name, company id, full address (street number, name, type, suite, city, county, state, zip) and counts of returns at <=30, 31-60, 61-90, 91-120 and >120 days, ordered by name then the address fields, first 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0005"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0001"
+    ],
+    "cosine": 0.7891659949513387,
+    "gap": 0.013420522212982178
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h03",
+    "qid": "w3mix-s0-0113",
+    "variant_qid": "w3mix-s0-0623",
+    "question": "Which 10 unshipped orders from HOUSEHOLD customers had the highest potential revenue as of March 20, 1995? Consider orders placed before that date whose line items ship after it; show order key, revenue (extended price less discount), order date and ship priority, by revenue descending then order date.",
+    "rephrasing": "Top 10 HOUSEHOLD orders by discounted revenue, ordered before 1995-03-20, lines shipped after it: orderkey, revenue, orderdate, shippriority.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0004",
+      "teacher-0002"
+    ],
+    "cosine": 0.8074588336270513,
+    "gap": 0.02237384517987573
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t90",
+    "qid": "w3mix-s0-0115",
+    "variant_qid": "w3mix-s0-0329",
+    "question": "Compute am_pm_ratio = (# web_sales with sold-time hour between 11 and 12) / (# with hour between 19 and 20), counting only sales whose ship household has dep_count = 6 and whose web page char count is 3700 to 3900.",
+    "rephrasing": "What is the ratio of morning to evening web sales: the count of web sales sold in hours 11-12 divided by the count sold in hours 19-20, for ship-to households with 6 dependents and web pages with 3700-3900 characters? Return the ratio (null if the evening count is 0).",
+    "exact": [
+      "teacher-0010",
+      "teacher-0006",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0010",
+      "teacher-0008",
+      "teacher-0016"
+    ],
+    "cosine": 0.7329879163689309,
+    "gap": 0.02079001069068903
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h07",
+    "qid": "w3mix-s0-0118",
+    "variant_qid": "w3mix-s0-0260",
+    "question": "I'm curious how much business flowed between ROMANIA and UNITED STATES over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "rephrasing": "What was the shipping volume between ROMANIA and UNITED STATES in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0016",
+      "teacher-0007"
+    ],
+    "cosine": 0.8403746083062061,
+    "gap": 0.03139744202295941
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t61",
+    "qid": "w3mix-s0-0127",
+    "variant_qid": "w3mix-s0-0979",
+    "question": "Books, March 2000, GMT -6 stores and customers: promo (dmail/email/TV) store sales vs all store sales, plus percent.",
+    "rephrasing": "How dependent was our in-store Books business on promotions in March of 2000? Treat a sale as promotional if its promotion went out via direct mail, email or television. Only look at stores sitting in the -6 GMT offset and at shoppers whose home address is in that same offset, and give me three numbers: the promotional dollars, the total dollars, and promotional as a percent of total.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0007"
+    ],
+    "cosine": 0.7254677013702755,
+    "gap": 0.013287941614786747
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h03",
+    "qid": "w3mix-s0-0133",
+    "variant_qid": "w3mix-s0-0623",
+    "question": "Suppose today were March 20, 1995. For customers in the HOUSEHOLD market segment, I'd like to see the orders they placed before that day that still had lines due to ship afterwards, ranked by how much discounted revenue those outstanding lines represent. Just the top ten, with the order key, the revenue, the order date and the shipping priority, earlier orders first on ties.",
+    "rephrasing": "Top 10 HOUSEHOLD orders by discounted revenue, ordered before 1995-03-20, lines shipped after it: orderkey, revenue, orderdate, shippriority.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0016",
+      "teacher-0002"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0004",
+      "teacher-0002"
+    ],
+    "cosine": 0.7725080261481965,
+    "gap": 0.03876757621765137
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h04",
+    "qid": "w3mix-s0-0143",
+    "variant_qid": "w3mix-s0-0208",
+    "question": "I want to check how well we kept our delivery promises over a quarter. Take every order placed starting in May 1996 and running three months (so before 1996-08-01), keep the ones where at least one item arrived after the date we committed to, and tell me how many such orders fall into each order priority, sorted by priority.",
+    "rephrasing": "Orders dated 1996-05-01 up to (not incl.) 1996-08-01 with any line received after commit date: count per orderpriority, sorted by priority.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0002",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "cosine": 0.632413039352603,
+    "gap": 0.009318093458811405
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t99",
+    "qid": "w3mix-s0-0147",
+    "variant_qid": "w3mix-s0-0896",
+    "question": "For catalog orders shipped in 1998, count orders per warehouse (first 20 characters of the name), ship mode type and call center name by shipping delay: within 30 days, 31-60, 61-90, 91-120, and more than 120 days. Order by warehouse, ship mode type, call center, nulls first; 100 rows.",
+    "rephrasing": "Group 1998-shipped catalog sales by warehouse substring (20 chars), shipping mode type and call center name, and count lines in the delay ranges 30 days, 31-60 days, 61-90 days, 91-120 days and >120 days; ordered warehouse, mode, call center; 100 max.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0013"
+    ],
+    "alternative": [
+      "teacher-0016",
+      "teacher-0008",
+      "teacher-0010"
+    ],
+    "cosine": 0.8395612118770975,
+    "gap": 0.005611856778462709
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h17",
+    "qid": "w3mix-s0-0149",
+    "variant_qid": "w3mix-s0-0362",
+    "question": "Brand#12, SM PKG: total extended price of lines under 20% of the part's mean quantity, divided by 7.",
+    "rephrasing": "sum(l_extendedprice) / 7.0 AS avg_yearly over lineitem join part where p_brand = 'Brand#12', p_container = 'SM PKG' and l_quantity < 0.2 * avg(l_quantity) of the same part (correlated on l_partkey = p_partkey).",
+    "exact": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0009",
+      "teacher-0007"
+    ],
+    "cosine": 0.5379584890670565,
+    "gap": 0.043341755867004395
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h04",
+    "qid": "w3mix-s0-0153",
+    "variant_qid": "w3mix-s0-0449",
+    "question": "Count orders with o_orderdate >= '1993-08-01' and o_orderdate < '1993-11-01' for which some lineitem row has l_commitdate < l_receiptdate; group by o_orderpriority, order by o_orderpriority.",
+    "rephrasing": "I want to check how well we kept our delivery promises over a quarter. Take every order placed starting in August 1993 and running three months (so before 1993-11-01), keep the ones where at least one item arrived after the date we committed to, and tell me how many such orders fall into each order priority, sorted by priority.",
+    "exact": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0000"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0002",
+      "teacher-0008"
+    ],
+    "cosine": 0.5222660821032159,
+    "gap": 0.024104177951812744
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t76",
+    "qid": "w3mix-s0-0154",
+    "variant_qid": "w3mix-s0-0635",
+    "question": "Sales with null ss_promo_sk (store), ws_ship_addr_sk (web), cs_ship_addr_sk (catalog): count and amount by channel, column, year, quarter, category.",
+    "rephrasing": "UNION ALL of store_sales rows with ss_promo_sk IS NULL (channel 'store', col_name 'ss_promo_sk'), web_sales rows with ws_ship_addr_sk IS NULL ('web', 'ws_ship_addr_sk') and catalog_sales rows with cs_ship_addr_sk IS NULL ('catalog', 'cs_ship_addr_sk'), joined to item and date_dim; group by channel, col_name, d_year, d_qoy, i_category with count(*) sales_cnt and sum(ext_sales_price) sales_amt; order by the five group columns nulls first; limit 100.",
+    "exact": [
+      "teacher-0011",
+      "teacher-0000",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0011",
+      "teacher-0000",
+      "teacher-0009"
+    ],
+    "cosine": 0.7130149272775393,
+    "gap": 0.0017956693967183246
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h21",
+    "qid": "w3mix-s0-0157",
+    "variant_qid": "w3mix-s0-0981",
+    "question": "Which INDIA suppliers kept multi-supplier orders waiting? Count, per supplier, the line items in finished ('F') orders where that supplier was the only one to deliver late (receipt after commit date) while the other suppliers on the same order delivered on time. Show supplier name and count, most waiting first, then by name; top 100.",
+    "rephrasing": "INDIA suppliers that were the sole late supplier on filled multi-supplier orders: s_name, numwait; numwait desc, name; 100.",
+    "exact": [
+      "teacher-0012",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "alternative": [
+      "teacher-0012",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "cosine": 0.7945504123920987,
+    "gap": 0.025890330473582024
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t20",
+    "qid": "w3mix-s0-0159",
+    "variant_qid": "w3mix-s0-0291",
+    "question": "Catalog revenue by item, March 10, 2001 through April 9, 2001, restricted to categories Home, Men and Women: i_item_id, i_item_desc, i_category, i_class, i_current_price, itemrevenue, revenueratio (100 x item revenue / class revenue). Sort by category, class, item id, desc, ratio, nulls first, limit 100.",
+    "rephrasing": "How much catalog revenue did each Home, Men and Women item make between 2001-03-10 and 2001-04-09, and what percentage of its class's catalog revenue is that? Show id, description, category, class, current price, revenue and percentage, sorted by category, class, id, description, percentage; first 100.",
+    "exact": [
+      "teacher-0011",
+      "teacher-0015",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0015",
+      "teacher-0011"
+    ],
+    "cosine": 0.6546993891298872,
+    "gap": 0.0010851820309956683
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h14",
+    "qid": "w3mix-s0-0166",
+    "variant_qid": "w3mix-s0-0468",
+    "question": "Over lineitem joined to part with l_shipdate >= '1993-02-01' and < '1993-03-01', compute 100 * sum(CASE WHEN p_type LIKE 'PROMO%' THEN l_extendedprice*(1-l_discount) ELSE 0 END) / sum(l_extendedprice*(1-l_discount)) AS promo_revenue.",
+    "rephrasing": "Promo revenue % of shipments in February 1993.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0006",
+      "teacher-0007"
+    ],
+    "cosine": 0.4870700410686099,
+    "gap": 0.06877746184666955
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t37",
+    "qid": "w3mix-s0-0174",
+    "variant_qid": "w3mix-s0-0207",
+    "question": "Items (id, desc, price) priced 42-72, manufacturer 610, 694, 62 or 735, inventory 100-500 sometime 1998-01-18..1998-03-19, sold via catalog. By id, 100.",
+    "rephrasing": "Distinct i_item_id, i_item_desc, i_current_price for items with i_current_price BETWEEN 42 AND 72, i_manufact_id IN (610, 694, 62, 735), an inventory row with d_date in [1998-01-18, 1998-03-19] and inv_quantity_on_hand BETWEEN 100 AND 500, and at least one catalog_sales row. ORDER BY i_item_id LIMIT 100.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0005"
+    ],
+    "alternative": [
+      "teacher-0011",
+      "teacher-0001",
+      "teacher-0018"
+    ],
+    "cosine": 0.6818371709216416,
+    "gap": 0.03128151098887133
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t19",
+    "qid": "w3mix-s0-0183",
+    "variant_qid": "w3mix-s0-0253",
+    "question": "For items with manager 72, what were store sales (extended sales price) in May 2000 by brand and manufacturer, counting only purchases where the customer's current zip (first 5 digits) differs from the store's zip? Show brand id, brand, manufacturer id, manufacturer, total; highest total first, then brand, brand id, manufacturer id, manufacturer; 100 rows.",
+    "rephrasing": "Sum ss_ext_sales_price per (brand id, brand, manufact id, manufact) for May 2000 store sales of manager-72 items bought by customers whose home zip5 is not the store's zip5. Order by the sum desc, then brand, brand id, manufact id, manufact. Limit 100.",
+    "exact": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0005"
+    ],
+    "alternative": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0009"
+    ],
+    "cosine": 0.6623564202096865,
+    "gap": 0.07253443201382959
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h14",
+    "qid": "w3mix-s0-0184",
+    "variant_qid": "w3mix-s0-0266",
+    "question": "Promo revenue % of shipments in December 1993.",
+    "rephrasing": "What percentage of revenue in December 1993 came from promotional parts? Use line items shipped that month, revenue = extended price x (1 - discount), promotional = part type starting with 'PROMO'. One number.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0006",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0004"
+    ],
+    "cosine": 0.7861530942746902,
+    "gap": 0.0004046062628427771
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h08",
+    "qid": "w3mix-s0-0195",
+    "variant_qid": "w3mix-s0-0736",
+    "question": "Within the ASIA region, I'd like to know what fraction of the money customers spent on STANDARD POLISHED TIN parts went to suppliers located in CHINA. Please do it separately for orders placed in 1995 and in 1996, counting revenue as extended price after discount, and list each year with its share in year order.",
+    "rephrasing": "CHINA supplier share of ASIA customer revenue on 'STANDARD POLISHED TIN', per order year 1995-1996.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0017",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0012",
+      "teacher-0017"
+    ],
+    "cosine": 0.8280860878046753,
+    "gap": 0.0027226408322651996
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t19",
+    "qid": "w3mix-s0-0198",
+    "variant_qid": "w3mix-s0-0843",
+    "question": "In 1999, month 3 (March), restricted to manager id 76's items and customers living in a different 5-digit zip than the store they bought from: brand_id, brand, i_manufact_id, i_manufact and summed extended price, biggest first (then brand, brand_id, manufact id, manufact), 100 max.",
+    "rephrasing": "Which brand/manufacturer combinations sold best in March 1999 to out-of-area customers (current address zip prefix different from the store zip prefix), for items managed by 76? Give brand id, brand, manufacturer id, manufacturer and ext sales price total, sorted descending by total with ties by brand, brand id, manufacturer id, manufacturer; top 100.",
+    "exact": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0005"
+    ],
+    "alternative": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0004"
+    ],
+    "cosine": 0.6563418542171391,
+    "gap": 0.05310076475143438
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h09",
+    "qid": "w3mix-s0-0199",
+    "variant_qid": "w3mix-s0-0881",
+    "question": "How much profit did we make on parts with 'khaki' in their name, broken down by supplier nation and order year? Profit per line is discounted extended price minus supply cost times quantity. Show nation, year and total profit, sorted by nation and then most recent year first.",
+    "rephrasing": "Profit (disc price - supplycost*qty) on 'khaki' parts by supplier nation and order year; nation asc, year desc.",
+    "exact": [
+      "teacher-0017",
+      "teacher-0010",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0017",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "cosine": 0.8066562032525771,
+    "gap": 0.03101337949434918
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h06",
+    "qid": "w3mix-s0-0200",
+    "variant_qid": "w3mix-s0-0439",
+    "question": "Discount revenue for 1995 shipments, discount 0.02-0.04 inclusive, quantity < 24: sum(extprice*discount).",
+    "rephrasing": "How much additional revenue would we have earned in 1995 without discounts between 0.02 and 0.04 on line items with quantity below 24? That is the sum of extended price times discount over lines shipped in 1995. One number.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.764487634600445,
+    "gap": 0.008217573165893555
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t92",
+    "qid": "w3mix-s0-0202",
+    "variant_qid": "w3mix-s0-0723",
+    "question": "How much excess discount did we give on web orders of manufacturer 439's products between May 27, 1999 and August 25, 1999? Count only sales whose extended discount was more than 30% above that item's average web discount over the same 90 days, and return the total.",
+    "rephrasing": "I'm looking at discounting on the website. For products made by manufacturer number 439, sold online from May 27, 1999 up to and including August 25, 1999, add up the extended discount amounts \u2014 but only on those sales where the discount was greater than 1.3 times what that same item was discounted on average during that window. Just the single total, please.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0010",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0016",
+      "teacher-0009"
+    ],
+    "cosine": 0.8000430633523249,
+    "gap": 0.02206944425900781
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h05",
+    "qid": "w3mix-s0-0205",
+    "variant_qid": "w3mix-s0-0220",
+    "question": "EUROPE, 1995 orders: discounted revenue per nation where customer and supplier share a nation, descending.",
+    "rephrasing": "Could you tell me, for each country in EUROPE, how much discounted revenue came from orders placed in 1995 where the buyer and the supplier of a line were based in the same country? I'd like the nation name next to the revenue figure, sorted from the biggest earner down.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0017"
+    ],
+    "cosine": 0.7949598295214444,
+    "gap": 0.01865717768669134
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h05",
+    "qid": "w3mix-s0-0220",
+    "variant_qid": "w3mix-s0-0812",
+    "question": "Could you tell me, for each country in EUROPE, how much discounted revenue came from orders placed in 1995 where the buyer and the supplier of a line were based in the same country? I'd like the nation name next to the revenue figure, sorted from the biggest earner down.",
+    "rephrasing": "What was local-supplier revenue by nation in the EUROPE region for 1995? Count only line items where the customer and the supplier are in the same nation, on orders placed in 1995; revenue is extended price times (1 - discount). Show nation name and revenue, highest first.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0015"
+    ],
+    "cosine": 0.7687893754565486,
+    "gap": 0.01722644766171777
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t29",
+    "qid": "w3mix-s0-0225",
+    "variant_qid": "w3mix-s0-0700",
+    "question": "For items bought in a store in April 1998, returned to the store by July 1998, and bought again by the same customer through the catalog sometime in 1998-2000: per item and store, how many units were sold in store, returned, and bought via catalog? Show item id, description, store id, store name and the three quantities, ordered by item id, description, store id, store name; 100 rows.",
+    "rephrasing": "Store qty / return qty / catalog qty per item and store: bought April 1998, returned by July 1998, catalog rebuy 1998-2000. Sorted, 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0005",
+      "teacher-0001"
+    ],
+    "cosine": 0.7173493310225431,
+    "gap": 0.03798278172810876
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t29",
+    "qid": "w3mix-s0-0225",
+    "variant_qid": "w3mix-s0-0877",
+    "question": "For items bought in a store in April 1998, returned to the store by July 1998, and bought again by the same customer through the catalog sometime in 1998-2000: per item and store, how many units were sold in store, returned, and bought via catalog? Show item id, description, store id, store name and the three quantities, ordered by item id, description, store id, store name; 100 rows.",
+    "rephrasing": "I want to follow a chain of events: someone buys an item in one of our stores in April 1998, returns it to the store within the next few months (by the end of July 1998), and then orders that same item from the catalog at any point in 1998 through 2000. For each item and store involved, can you tell me the item id and description, the store id and name, and the total quantities sold in store, returned, and ordered from the catalog? Sort by item id, description, store id and store name; 100 rows is enough.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0016"
+    ],
+    "cosine": 0.6791720964352235,
+    "gap": 0.04441543420155847
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h15",
+    "qid": "w3mix-s0-0227",
+    "variant_qid": "w3mix-s0-0671",
+    "question": "For goods shipped over the three months from the start of January 1993 to the end of March 1993, I'd like to know which supplier brought in the most money after discounts. Give me their key, name, address and phone along with the revenue figure, and if several suppliers tie for the top, list all of them by supplier key.",
+    "rephrasing": "Highest-revenue supplier for shipments January 1993 to March 1993: suppkey, name, address, phone, revenue.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0012"
+    ],
+    "cosine": 0.7337592068426574,
+    "gap": 0.01952717701594031
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h15",
+    "qid": "w3mix-s0-0229",
+    "variant_qid": "w3mix-s0-0268",
+    "question": "Highest-revenue supplier for shipments October 1997 to December 1997: suppkey, name, address, phone, revenue.",
+    "rephrasing": "Who was the top supplier in the quarter starting October 1997? Find the supplier(s) with the highest total discounted revenue from line items shipped from 1997-10-01 up to 1998-01-01 (exclusive) and show supplier key, name, address, phone and total revenue, ordered by supplier key.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0012"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0018"
+    ],
+    "cosine": 0.7209542340024943,
+    "gap": 0.020690133174260494
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t83",
+    "qid": "w3mix-s0-0235",
+    "variant_qid": "w3mix-s0-0460",
+    "question": "For returns made during the three weeks that contain October 15, 2001, October 10, 1998 and June 9, 2000, compare how many units of each item came back through stores, the catalog and the web. For items returned in all three channels, show item id, store return quantity and its deviation figure (quantity / total / 3 x 100), catalog quantity and deviation, web quantity and deviation, and the average quantity per channel; ordered by item id and store quantity; 100 rows.",
+    "rephrasing": "Here's a returns comparison I'd like. Pick out the weeks that October 15, 2001, October 10, 1998 and June 9, 2000 fall in, and for every item that was returned in stores, via catalog and via the web during those weeks, give me the item id, the quantity returned in each channel, a deviation number for each channel (that channel's quantity divided by the three-channel total, divided by three, times 100), and the average quantity across the three channels. Sort by item id and then the store quantity, first 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0009"
+    ],
+    "cosine": 0.8277083468262914,
+    "gap": 0.008963306744893318
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t59",
+    "qid": "w3mix-s0-0237",
+    "variant_qid": "w3mix-s0-0910",
+    "question": "How well did each store's weekday pattern hold up from 1998 into 1999? For every week in 1998, divide that store's Sunday sales by its Sunday sales in the matching week 52 weeks later, and do the same for Monday through Saturday. I'd like the store name, store id, the week number (week sequence) and those seven ratios, sorted by store name, id and week, first 100 rows.",
+    "rephrasing": "Store weekday sales ratios, 1998 week vs same week 1999, per store name/id/week. 100 rows.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0018",
+      "teacher-0005"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0018",
+      "teacher-0001"
+    ],
+    "cosine": 0.8263118681790156,
+    "gap": 0.0014179746309916919
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h19",
+    "qid": "w3mix-s0-0243",
+    "variant_qid": "w3mix-s0-0516",
+    "question": "I need a single revenue number (extended price after discount) for lines shipped by air or regular air with the instruction to deliver in person, where the line fits one of three profiles: brand Brand#34 in a small case, box, pack or package, size between 1 and 5, quantity 3 through 13; brand Brand#43 in a medium bag, box, package or pack, size 1 to 10, quantity 13 through 23; or brand Brand#41 in a large case, box, pack or package, size 1 to 15, quantity 22 through 32.",
+    "rephrasing": "What is the discounted revenue from air shipments delivered in person for three part groups: Brand#34 parts in small containers (SM CASE, BOX, PACK, PKG) of size 1-5 ordered in quantities 3 to 13; Brand#43 parts in medium containers (MED BAG, BOX, PKG, PACK) of size 1-10 with quantity 13 to 23; and Brand#41 parts in large containers (LG CASE, BOX, PACK, PKG) of size 1-15 with quantity 22 to 32? One total.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0016",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0004"
+    ],
+    "cosine": 0.6546184764568783,
+    "gap": 0.05526825785636902
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h04",
+    "qid": "w3mix-s0-0244",
+    "variant_qid": "w3mix-s0-0386",
+    "question": "Count orders with o_orderdate >= '1997-07-01' and o_orderdate < '1997-10-01' for which some lineitem row has l_commitdate < l_receiptdate; group by o_orderpriority, order by o_orderpriority.",
+    "rephrasing": "Orders dated 1997-07-01 up to (not incl.) 1997-10-01 with any line received after commit date: count per orderpriority, sorted by priority.",
+    "exact": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0000"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "cosine": 0.7468660048881108,
+    "gap": 0.011785775423049927
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h17",
+    "qid": "w3mix-s0-0245",
+    "variant_qid": "w3mix-s0-0586",
+    "question": "sum(l_extendedprice) / 7.0 AS avg_yearly over lineitem join part where p_brand = 'Brand#12', p_container = 'LG PKG' and l_quantity < 0.2 * avg(l_quantity) of the same part (correlated on l_partkey = p_partkey).",
+    "rephrasing": "Brand#12, LG PKG: total extended price of lines under 20% of the part's mean quantity, divided by 7.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0009",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0016"
+    ],
+    "cosine": 0.535426040576931,
+    "gap": 0.0541364848613739
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t47",
+    "qid": "w3mix-s0-0251",
+    "variant_qid": "w3mix-s0-0433",
+    "question": "I'd like to find unusual months in 2001. For each item category, brand, store and company, total the store sales price per month and compare it with that group's average month in 2001; flag any month that's off by more than ten percent either way. For the flagged months show category, brand, store name, company name, year, month, the yearly monthly average, the month's sales, and the sales of the month before and the month after \u2014 December 2000 and January 2002 count as neighbours at the ends. Put the biggest shortfalls first (sales minus average, smallest first), break ties by the remaining columns, and limit it to 100.",
+    "rephrasing": "v1: sum(ss_sales_price) by i_category, i_brand, s_store_name, s_company_name, d_year, d_moy for d_year 2001 plus 2000-12 and 2002-01, with avg over the year's months (partition by the four keys and d_year) and rank() by (d_year, d_moy). Self-join on rn - 1 / rn + 1 to get psum and nsum. Return i_category, i_brand, s_store_name, s_company_name, d_year, d_moy, avg_monthly_sales, sum_sales, psum, nsum for d_year 2001 where |sum_sales - avg_monthly_sales| / avg_monthly_sales > 0.1; ORDER BY sum_sales - avg_monthly_sales, then columns 1-10; LIMIT 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0011",
+      "teacher-0000"
+    ],
+    "alternative": [
+      "teacher-0011",
+      "teacher-0000",
+      "teacher-0009"
+    ],
+    "cosine": 0.5021531869733652,
+    "gap": 0.06378966569900513
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h13",
+    "qid": "w3mix-s0-0252",
+    "variant_qid": "w3mix-s0-0703",
+    "question": "I'd like a histogram of how many orders each customer has, with customers who never ordered counted as zero. Leave out any order whose comment contains the word 'unusual' somewhere before 'deposits'. For each order count, tell me how many customers fall into it, most common bucket first and larger counts first when tied.",
+    "rephrasing": "Left join customer to orders on c_custkey = o_custkey AND o_comment NOT LIKE '%unusual%deposits%'; count o_orderkey per c_custkey as c_count, then count(*) AS custdist per c_count. ORDER BY custdist DESC, c_count DESC.",
+    "exact": [
+      "teacher-0003",
+      "teacher-0002",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0000",
+      "teacher-0003"
+    ],
+    "cosine": 0.5934672036703018,
+    "gap": 0.007980048656463623
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t19",
+    "qid": "w3mix-s0-0253",
+    "variant_qid": "w3mix-s0-0318",
+    "question": "Sum ss_ext_sales_price per (brand id, brand, manufact id, manufact) for May 2000 store sales of manager-72 items bought by customers whose home zip5 is not the store's zip5. Order by the sum desc, then brand, brand id, manufact id, manufact. Limit 100.",
+    "rephrasing": "Which brand/manufacturer combinations sold best in May 2000 to out-of-area customers (current address zip prefix different from the store zip prefix), for items managed by 72? Give brand id, brand, manufacturer id, manufacturer and ext sales price total, sorted descending by total with ties by brand, brand id, manufacturer id, manufacturer; top 100.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0005"
+    ],
+    "cosine": 0.6683900043713261,
+    "gap": 0.02001788218816114
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t19",
+    "qid": "w3mix-s0-0253",
+    "variant_qid": "w3mix-s0-0779",
+    "question": "Sum ss_ext_sales_price per (brand id, brand, manufact id, manufact) for May 2000 store sales of manager-72 items bought by customers whose home zip5 is not the store's zip5. Order by the sum desc, then brand, brand id, manufact id, manufact. Limit 100.",
+    "rephrasing": "In 2000, month 5 (May), restricted to manager id 72's items and customers living in a different 5-digit zip than the store they bought from: brand_id, brand, i_manufact_id, i_manufact and summed extended price, biggest first (then brand, brand_id, manufact id, manufact), 100 max.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0005"
+    ],
+    "cosine": 0.7003199104506626,
+    "gap": 0.02001788218816114
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h14",
+    "qid": "w3mix-s0-0266",
+    "variant_qid": "w3mix-s0-0633",
+    "question": "What percentage of revenue in December 1993 came from promotional parts? Use line items shipped that month, revenue = extended price x (1 - discount), promotional = part type starting with 'PROMO'. One number.",
+    "rephrasing": "Over lineitem joined to part with l_shipdate >= '1993-12-01' and < '1994-01-01', compute 100 * sum(CASE WHEN p_type LIKE 'PROMO%' THEN l_extendedprice*(1-l_discount) ELSE 0 END) / sum(l_extendedprice*(1-l_discount)) AS promo_revenue.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0016"
+    ],
+    "cosine": 0.5974553091114065,
+    "gap": 0.007512013117472294
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t56",
+    "qid": "w3mix-s0-0269",
+    "variant_qid": "w3mix-s0-0470",
+    "question": "Combined store, catalog and web sales in June 2000 for items colored coral, chiffon or wheat, counting only sales whose customer address (store sale address, or billing address for catalog and web) is in GMT offset -10. Show item id and the combined extended sales, smallest first then item id; 100 rows.",
+    "rephrasing": "Can you work out how much each coral, chiffon or wheat product made in June of 2000 when you add stores, the catalog and the website together? Only include purchases where the buyer's address (the sale address in stores, the billing address otherwise) lies in the -10 GMT offset. List item ids with their combined extended sales, from the smallest total upward with item id as tie-breaker, first 100 please.",
+    "exact": [
+      "teacher-0005",
+      "teacher-0001",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0005",
+      "teacher-0007"
+    ],
+    "cosine": 0.8007230209845105,
+    "gap": 0.03817236423492426
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h07",
+    "qid": "w3mix-s0-0272",
+    "variant_qid": "w3mix-s0-0314",
+    "question": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('IRAQ', 'FRANCE') or ('FRANCE', 'IRAQ') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "rephrasing": "I'm curious how much business flowed between IRAQ and FRANCE over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "cosine": 0.5009688298028013,
+    "gap": 0.050750682751337706
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h07",
+    "qid": "w3mix-s0-0272",
+    "variant_qid": "w3mix-s0-0740",
+    "question": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('IRAQ', 'FRANCE') or ('FRANCE', 'IRAQ') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "rephrasing": "IRAQ/FRANCE two-way trade, ships 1995-1996: revenue by supplier nation, customer nation, ship year.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "cosine": 0.5809606832728714,
+    "gap": 0.026457677284876524
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t03",
+    "qid": "w3mix-s0-0273",
+    "variant_qid": "w3mix-s0-0806",
+    "question": "Show yearly August in-store revenue (extended sales price) per brand for manufacturer id 776: year, brand id, brand, and the summed revenue. Order by year ascending, revenue descending, brand id; limit 100.",
+    "rephrasing": "I need a breakdown by year and brand of store extended sales price for products from manufacturer #776, counting only sales made in August. Columns: year, brand id, brand, total. Sort by year, highest total first within a year, then brand id, and keep the first 100.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0008"
+    ],
+    "cosine": 0.7668477704739398,
+    "gap": 0.0020979642868041992
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h10",
+    "qid": "w3mix-s0-0278",
+    "variant_qid": "w3mix-s0-0758",
+    "question": "I'm putting together a list of customers who might be unhappy. Focus on orders they placed in the three months from March 1993 through May 1993, and for each customer total the discounted value of the lines they sent back (return flag R). Give me the 20 with the largest returned amount, along with their customer key, name, account balance, nation, address, phone number and comment.",
+    "rephrasing": "Which 20 customers caused the most lost revenue through returned items on orders placed in the quarter starting March 1993? For each, show customer key, name, lost revenue (discounted extended price of returned lines), account balance, nation, address, phone and comment, largest loss first.",
+    "exact": [
+      "teacher-0016",
+      "teacher-0004",
+      "teacher-0015"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0010"
+    ],
+    "cosine": 0.6599574041337555,
+    "gap": 0.05246642231941223
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t87",
+    "qid": "w3mix-s0-0289",
+    "variant_qid": "w3mix-s0-0601",
+    "question": "2002: number of distinct name+date store shopping days with no catalog or web purchase by that name on that date.",
+    "rephrasing": "I'd like a single number for 2002: take every distinct combination of a customer's last name, first name and the date they shopped in one of our stores, then throw out any combination where someone with that same name also placed a catalog order or a web order on that same date. How many combinations are left?",
+    "exact": [
+      "teacher-0008",
+      "teacher-0018",
+      "teacher-0001"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0018"
+    ],
+    "cosine": 0.6305783269178795,
+    "gap": 0.001591493686040224
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h05",
+    "qid": "w3mix-s0-0294",
+    "variant_qid": "w3mix-s0-0960",
+    "question": "Could you tell me, for each country in AFRICA, how much discounted revenue came from orders placed in 1993 where the buyer and the supplier of a line were based in the same country? I'd like the nation name next to the revenue figure, sorted from the biggest earner down.",
+    "rephrasing": "What was local-supplier revenue by nation in the AFRICA region for 1993? Count only line items where the customer and the supplier are in the same nation, on orders placed in 1993; revenue is extended price times (1 - discount). Show nation name and revenue, highest first.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0015"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "cosine": 0.8093500953872684,
+    "gap": 0.009696920712788826
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h07",
+    "qid": "w3mix-s0-0314",
+    "variant_qid": "w3mix-s0-0740",
+    "question": "I'm curious how much business flowed between IRAQ and FRANCE over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "rephrasing": "IRAQ/FRANCE two-way trade, ships 1995-1996: revenue by supplier nation, customer nation, ship year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "cosine": 0.7906808911866088,
+    "gap": 0.013208925724029541
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h01",
+    "qid": "w3mix-s0-0324",
+    "variant_qid": "w3mix-s0-0685",
+    "question": "Lineitem summary through 1998-08-03 (120 days before 1998-12-01): per returnflag/linestatus, sums of qty, base price, disc price, charge; avg qty, price, discount; row count.",
+    "rephrasing": "Give me a pricing summary of every line item shipped on or before August 3, 1998, grouped by return flag and line status: total quantity, total base price, total discounted price, total charge including tax, average quantity, average price, average discount and the number of line items. Sort by return flag, then line status.",
+    "exact": [
+      "teacher-0016",
+      "teacher-0006",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0016",
+      "teacher-0015",
+      "teacher-0007"
+    ],
+    "cosine": 0.7168831909132458,
+    "gap": 0.012311836083730099
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h10",
+    "qid": "w3mix-s0-0327",
+    "variant_qid": "w3mix-s0-0768",
+    "question": "Top 20 customers by returned-line revenue, orders 1994-06-01 to 1994-09-01 exclusive: custkey, name, revenue, acctbal, nation, address, phone, comment.",
+    "rephrasing": "Which 20 customers caused the most lost revenue through returned items on orders placed in the quarter starting June 1994? For each, show customer key, name, lost revenue (discounted extended price of returned lines), account balance, nation, address, phone and comment, largest loss first.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0004",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0010"
+    ],
+    "cosine": 0.6585438673742121,
+    "gap": 0.029788096745808956
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h06",
+    "qid": "w3mix-s0-0331",
+    "variant_qid": "w3mix-s0-0576",
+    "question": "Here's a what-if: looking at everything shipped in calendar year 1995, take the small lines (fewer than 25 units) that got a discount of about 2%, meaning anywhere from 0.01 to 0.03, and add up extended price multiplied by the discount. I just need that single total.",
+    "rephrasing": "SELECT sum(l_extendedprice * l_discount) from lineitem where l_shipdate >= '1995-01-01' and l_shipdate < '1996-01-01', l_discount between 0.01 and 0.03, and l_quantity < 25.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0009"
+    ],
+    "cosine": 0.6447419897824745,
+    "gap": 0.04579480489095056
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h06",
+    "qid": "w3mix-s0-0331",
+    "variant_qid": "w3mix-s0-0944",
+    "question": "Here's a what-if: looking at everything shipped in calendar year 1995, take the small lines (fewer than 25 units) that got a discount of about 2%, meaning anywhere from 0.01 to 0.03, and add up extended price multiplied by the discount. I just need that single total.",
+    "rephrasing": "Discount revenue for 1995 shipments, discount 0.01-0.03 inclusive, quantity < 25: sum(extprice*discount).",
+    "exact": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0009"
+    ],
+    "cosine": 0.7108355304263304,
+    "gap": 0.04579480489095056
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h04",
+    "qid": "w3mix-s0-0349",
+    "variant_qid": "w3mix-s0-0471",
+    "question": "Count orders with o_orderdate >= '1995-08-01' and o_orderdate < '1995-11-01' for which some lineitem row has l_commitdate < l_receiptdate; group by o_orderpriority, order by o_orderpriority.",
+    "rephrasing": "I want to check how well we kept our delivery promises over a quarter. Take every order placed starting in August 1995 and running three months (so before 1995-11-01), keep the ones where at least one item arrived after the date we committed to, and tell me how many such orders fall into each order priority, sorted by priority.",
+    "exact": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0000"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0008",
+      "teacher-0002"
+    ],
+    "cosine": 0.5174159366235103,
+    "gap": 0.020842840274175045
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h04",
+    "qid": "w3mix-s0-0349",
+    "variant_qid": "w3mix-s0-0698",
+    "question": "Count orders with o_orderdate >= '1995-08-01' and o_orderdate < '1995-11-01' for which some lineitem row has l_commitdate < l_receiptdate; group by o_orderpriority, order by o_orderpriority.",
+    "rephrasing": "Orders dated 1995-08-01 up to (not incl.) 1995-11-01 with any line received after commit date: count per orderpriority, sorted by priority.",
+    "exact": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0000"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "cosine": 0.7531088964415416,
+    "gap": 0.011806190013885498
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h06",
+    "qid": "w3mix-s0-0350",
+    "variant_qid": "w3mix-s0-0432",
+    "question": "SELECT sum(l_extendedprice * l_discount) from lineitem where l_shipdate >= '1997-01-01' and l_shipdate < '1998-01-01', l_discount between 0.02 and 0.04, and l_quantity < 25.",
+    "rephrasing": "Here's a what-if: looking at everything shipped in calendar year 1997, take the small lines (fewer than 25 units) that got a discount of about 3%, meaning anywhere from 0.02 to 0.04, and add up extended price multiplied by the discount. I just need that single total.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.6320788483574783,
+    "gap": 0.008708874384562137
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t99",
+    "qid": "w3mix-s0-0353",
+    "variant_qid": "w3mix-s0-0442",
+    "question": "How quickly were catalog orders shipped in 2000? By warehouse (name truncated to 20 chars), ship mode type and call center name, give five counts of ship-minus-sold days: 30 or less, 31-60, 61-90, 91-120, over 120. Sorted by those three columns, first 100.",
+    "rephrasing": "For catalog orders shipped in 2000, count orders per warehouse (first 20 characters of the name), ship mode type and call center name by shipping delay: within 30 days, 31-60, 61-90, 91-120, and more than 120 days. Order by warehouse, ship mode type, call center, nulls first; 100 rows.",
+    "exact": [
+      "teacher-0010",
+      "teacher-0008",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0010",
+      "teacher-0008",
+      "teacher-0013"
+    ],
+    "cosine": 0.8446592872818651,
+    "gap": 0.02569119135538739
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h17",
+    "qid": "w3mix-s0-0370",
+    "variant_qid": "w3mix-s0-0980",
+    "question": "For parts of brand Brand#12 that ship in a LG PKG, I want to know how much revenue per year comes from unusually small orders, that is lines whose quantity is less than a fifth of what that part normally sells per line. Add up the extended price of those lines and divide by seven to get a yearly figure.",
+    "rephrasing": "What would be the average yearly revenue loss if we stopped filling small orders of Brand#12 parts packed in 'LG PKG'? Small means a line quantity under 20% of that part's average line quantity; report the total extended price of such lines divided by 7 years.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0006",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.7995816582706254,
+    "gap": 0.01997874180475867
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t84",
+    "qid": "w3mix-s0-0376",
+    "variant_qid": "w3mix-s0-0869",
+    "question": "List customers living in Spring Valley whose household income band lies within $70000-$120000 (band lower bound at least 70000, upper bound at most 120000) and whose current demographic profile appears on a store return. Show customer id and name formatted 'Last, First', ordered by customer id, first 100 (one row per matching return).",
+    "rephrasing": "Which Spring Valley residents with household income band between 70000 and 120000 have store returns tied to their current demographics? Return customer id and 'Last, First' name for each matching return row, sorted by customer id, 100 rows.",
+    "exact": [
+      "teacher-0005",
+      "teacher-0000",
+      "teacher-0014"
+    ],
+    "alternative": [
+      "teacher-0000",
+      "teacher-0008",
+      "teacher-0005"
+    ],
+    "cosine": 0.8111786560752123,
+    "gap": 0.012298276027043642
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h09",
+    "qid": "w3mix-s0-0379",
+    "variant_qid": "w3mix-s0-0730",
+    "question": "We want a product-line profit view for anything whose part name contains the word 'lavender'. For each supplier's country and each year the order was placed, add up what we earned (extended price less discount) minus what the parts cost us from that supplier (supply cost times quantity). List country, year and profit, alphabetical by country with the newest years first.",
+    "rephrasing": "For parts with p_name LIKE '%lavender%', join lineitem, partsupp (on partkey and suppkey), supplier, orders and nation, and sum l_extendedprice*(1-l_discount) - ps_supplycost*l_quantity AS sum_profit grouped by n_name AS nation and extract(year FROM o_orderdate) AS o_year. ORDER BY nation, o_year DESC.",
+    "exact": [
+      "teacher-0017",
+      "teacher-0006",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0017",
+      "teacher-0011"
+    ],
+    "cosine": 0.7225856818781224,
+    "gap": 0.02000782887140906
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t23",
+    "qid": "w3mix-s0-0381",
+    "variant_qid": "w3mix-s0-0497",
+    "question": "October 1998 catalog and web spend (qty x list price) of top store customers (>50% of max store spend 1998-2001) on items sold >4 times a day in store 1998-2001: last, first, sales. Sorted, 100.",
+    "rephrasing": "How much did our best store customers spend through the catalog and the web in October 1998 on frequently bought items? Best customers are those whose total store spend (quantity x sales price) is over half of the top customer's store spend in 1998-2001; frequent items are items sold in stores more than 4 times on the same day in 1998-2001. Show last name, first name and sales (quantity x list price), one row per customer per channel, sorted by last name, first name, sales; 100 rows.",
+    "exact": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0018",
+      "teacher-0001"
+    ],
+    "cosine": 0.7874497574681582,
+    "gap": 0.005818804105122921
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h06",
+    "qid": "w3mix-s0-0389",
+    "variant_qid": "w3mix-s0-0439",
+    "question": "SELECT sum(l_extendedprice * l_discount) from lineitem where l_shipdate >= '1995-01-01' and l_shipdate < '1996-01-01', l_discount between 0.02 and 0.04, and l_quantity < 24.",
+    "rephrasing": "How much additional revenue would we have earned in 1995 without discounts between 0.02 and 0.04 on line items with quantity below 24? That is the sum of extended price times discount over lines shipped in 1995. One number.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.6107016463993643,
+    "gap": 0.008910199006398556
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t47",
+    "qid": "w3mix-s0-0394",
+    "variant_qid": "w3mix-s0-0653",
+    "question": "I'd like to find unusual months in 1999. For each item category, brand, store and company, total the store sales price per month and compare it with that group's average month in 1999; flag any month that's off by more than ten percent either way. For the flagged months show category, brand, store name, company name, year, month, the yearly monthly average, the month's sales, and the sales of the month before and the month after \u2014 December 1998 and January 2000 count as neighbours at the ends. Put the biggest shortfalls first (sales minus average, smallest first), break ties by the remaining columns, and limit it to 100.",
+    "rephrasing": "v1: sum(ss_sales_price) by i_category, i_brand, s_store_name, s_company_name, d_year, d_moy for d_year 1999 plus 1998-12 and 2000-01, with avg over the year's months (partition by the four keys and d_year) and rank() by (d_year, d_moy). Self-join on rn - 1 / rn + 1 to get psum and nsum. Return i_category, i_brand, s_store_name, s_company_name, d_year, d_moy, avg_monthly_sales, sum_sales, psum, nsum for d_year 1999 where |sum_sales - avg_monthly_sales| / avg_monthly_sales > 0.1; ORDER BY sum_sales - avg_monthly_sales, then columns 1-10; LIMIT 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0011",
+      "teacher-0000"
+    ],
+    "alternative": [
+      "teacher-0011",
+      "teacher-0000",
+      "teacher-0009"
+    ],
+    "cosine": 0.49841554037651337,
+    "gap": 0.06336334347724915
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h17",
+    "qid": "w3mix-s0-0408",
+    "variant_qid": "w3mix-s0-0771",
+    "question": "What would be the average yearly revenue loss if we stopped filling small orders of Brand#23 parts packed in 'LG CASE'? Small means a line quantity under 20% of that part's average line quantity; report the total extended price of such lines divided by 7 years.",
+    "rephrasing": "Brand#23, LG CASE: total extended price of lines under 20% of the part's mean quantity, divided by 7.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0006",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.6001992033734861,
+    "gap": 0.005434234937032101
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t42",
+    "qid": "w3mix-s0-0415",
+    "variant_qid": "w3mix-s0-0613",
+    "question": "Break down March 1998 store revenue by category for products whose manager is 79: year, i_category_id, i_category, sum of ext sales price, sorted from highest revenue down (then by year, category id, category), 100 rows max.",
+    "rephrasing": "What were store sales (extended sales price) by item category in March 1998 for items managed by manager 79? Give the year, category id, category and total, largest total first (ties by year, category id, category), up to 100 rows.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0011"
+    ],
+    "alternative": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0004"
+    ],
+    "cosine": 0.7503953073879962,
+    "gap": 0.02814338604609168
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h06",
+    "qid": "w3mix-s0-0432",
+    "variant_qid": "w3mix-s0-0615",
+    "question": "Here's a what-if: looking at everything shipped in calendar year 1997, take the small lines (fewer than 25 units) that got a discount of about 3%, meaning anywhere from 0.02 to 0.04, and add up extended price multiplied by the discount. I just need that single total.",
+    "rephrasing": "Discount revenue for 1997 shipments, discount 0.02-0.04 inclusive, quantity < 25: sum(extprice*discount).",
+    "exact": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0009"
+    ],
+    "cosine": 0.7043339182360886,
+    "gap": 0.04660063982009888
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0441",
+    "variant_qid": "w3mix-s0-0477",
+    "question": "What was the shipping volume between CHINA and ARGENTINA in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "rephrasing": "CHINA/ARGENTINA two-way trade, ships 1995-1996: revenue by supplier nation, customer nation, ship year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "cosine": 0.7662906526807434,
+    "gap": 0.02839440107345581
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0441",
+    "variant_qid": "w3mix-s0-0593",
+    "question": "What was the shipping volume between CHINA and ARGENTINA in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "rephrasing": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('CHINA', 'ARGENTINA') or ('ARGENTINA', 'CHINA') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "cosine": 0.52261236979431,
+    "gap": 0.02747783064842224
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0441",
+    "variant_qid": "w3mix-s0-0914",
+    "question": "What was the shipping volume between CHINA and ARGENTINA in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "rephrasing": "I'm curious how much business flowed between CHINA and ARGENTINA over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0018"
+    ],
+    "cosine": 0.8323397768426812,
+    "gap": 0.01793559392293298
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t38",
+    "qid": "w3mix-s0-0451",
+    "variant_qid": "w3mix-s0-0742",
+    "question": "1998: number of distinct (last name, first name, date) seen in store, catalog and web sales alike.",
+    "rephrasing": "Something I've wondered about: during 1998, how often did one person shop with us through every channel on a single day? Treat a customer as their first plus last name, and count the distinct name/date pairs where that name has a store purchase, a catalog purchase and a web purchase on that date. Just the count, please.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0008",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0018"
+    ],
+    "cosine": 0.6548043265293028,
+    "gap": 0.025035053491592407
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h09",
+    "qid": "w3mix-s0-0463",
+    "variant_qid": "w3mix-s0-0862",
+    "question": "How much profit did we make on parts with 'moccasin' in their name, broken down by supplier nation and order year? Profit per line is discounted extended price minus supply cost times quantity. Show nation, year and total profit, sorted by nation and then most recent year first.",
+    "rephrasing": "Profit (disc price - supplycost*qty) on 'moccasin' parts by supplier nation and order year; nation asc, year desc.",
+    "exact": [
+      "teacher-0017",
+      "teacher-0010",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0017",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "cosine": 0.8359870515694423,
+    "gap": 0.021287530660629272
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t92",
+    "qid": "w3mix-s0-0469",
+    "variant_qid": "w3mix-s0-0723",
+    "question": "Manufacturer 439, web, 1999-05-27 to 1999-08-25: total discount on sales discounted above 1.3x item average.",
+    "rephrasing": "I'm looking at discounting on the website. For products made by manufacturer number 439, sold online from May 27, 1999 up to and including August 25, 1999, add up the extended discount amounts \u2014 but only on those sales where the discount was greater than 1.3 times what that same item was discounted on average during that window. Just the single total, please.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0009",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0016",
+      "teacher-0009"
+    ],
+    "cosine": 0.7991563980801963,
+    "gap": 0.01142905155817664
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h04",
+    "qid": "w3mix-s0-0471",
+    "variant_qid": "w3mix-s0-0698",
+    "question": "I want to check how well we kept our delivery promises over a quarter. Take every order placed starting in August 1995 and running three months (so before 1995-11-01), keep the ones where at least one item arrived after the date we committed to, and tell me how many such orders fall into each order priority, sorted by priority.",
+    "rephrasing": "Orders dated 1995-08-01 up to (not incl.) 1995-11-01 with any line received after commit date: count per orderpriority, sorted by priority.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0008",
+      "teacher-0002"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "cosine": 0.6351901686860486,
+    "gap": 0.010292152563730839
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0472",
+    "variant_qid": "w3mix-s0-0819",
+    "question": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('PERU', 'ETHIOPIA') or ('ETHIOPIA', 'PERU') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "rephrasing": "What was the shipping volume between PERU and ETHIOPIA in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0010",
+      "teacher-0004"
+    ],
+    "cosine": 0.5212733543856651,
+    "gap": 0.04234894116719562
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t01",
+    "qid": "w3mix-s0-0476",
+    "variant_qid": "w3mix-s0-0662",
+    "question": "In SD stores, find customers with above-normal return totals in 2002 (customer's sum of return amount at a store > 1.2 x that store's mean customer sum). Return c_customer_id ascending, top 100.",
+    "rephrasing": "Which customers returned unusually much to a store in 2002: their total store return amount at that store exceeded 1.2 times the average customer total for the same store? Only stores in SD. Give customer ids, sorted, first 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0000",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0018",
+      "teacher-0001"
+    ],
+    "cosine": 0.7922278790255369,
+    "gap": 0.015650242567062378
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0477",
+    "variant_qid": "w3mix-s0-0593",
+    "question": "CHINA/ARGENTINA two-way trade, ships 1995-1996: revenue by supplier nation, customer nation, ship year.",
+    "rephrasing": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('CHINA', 'ARGENTINA') or ('ARGENTINA', 'CHINA') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "cosine": 0.6031259888469382,
+    "gap": 0.0378627677758534
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0477",
+    "variant_qid": "w3mix-s0-0914",
+    "question": "CHINA/ARGENTINA two-way trade, ships 1995-1996: revenue by supplier nation, customer nation, ship year.",
+    "rephrasing": "I'm curious how much business flowed between CHINA and ARGENTINA over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0018"
+    ],
+    "cosine": 0.7591345110890637,
+    "gap": 0.02722439169883728
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h01",
+    "qid": "w3mix-s0-0480",
+    "variant_qid": "w3mix-s0-0756",
+    "question": "Give me a pricing summary of every line item shipped on or before September 7, 1998, grouped by return flag and line status: total quantity, total base price, total discounted price, total charge including tax, average quantity, average price, average discount and the number of line items. Sort by return flag, then line status.",
+    "rephrasing": "I'm trying to see how much we had billed and shipped as of September 7, 1998, which is 85 days before December 1, 1998. Could you split all lines shipped up to then by return flag and status, and for each combination tell me the total quantity, the total extended price, that total after discount, the total after discount plus tax, the average quantity, average extended price and average discount, and how many lines there were? Order it by return flag and then status.",
+    "exact": [
+      "teacher-0016",
+      "teacher-0015",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0016",
+      "teacher-0007",
+      "teacher-0006"
+    ],
+    "cosine": 0.7302875274012245,
+    "gap": 0.03507932027180993
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h22",
+    "qid": "w3mix-s0-0494",
+    "variant_qid": "w3mix-s0-0496",
+    "question": "We'd like to win back dormant customers. Taking only customers whose phone number starts with 29, 16, 15, 33, 25, 10 or 20, find the ones who have never ordered anything yet hold more in their account than the average positive balance across those same country codes. For each two-digit country code, tell me how many there are and their combined account balance, sorted by code.",
+    "rephrasing": "With cntrycode = substring(c_phone, 1, 2) IN ('29', '16', '15', '33', '25', '10', '20'): pick customers with c_acctbal > avg(c_acctbal) over customers in those codes having c_acctbal > 0, and with no rows in orders. Group by cntrycode returning count(*) AS numcust and sum(c_acctbal) AS totacctbal; order by cntrycode.",
+    "exact": [
+      "teacher-0003",
+      "teacher-0000",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0003",
+      "teacher-0000",
+      "teacher-0009"
+    ],
+    "cosine": 0.6471412278308092,
+    "gap": 0.0604854822158814
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h05",
+    "qid": "w3mix-s0-0520",
+    "variant_qid": "w3mix-s0-0620",
+    "question": "Could you tell me, for each country in EUROPE, how much discounted revenue came from orders placed in 1993 where the buyer and the supplier of a line were based in the same country? I'd like the nation name next to the revenue figure, sorted from the biggest earner down.",
+    "rephrasing": "What was local-supplier revenue by nation in the EUROPE region for 1993? Count only line items where the customer and the supplier are in the same nation, on orders placed in 1993; revenue is extended price times (1 - discount). Show nation name and revenue, highest first.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0017"
+    ],
+    "cosine": 0.7797998975811868,
+    "gap": 0.028463711341222053
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t86",
+    "qid": "w3mix-s0-0523",
+    "variant_qid": "w3mix-s0-0911",
+    "question": "Web net paid revenue for 2001 by item category and class, with category subtotals and a grand total, ranked within each parent level (highest = 1). Show total, category, class, hierarchy level (0 class, 1 category, 2 total) and rank; ordered by level descending, then category for class rows, then rank; 100 rows.",
+    "rephrasing": "sum(ws_net_paid) over web_sales in the 12 month_seqs of 2001, GROUP BY ROLLUP(i_category, i_class), lochierarchy = grouping(i_category)+grouping(i_class), rank_within_parent = rank() by sum desc partitioned by lochierarchy and (for leaf rows) i_category. Columns total_sum, i_category, i_class, lochierarchy, rank_within_parent; order by lochierarchy desc, category for leaf rows, rank, nulls first; limit 100.",
+    "exact": [
+      "teacher-0011",
+      "teacher-0010",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0009",
+      "teacher-0011",
+      "teacher-0010"
+    ],
+    "cosine": 0.7139918117640232,
+    "gap": 0.012665083010991396
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t50",
+    "qid": "w3mix-s0-0543",
+    "variant_qid": "w3mix-s0-0696",
+    "question": "For store returns made in December 2000, matched to their original sale (same ticket, item and customer), count returns per store by days between sale and return: 30 or fewer, 31-60, 61-90, 91-120, over 120. Show store name, company id, street number, street name, street type, suite number, city, county, state, zip and the five counts, ordered by those store columns; 100 rows.",
+    "rephrasing": "How long after purchase did customers return items to each store in December 2000? Give each store's name, company id, full address (street number, name, type, suite, city, county, state, zip) and counts of returns at <=30, 31-60, 61-90, 91-120 and >120 days, ordered by name then the address fields, first 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0001"
+    ],
+    "cosine": 0.8050162902623827,
+    "gap": 0.01210364699363714
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h19",
+    "qid": "w3mix-s0-0559",
+    "variant_qid": "w3mix-s0-0889",
+    "question": "I need a single revenue number (extended price after discount) for lines shipped by air or regular air with the instruction to deliver in person, where the line fits one of three profiles: brand Brand#15 in a small case, box, pack or package, size between 1 and 5, quantity 4 through 14; brand Brand#14 in a medium bag, box, package or pack, size 1 to 10, quantity 15 through 25; or brand Brand#33 in a large case, box, pack or package, size 1 to 15, quantity 28 through 38.",
+    "rephrasing": "What is the discounted revenue from air shipments delivered in person for three part groups: Brand#15 parts in small containers (SM CASE, BOX, PACK, PKG) of size 1-5 ordered in quantities 4 to 14; Brand#14 parts in medium containers (MED BAG, BOX, PKG, PACK) of size 1-10 with quantity 15 to 25; and Brand#33 parts in large containers (LG CASE, BOX, PACK, PKG) of size 1-15 with quantity 28 to 38? One total.",
+    "exact": [
+      "teacher-0007",
+      "teacher-0016",
+      "teacher-0006"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0004"
+    ],
+    "cosine": 0.6596440568849833,
+    "gap": 0.05595551927884418
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h10",
+    "qid": "w3mix-s0-0566",
+    "variant_qid": "w3mix-s0-0766",
+    "question": "Which 20 customers caused the most lost revenue through returned items on orders placed in the quarter starting August 1993? For each, show customer key, name, lost revenue (discounted extended price of returned lines), account balance, nation, address, phone and comment, largest loss first.",
+    "rephrasing": "I'm putting together a list of customers who might be unhappy. Focus on orders they placed in the three months from August 1993 through October 1993, and for each customer total the discounted value of the lines they sent back (return flag R). Give me the 20 with the largest returned amount, along with their customer key, name, account balance, nation, address, phone number and comment.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0010"
+    ],
+    "alternative": [
+      "teacher-0016",
+      "teacher-0004",
+      "teacher-0015"
+    ],
+    "cosine": 0.6580781312259044,
+    "gap": 0.03309182325998944
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h06",
+    "qid": "w3mix-s0-0576",
+    "variant_qid": "w3mix-s0-0670",
+    "question": "SELECT sum(l_extendedprice * l_discount) from lineitem where l_shipdate >= '1995-01-01' and l_shipdate < '1996-01-01', l_discount between 0.01 and 0.03, and l_quantity < 25.",
+    "rephrasing": "How much additional revenue would we have earned in 1995 without discounts between 0.01 and 0.03 on line items with quantity below 25? That is the sum of extended price times discount over lines shipped in 1995. One number.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0009"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.6138537617824092,
+    "gap": 0.011610349019368527
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t90",
+    "qid": "w3mix-s0-0584",
+    "variant_qid": "w3mix-s0-0926",
+    "question": "Compute am_pm_ratio = (# web_sales with sold-time hour between 8 and 9) / (# with hour between 15 and 16), counting only sales whose ship household has dep_count = 6 and whose web page char count is 4100 to 4300.",
+    "rephrasing": "What is the ratio of morning to evening web sales: the count of web sales sold in hours 8-9 divided by the count sold in hours 15-16, for ship-to households with 6 dependents and web pages with 4100-4300 characters? Return the ratio (null if the evening count is 0).",
+    "exact": [
+      "teacher-0010",
+      "teacher-0006",
+      "teacher-0008"
+    ],
+    "alternative": [
+      "teacher-0010",
+      "teacher-0008",
+      "teacher-0016"
+    ],
+    "cosine": 0.7418423319577321,
+    "gap": 0.01868660251299542
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h17",
+    "qid": "w3mix-s0-0586",
+    "variant_qid": "w3mix-s0-0980",
+    "question": "Brand#12, LG PKG: total extended price of lines under 20% of the part's mean quantity, divided by 7.",
+    "rephrasing": "What would be the average yearly revenue loss if we stopped filling small orders of Brand#12 parts packed in 'LG PKG'? Small means a line quantity under 20% of that part's average line quantity; report the total extended price of such lines divided by 7 years.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0007",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "cosine": 0.6299770894281225,
+    "gap": 0.03475866715113318
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h18",
+    "qid": "w3mix-s0-0587",
+    "variant_qid": "w3mix-s0-0649",
+    "question": "Orders with total line quantity > 315: customer name, custkey, orderkey, orderdate, totalprice, summed qty. Totalprice desc, date; 100.",
+    "rephrasing": "Who are our large-volume customers? List orders whose total quantity across line items exceeds 315, with customer name, customer key, order key, order date, order total price and total quantity; most expensive orders first, then by order date; top 100.",
+    "exact": [
+      "teacher-0003",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0003",
+      "teacher-0018"
+    ],
+    "cosine": 0.731706262307794,
+    "gap": 0.01656031608581543
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h07",
+    "qid": "w3mix-s0-0593",
+    "variant_qid": "w3mix-s0-0914",
+    "question": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('CHINA', 'ARGENTINA') or ('ARGENTINA', 'CHINA') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "rephrasing": "I'm curious how much business flowed between CHINA and ARGENTINA over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0004",
+      "teacher-0019"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0018"
+    ],
+    "cosine": 0.49500673399385026,
+    "gap": 0.05055431524912518
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h21",
+    "qid": "w3mix-s0-0603",
+    "variant_qid": "w3mix-s0-0927",
+    "question": "I want to name and shame suppliers from ALGERIA. Look at completed orders (status F) that involved more than one supplier, and find cases where this supplier's line was received after its commit date but every other supplier on that order was on time. For each supplier, how many such lines are there? Show the name and the count, worst offenders first, alphabetical on ties, up to 100.",
+    "rephrasing": "ALGERIA suppliers that were the sole late supplier on filled multi-supplier orders: s_name, numwait; numwait desc, name; 100.",
+    "exact": [
+      "teacher-0002",
+      "teacher-0012",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0012",
+      "teacher-0019",
+      "teacher-0004"
+    ],
+    "cosine": 0.6435846178205601,
+    "gap": 0.05854537089665729
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h13",
+    "qid": "w3mix-s0-0612",
+    "variant_qid": "w3mix-s0-0898",
+    "question": "I'd like a histogram of how many orders each customer has, with customers who never ordered counted as zero. Leave out any order whose comment contains the word 'pending' somewhere before 'accounts'. For each order count, tell me how many customers fall into it, most common bucket first and larger counts first when tied.",
+    "rephrasing": "How are customers distributed by the number of orders they've placed, ignoring orders whose comment mentions 'pending' followed by 'accounts'? For each order count (including zero), give how many customers have that many orders, sorted by number of customers descending, then order count descending.",
+    "exact": [
+      "teacher-0003",
+      "teacher-0002",
+      "teacher-0000"
+    ],
+    "alternative": [
+      "teacher-0003",
+      "teacher-0002",
+      "teacher-0015"
+    ],
+    "cosine": 0.7417915085049407,
+    "gap": 0.0009881655375162945
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t44",
+    "qid": "w3mix-s0-0632",
+    "variant_qid": "w3mix-s0-0996",
+    "question": "Store 46: top-10 by ascending vs descending avg net profit (items above 0.9x the store's no-address avg profit), side by side by rank with product names.",
+    "rephrasing": "For ss_store_sk = 46: per ss_item_sk avg(ss_net_profit) HAVING > 0.9 * avg(ss_net_profit) of that store's rows with ss_addr_sk IS NULL. rank() ascending and descending on that average, keep rnk < 11 in each, join on equal rnk and to item for i_product_name; output rnk, best_performing (ascending side), worst_performing (descending side), ORDER BY rnk, the two product names DESC, LIMIT 100.",
+    "exact": [
+      "teacher-0009",
+      "teacher-0018",
+      "teacher-0001"
+    ],
+    "alternative": [
+      "teacher-0009",
+      "teacher-0011",
+      "teacher-0001"
+    ],
+    "cosine": 0.7267768980103453,
+    "gap": 0.04618190725644428
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t12",
+    "qid": "w3mix-s0-0644",
+    "variant_qid": "w3mix-s0-0949",
+    "question": "What share of its class's web sales revenue did each item in Jewelry, Children and Music earn from 1998-04-04 through 1998-05-04? Include the item id, description, category, class, current price and total ext sales price too; order by category, class, item id, description and the share; 100 rows.",
+    "rephrasing": "List items in the Jewelry, Children and Music categories with their online (web) ext sales revenue over April 4, 1998-May 4, 1998 and the percent of class revenue they represent, along with item id, description, category, class and current price. Ordered by category, class, item id, description, percent; limit 100.",
+    "exact": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0010"
+    ],
+    "alternative": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0008"
+    ],
+    "cosine": 0.8238621207666403,
+    "gap": 0.015179117520650265
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h18",
+    "qid": "w3mix-s0-0649",
+    "variant_qid": "w3mix-s0-0691",
+    "question": "Who are our large-volume customers? List orders whose total quantity across line items exceeds 315, with customer name, customer key, order key, order date, order total price and total quantity; most expensive orders first, then by order date; top 100.",
+    "rephrasing": "I'd like to find the really big orders, anything where the quantities on all the line items add up to more than 315 units. For each one show me who ordered it (name and customer key), the order key and date, the order's total price and the summed quantity. Sort by total price from highest down, earlier dates first on ties, and stop at 100 rows.",
+    "exact": [
+      "teacher-0015",
+      "teacher-0003",
+      "teacher-0018"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0015",
+      "teacher-0018"
+    ],
+    "cosine": 0.8126094955627725,
+    "gap": 0.011705597241719545
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h04",
+    "qid": "w3mix-s0-0655",
+    "variant_qid": "w3mix-s0-0970",
+    "question": "For orders placed during the three months from January 1994 through March 1994, how many orders in each priority class had at least one line item received later than its commit date? List the priority and the count, ordered by priority.",
+    "rephrasing": "Count orders with o_orderdate >= '1994-01-01' and o_orderdate < '1994-04-01' for which some lineitem row has l_commitdate < l_receiptdate; group by o_orderpriority, order by o_orderpriority.",
+    "exact": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0002",
+      "teacher-0015",
+      "teacher-0000"
+    ],
+    "cosine": 0.6040537683947895,
+    "gap": 0.04592745502789808
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h17",
+    "qid": "w3mix-s0-0658",
+    "variant_qid": "w3mix-s0-0884",
+    "question": "For parts of brand Brand#44 that ship in a LG BOX, I want to know how much revenue per year comes from unusually small orders, that is lines whose quantity is less than a fifth of what that part normally sells per line. Add up the extended price of those lines and divide by seven to get a yearly figure.",
+    "rephrasing": "What would be the average yearly revenue loss if we stopped filling small orders of Brand#44 parts packed in 'LG BOX'? Small means a line quantity under 20% of that part's average line quantity; report the total extended price of such lines divided by 7 years.",
+    "exact": [
+      "teacher-0017",
+      "teacher-0015",
+      "teacher-0007"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0016",
+      "teacher-0007"
+    ],
+    "cosine": 0.773814171009176,
+    "gap": 0.012689232826232966
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h10",
+    "qid": "w3mix-s0-0664",
+    "variant_qid": "w3mix-s0-0794",
+    "question": "Which 20 customers caused the most lost revenue through returned items on orders placed in the quarter starting December 1994? For each, show customer key, name, lost revenue (discounted extended price of returned lines), account balance, nation, address, phone and comment, largest loss first.",
+    "rephrasing": "Top 20 customers by returned-line revenue, orders 1994-12-01 to 1995-03-01 exclusive: custkey, name, revenue, acctbal, nation, address, phone, comment.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0010"
+    ],
+    "alternative": [
+      "teacher-0015",
+      "teacher-0004",
+      "teacher-0018"
+    ],
+    "cosine": 0.6508862522163356,
+    "gap": 0.011270344257354736
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h06",
+    "qid": "w3mix-s0-0670",
+    "variant_qid": "w3mix-s0-0944",
+    "question": "How much additional revenue would we have earned in 1995 without discounts between 0.01 and 0.03 on line items with quantity below 25? That is the sum of extended price times discount over lines shipped in 1995. One number.",
+    "rephrasing": "Discount revenue for 1995 shipments, discount 0.01-0.03 inclusive, quantity < 25: sum(extprice*discount).",
+    "exact": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0016"
+    ],
+    "alternative": [
+      "teacher-0007",
+      "teacher-0006",
+      "teacher-0009"
+    ],
+    "cosine": 0.7589448952235043,
+    "gap": 0.02619534730911255
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t29",
+    "qid": "w3mix-s0-0700",
+    "variant_qid": "w3mix-s0-0877",
+    "question": "Store qty / return qty / catalog qty per item and store: bought April 1998, returned by July 1998, catalog rebuy 1998-2000. Sorted, 100.",
+    "rephrasing": "I want to follow a chain of events: someone buys an item in one of our stores in April 1998, returns it to the store within the next few months (by the end of July 1998), and then orders that same item from the catalog at any point in 1998 through 2000. For each item and store involved, can you tell me the item id and description, the store id and name, and the total quantities sold in store, returned, and ordered from the catalog? Sort by item id, description, store id and store name; 100 rows is enough.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0005",
+      "teacher-0001"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0001",
+      "teacher-0016"
+    ],
+    "cosine": 0.6058000769946669,
+    "gap": 0.047416965166727776
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h07",
+    "qid": "w3mix-s0-0702",
+    "variant_qid": "w3mix-s0-0855",
+    "question": "I'm curious how much business flowed between FRANCE and PERU over 1995 and 1996. Look at lines shipped in those two years where the supplier sits in one of the two countries and the customer in the other, and give me the discounted revenue broken out by supplier country, customer country and year shipped, sorted in that order.",
+    "rephrasing": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('FRANCE', 'PERU') or ('PERU', 'FRANCE') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0010"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0019",
+      "teacher-0004"
+    ],
+    "cosine": 0.5132213234406329,
+    "gap": 0.03786693016688031
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t79",
+    "qid": "w3mix-s0-0714",
+    "variant_qid": "w3mix-s0-0864",
+    "question": "List customer last/first name, store city (30-char substring), ticket number, summed coupon amount and summed net profit for tickets sold on Monday during 1999 through 2001, at stores employing 200-295 people, from households with dependent count 1 or vehicle count above 2. Sort by last name, first name, city, profit, ticket number; 100 max.",
+    "rephrasing": "Which customers' Monday shopping trips between 1999 and 2001 at mid-size stores (200-295 employees) earned what profit? Only households with 1 dependents or over two vehicles. Give last name, first name, store city truncated to 30 chars, ticket number, coupon amount sum and net profit sum; ordered last, first, city, profit, ticket; first 100.",
+    "exact": [
+      "teacher-0018",
+      "teacher-0015",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0004",
+      "teacher-0018"
+    ],
+    "cosine": 0.7234792715828118,
+    "gap": 0.00850540399551386
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t50",
+    "qid": "w3mix-s0-0728",
+    "variant_qid": "w3mix-s0-0968",
+    "question": "Return lag by store for returns in June 2000: group by s_store_name, s_company_id, s_street_number, s_street_name, s_street_type, s_suite_number, s_city, s_county, s_state, s_zip and count returns (joined to store_sales on ticket, item, customer) within 30 days, 31-60, 61-90, 91-120, >120 days of the sale. Sort by the ten store columns; limit 100.",
+    "rephrasing": "How long after purchase did customers return items to each store in June 2000? Give each store's name, company id, full address (street number, name, type, suite, city, county, state, zip) and counts of returns at <=30, 31-60, 61-90, 91-120 and >120 days, ordered by name then the address fields, first 100.",
+    "exact": [
+      "teacher-0008",
+      "teacher-0000",
+      "teacher-0001"
+    ],
+    "alternative": [
+      "teacher-0008",
+      "teacher-0010",
+      "teacher-0001"
+    ],
+    "cosine": 0.7447748453716798,
+    "gap": 0.03643110394477844
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h09",
+    "qid": "w3mix-s0-0730",
+    "variant_qid": "w3mix-s0-0871",
+    "question": "For parts with p_name LIKE '%lavender%', join lineitem, partsupp (on partkey and suppkey), supplier, orders and nation, and sum l_extendedprice*(1-l_discount) - ps_supplycost*l_quantity AS sum_profit grouped by n_name AS nation and extract(year FROM o_orderdate) AS o_year. ORDER BY nation, o_year DESC.",
+    "rephrasing": "Profit (disc price - supplycost*qty) on 'lavender' parts by supplier nation and order year; nation asc, year desc.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0017",
+      "teacher-0011"
+    ],
+    "alternative": [
+      "teacher-0017",
+      "teacher-0004",
+      "teacher-0006"
+    ],
+    "cosine": 0.6341667326008037,
+    "gap": 0.0245212117830913
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h09",
+    "qid": "w3mix-s0-0743",
+    "variant_qid": "w3mix-s0-0769",
+    "question": "We want a product-line profit view for anything whose part name contains the word 'sienna'. For each supplier's country and each year the order was placed, add up what we earned (extended price less discount) minus what the parts cost us from that supplier (supply cost times quantity). List country, year and profit, alphabetical by country with the newest years first.",
+    "rephrasing": "How much profit did we make on parts with 'sienna' in their name, broken down by supplier nation and order year? Profit per line is discounted extended price minus supply cost times quantity. Show nation, year and total profit, sorted by nation and then most recent year first.",
+    "exact": [
+      "teacher-0017",
+      "teacher-0006",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0017",
+      "teacher-0010",
+      "teacher-0004"
+    ],
+    "cosine": 0.8140147870422308,
+    "gap": 0.02681664625803637
+  },
+  {
+    "tenant": "tpch_sf100",
+    "template": "h09",
+    "qid": "w3mix-s0-0743",
+    "variant_qid": "w3mix-s0-0930",
+    "question": "We want a product-line profit view for anything whose part name contains the word 'sienna'. For each supplier's country and each year the order was placed, add up what we earned (extended price less discount) minus what the parts cost us from that supplier (supply cost times quantity). List country, year and profit, alphabetical by country with the newest years first.",
+    "rephrasing": "For parts with p_name LIKE '%sienna%', join lineitem, partsupp (on partkey and suppkey), supplier, orders and nation, and sum l_extendedprice*(1-l_discount) - ps_supplycost*l_quantity AS sum_profit grouped by n_name AS nation and extract(year FROM o_orderdate) AS o_year. ORDER BY nation, o_year DESC.",
+    "exact": [
+      "teacher-0017",
+      "teacher-0006",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0006",
+      "teacher-0017",
+      "teacher-0011"
+    ],
+    "cosine": 0.742061966596661,
+    "gap": 0.023369014263153076
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h05",
+    "qid": "w3mix-s0-0764",
+    "variant_qid": "w3mix-s0-0939",
+    "question": "Could you tell me, for each country in AMERICA, how much discounted revenue came from orders placed in 1993 where the buyer and the supplier of a line were based in the same country? I'd like the nation name next to the revenue figure, sorted from the biggest earner down.",
+    "rephrasing": "What was local-supplier revenue by nation in the AMERICA region for 1993? Count only line items where the customer and the supplier are in the same nation, on orders placed in 1993; revenue is extended price times (1 - discount). Show nation name and revenue, highest first.",
+    "exact": [
+      "teacher-0004",
+      "teacher-0015",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0004",
+      "teacher-0019",
+      "teacher-0017"
+    ],
+    "cosine": 0.7603093408724568,
+    "gap": 0.03136329849561048
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t55",
+    "qid": "w3mix-s0-0776",
+    "variant_qid": "w3mix-s0-0859",
+    "question": "Total store ext sales price per brand in June of 2002, only items managed by manager 16. Columns brand_id, brand, ext_price; order ext_price desc then brand_id; 100 rows max.",
+    "rephrasing": "For manager id 16, give each brand's total in-store extended sales price for June 2002: brand id, brand name, total. Sort by total descending and brand id; limit 100.",
+    "exact": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0011"
+    ],
+    "cosine": 0.7798487365620463,
+    "gap": 0.0064876476923624304
+  },
+  {
+    "tenant": "tpcds_sf10",
+    "template": "t52",
+    "qid": "w3mix-s0-0841",
+    "variant_qid": "w3mix-s0-0967",
+    "question": "store_sales joined to item and date_dim with i_manager_id = 54, d_moy = 10, d_year = 2001: return d_year, i_brand_id, i_brand and sum(ss_ext_sales_price) AS ext_price per brand, ordered by d_year, ext_price desc, brand_id; limit 100.",
+    "rephrasing": "Store brand revenue, October 2001, manager 54: year, brand id, brand, ext price. Highest first, 100 rows.",
+    "exact": [
+      "teacher-0001",
+      "teacher-0018",
+      "teacher-0011"
+    ],
+    "alternative": [
+      "teacher-0018",
+      "teacher-0001",
+      "teacher-0004"
+    ],
+    "cosine": 0.57741584794089,
+    "gap": 0.08180642127990723
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h07",
+    "qid": "w3mix-s0-0855",
+    "variant_qid": "w3mix-s0-0947",
+    "question": "With n1 = supplier nation and n2 = customer nation, keep (n1, n2) = ('FRANCE', 'PERU') or ('PERU', 'FRANCE') and l_shipdate between 1995-01-01 and 1996-12-31; group by supp_nation, cust_nation, extract(year FROM l_shipdate) AS l_year and sum l_extendedprice*(1-l_discount) AS revenue. Order by supp_nation, cust_nation, l_year.",
+    "rephrasing": "What was the shipping volume between FRANCE and PERU in 1995 and 1996, in both directions? For each supplier nation, customer nation and ship year, give the discounted revenue (extended price x (1 - discount)) of line items shipped from a supplier in one country to a customer in the other, sorted by supplier nation, customer nation and year.",
+    "exact": [
+      "teacher-0006",
+      "teacher-0019",
+      "teacher-0004"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0010",
+      "teacher-0004"
+    ],
+    "cosine": 0.5379522420401031,
+    "gap": 0.048487683137257875
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h13",
+    "qid": "w3mix-s0-0872",
+    "variant_qid": "w3mix-s0-0898",
+    "question": "Orders-per-customer distribution, excluding comments matching '%pending%accounts%': c_count, custdist; custdist desc, c_count desc.",
+    "rephrasing": "How are customers distributed by the number of orders they've placed, ignoring orders whose comment mentions 'pending' followed by 'accounts'? For each order count (including zero), give how many customers have that many orders, sorted by number of customers descending, then order count descending.",
+    "exact": [
+      "teacher-0000",
+      "teacher-0003",
+      "teacher-0002"
+    ],
+    "alternative": [
+      "teacher-0003",
+      "teacher-0002",
+      "teacher-0015"
+    ],
+    "cosine": 0.6899498638210062,
+    "gap": 0.06081465880076092
+  },
+  {
+    "tenant": "tpch_sf10",
+    "template": "h05",
+    "qid": "w3mix-s0-0934",
+    "variant_qid": "w3mix-s0-0950",
+    "question": "What was local-supplier revenue by nation in the AFRICA region for 1993? Count only line items where the customer and the supplier are in the same nation, on orders placed in 1993; revenue is extended price times (1 - discount). Show nation name and revenue, highest first.",
+    "rephrasing": "AFRICA, 1993 orders: discounted revenue per nation where customer and supplier share a nation, descending.",
+    "exact": [
+      "teacher-0019",
+      "teacher-0004",
+      "teacher-0017"
+    ],
+    "alternative": [
+      "teacher-0019",
+      "teacher-0015",
+      "teacher-0004"
+    ],
+    "cosine": 0.7713244745317612,
+    "gap": 0.004547516504923466
+  }
+]

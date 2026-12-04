@@ -48,6 +48,9 @@ class TurnHTTP:
         fields = dict(task_id=task["task_id"], worker=task["worker"], turn=task["turn"], request_id=req)
         body = dict(json, request_id=req)
         messages = body["messages"]
+        if "demonstrations" in task:
+            messages = [messages[0], *task["demonstrations"], *messages[1:]]
+            body["messages"] = messages
         # The frozen agent appends immutable messages. Record each prefix once, including exact tool results.
         self.trace.emit(
             "model_request",
@@ -105,6 +108,18 @@ async def run(args, trace, result_trace):
     import run_w as agent
 
     data, digest = load_work(args)
+    fewshot = None
+    if os.getenv("W3_FEWSHOT_ORDER"):
+        from fewshot import FewShot
+        order = os.environ["W3_FEWSHOT_ORDER"]
+        if order not in ("similarity", "canonical") or args.gold_seed_count:
+            raise ValueError("Invalid few-shot order or gold seeding enabled")
+        plan_path = Path(os.environ["W3_FEWSHOT_PLAN"])
+        fewshot = FewShot(os.environ["W3_FEWSHOT_BANK"], plan_path, order, int(os.getenv("W3_FEWSHOT_K", "5")))
+        if any(r["question"] not in fewshot.plan["questions"] for r in data):
+            raise ValueError("Incomplete few-shot plan")
+        trace.emit("fewshot_config", order=order, k=fewshot.k, bank_sha256=fewshot.plan["bank_sha256"],
+                   plan_sha256=hashlib.sha256(plan_path.read_bytes()).hexdigest(), content=fewshot.plan["content"])
     seed_count = getattr(args, "gold_seed_count", 0)
     gold = {}
     if seed_count:
@@ -120,6 +135,7 @@ async def run(args, trace, result_trace):
     for db in {t["db_path"] for t in data}:
         with duckdb.connect(db, read_only=True) as conn:
             tables[db] = {name.lower() for (name,) in conn.execute("SHOW TABLES").fetchall()}
+    agent_sql_timeout_s = int(os.getenv("W3_AGENT_SQL_TIMEOUT_S", "90"))
     retrieve, publish_gold = install(
         agent.tools,
         trace,
@@ -130,6 +146,7 @@ async def run(args, trace, result_trace):
         result_trace=result_trace,
         catalog_policy=args.catalog_policy, catalog_k=args.catalog_k, catalog_chars=args.catalog_chars,
         gold_enabled=bool(seed_count), preformat=getattr(args, "catalog_preformat", False),
+        agent_sql_timeout_s=agent_sql_timeout_s,
     )
     delivery = getattr(args, "catalog_delivery", "tool")
     prefetch = args.awareness != "off" and delivery in ("dispatch", "vram")
@@ -147,6 +164,8 @@ async def run(args, trace, result_trace):
             " Use cached_queries before writing SQL. When a cached query has precisely the needed "
             "filters, parameters, aggregation and columns, submit it verbatim to execute_sql."
         )
+    if fewshot is not None:
+        agent.SYSTEM += "\n\n" + fewshot.instructions
     if prefetch and delivery == "vram":
         # Catch missing devices, memory pressure or a broken copy path before the timed stream.
         for worker in range(4):
@@ -191,6 +210,7 @@ async def run(args, trace, result_trace):
         assignment_policy=args.assignment, assignment_seed=args.assignment_seed,
         sql_cache_scope=args.scope,
         sql_cache_entries_total=1024,
+        agent_sql_timeout_s=agent_sql_timeout_s, grading_sql_timeout_s=agent.tools.TIMEOUT_S,
         awareness=args.awareness, catalog_delivery=delivery, catalog_preformat=getattr(args, "catalog_preformat", False),
         gold_seed_count=seed_count, comparison_job=getattr(args, "comparison_job", None),
         catalog_policy=args.catalog_policy, catalog_k=args.catalog_k, catalog_chars=args.catalog_chars,
@@ -205,7 +225,7 @@ async def run(args, trace, result_trace):
         rate=args.rate,
         n=args.n,
         warmup_s=60,
-        drain_s=args.drain,
+        drain_s=None,
         db_workers=32,
     )
     async with AsyncExitStack() as stack:
@@ -282,6 +302,19 @@ async def run(args, trace, result_trace):
                 if "question_embedding" in decision:
                     state["embedding"] = np.asarray(decision.pop("question_embedding"), dtype=np.float32)
                 routed_ns = time.monotonic_ns() - begin
+                if fewshot is not None:
+                    state["demonstrations"], selection = fewshot.select(record)
+                    if os.getenv("W3_DEMO_POLICY"):
+                        from w3trace.admission import command
+                        policy = await asyncio.to_thread(command, worker, op="select", tid=tid,
+                            bench=record["bench"], selected=selection["selected"],
+                            ranked=selection["ranked"], scores=selection["scores"])
+                        chosen = policy["served"].split("|")[1:]
+                        selection.update(requested_combination=selection["combination"],
+                                         presented=chosen, combination=chosen, admission=policy)
+                        state["demonstrations"] = [msg for key in chosen for msg in fewshot.messages[key]]
+                    trace.emit("fewshot_selection", task_id=tid, qid=record["qid"], worker=worker,
+                               stream_index=i, tenant=record["tenant"], template_id=record["template_id"], **selection)
                 agent_record = record
                 if prefetch and delivery == "vram":
                     state["vram_snapshot"] = await asyncio.get_running_loop().run_in_executor(
@@ -307,13 +340,16 @@ async def run(args, trace, result_trace):
                 await agent.run_task(api, config, agent_record, NoLimit(), turns, outcomes)
                 status = outcomes[0]["status"]
             except asyncio.CancelledError:
-                status = "drain_cancelled"
+                status = "cancelled"
                 raise
             except Exception as exc:
                 trace.emit("task_exception", task_id=tid, error=repr(exc))
             finally:
                 try:
-                    # A drain cancellation can arrive during CPU embedding. Wait for the reservation
+                    if os.getenv("W3_DEMO_POLICY") and state["worker"] is not None:
+                        from w3trace.admission import command
+                        await asyncio.to_thread(command, state["worker"], op="release", tid=tid)
+                    # A cancellation can arrive during CPU embedding. Wait for the reservation
                     # before releasing it, so a late assignment cannot keep a worker artificially busy.
                     await asyncio.gather(assignment, return_exceptions=True)
                     await release()
@@ -339,9 +375,6 @@ async def run(args, trace, result_trace):
             return status
 
         jobs = [asyncio.create_task(one(i, t)) for i, t in enumerate(data)]
-        _, pending = await asyncio.wait(jobs, timeout=float(offsets[-1]) + args.drain)
-        for job in pending:
-            job.cancel()
         results = await asyncio.gather(*jobs, return_exceptions=True)
         if any(isinstance(x, Exception) for x in results) or all(
             not isinstance(x, str) or x.startswith(("exception", "llm_error")) for x in results
@@ -374,7 +407,6 @@ if __name__ == "__main__":
     p.add_argument("--n", type=int, default=1000)
     p.add_argument("--rate", type=float, default=60.0)
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--drain", type=float, default=180.0)
     args = p.parse_args()
     trace = Trace(args.trace_dir, "agents")
     result_trace = Trace(args.trace_dir, "results")

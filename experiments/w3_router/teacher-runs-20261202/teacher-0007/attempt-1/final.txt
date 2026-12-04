@@ -1,0 +1,8 @@
+```sql
+SELECT SUM(l_extendedprice * l_discount) AS total
+FROM lineitem
+WHERE l_shipdate >= DATE '1997-01-01'
+  AND l_shipdate < DATE '1998-01-01'
+  AND l_quantity < 24
+  AND l_discount BETWEEN 0.04 AND 0.06;
+```

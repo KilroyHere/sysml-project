@@ -1,0 +1,72 @@
+```sql
+WITH men_items AS (
+    SELECT i_item_sk, i_brand_id, i_class_id, i_category_id, i_manufact_id
+    FROM item
+    WHERE i_category = 'Men'
+),
+sale_dates AS (
+    SELECT d_date_sk, d_year
+    FROM date_dim
+    WHERE d_year IN (1999, 2000)
+),
+net_lines AS (
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           s.ss_quantity - COALESCE(r.sr_return_quantity, 0) AS units,
+           s.ss_ext_sales_price - COALESCE(r.sr_return_amt, 0) AS amount
+    FROM store_sales AS s
+    JOIN sale_dates AS d ON d.d_date_sk = s.ss_sold_date_sk
+    JOIN men_items AS i ON i.i_item_sk = s.ss_item_sk
+    LEFT JOIN store_returns AS r
+        ON r.sr_ticket_number = s.ss_ticket_number AND r.sr_item_sk = s.ss_item_sk
+
+    UNION ALL
+
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           s.cs_quantity - COALESCE(r.cr_return_quantity, 0),
+           s.cs_ext_sales_price - COALESCE(r.cr_return_amount, 0)
+    FROM catalog_sales AS s
+    JOIN sale_dates AS d ON d.d_date_sk = s.cs_sold_date_sk
+    JOIN men_items AS i ON i.i_item_sk = s.cs_item_sk
+    LEFT JOIN catalog_returns AS r
+        ON r.cr_order_number = s.cs_order_number AND r.cr_item_sk = s.cs_item_sk
+
+    UNION ALL
+
+    SELECT d.d_year, i.i_brand_id, i.i_class_id, i.i_category_id, i.i_manufact_id,
+           s.ws_quantity - COALESCE(r.wr_return_quantity, 0),
+           s.ws_ext_sales_price - COALESCE(r.wr_return_amt, 0)
+    FROM web_sales AS s
+    JOIN sale_dates AS d ON d.d_date_sk = s.ws_sold_date_sk
+    JOIN men_items AS i ON i.i_item_sk = s.ws_item_sk
+    LEFT JOIN web_returns AS r
+        ON r.wr_order_number = s.ws_order_number AND r.wr_item_sk = s.ws_item_sk
+),
+annual AS (
+    SELECT d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id,
+           SUM(units) AS net_units, SUM(amount) AS net_amount
+    FROM net_lines
+    GROUP BY d_year, i_brand_id, i_class_id, i_category_id, i_manufact_id
+)
+SELECT p.d_year AS previous_year,
+       c.d_year AS year,
+       c.i_brand_id AS brand_id,
+       c.i_class_id AS class_id,
+       c.i_category_id AS category_id,
+       c.i_manufact_id AS manufacturer_id,
+       p.net_units AS previous_net_units,
+       c.net_units AS current_net_units,
+       c.net_units - p.net_units AS unit_change,
+       c.net_amount - p.net_amount AS net_amount_change
+FROM annual AS c
+JOIN annual AS p
+    ON p.d_year = c.d_year - 1
+   AND p.i_brand_id = c.i_brand_id
+   AND p.i_class_id = c.i_class_id
+   AND p.i_category_id = c.i_category_id
+   AND p.i_manufact_id = c.i_manufact_id
+WHERE c.d_year = 2000
+  AND p.net_units > 0
+  AND c.net_units * 100 < p.net_units * 90
+ORDER BY unit_change, net_amount_change, brand_id, class_id, category_id, manufacturer_id
+LIMIT 100;
+```

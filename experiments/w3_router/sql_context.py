@@ -4,6 +4,7 @@ from collections import OrderedDict
 from concurrent.futures import Future
 from contextvars import ContextVar
 from functools import lru_cache
+import hashlib
 import json
 import re
 import threading
@@ -11,8 +12,7 @@ import time
 import uuid
 
 import numpy as np
-import sqlglot
-from sqlglot import exp
+import duckdb
 
 DEFAULT_CATALOG_K = 10
 DEFAULT_CATALOG_CHARS = 32768
@@ -40,66 +40,125 @@ HINT = (
 )
 
 
-def eligible(sql, tables):
-    try:
-        trees = sqlglot.parse(sql, read="duckdb")
-    except (ValueError, sqlglot.errors.SqlglotError, RecursionError):
-        return "unparsed"
-    if len(trees) != 1 or not isinstance(trees[0], exp.Select) or trees[0].args.get("with_"):
-        return "not_plain_select"
-    tree = trees[0]
-    if any(s.args.get("limit") and not s.args.get("order") for s in tree.find_all(exp.Select)):
-        return "unordered_limit"
-    # Only functions known to be deterministic on the benchmark snapshots.
-    allowed = {
-        "COUNT",
-        "SUM",
-        "AVG",
-        "MIN",
-        "MAX",
-        "ROUND",
-        "ABS",
-        "COALESCE",
-        "CAST",
-        "EXTRACT",
-        "YEAR",
-        "MONTH",
-        "DAY",
-        "SUBSTRING",
-        "LOWER",
-        "UPPER",
-        "CASE",
-        "IF",
-        "AND",
-        "OR",
-        "DATE_TRUNC",
-        "TIMESTAMP_TRUNC",
-        "NULLIF",
-    }
-    if any(f.sql_name() not in allowed for f in tree.find_all(exp.Func)):
-        return "unapproved_function"
-    if any(
-        t.db or t.catalog or not isinstance(t.this, exp.Identifier) or t.name.lower() not in tables
-        for t in tree.find_all(exp.Table)
-    ):
-        return "non_benchmark_source"
-    if any(
-        type(n).__name__
-        in {
-            "Into",
-            "Lock",
-            "TableSample",
-            "Sample",
-            "Parameter",
-            "Placeholder",
-            "CurrentUser",
-            "SessionUser",
-            "CurrentRole",
-        }
-        for n in tree.walk()
-    ):
+_parser_local = threading.local()
+
+
+def _parser():
+    if not hasattr(_parser_local, "conn"):
+        # Parse SQL as data. Never bind or execute the agent's query here.
+        _parser_local.conn = duckdb.connect(config={"threads": "1", "enable_external_access": "false"})
+    return _parser_local.conn
+
+
+@lru_cache(maxsize=1)
+def _stable_functions():
+    rows = _parser().execute("""
+        SELECT function_name FROM duckdb_functions()
+        WHERE internal AND function_type IN ('aggregate', 'scalar', 'window')
+        GROUP BY function_name
+        HAVING bool_and(coalesce(stability = 'CONSISTENT', false))
+    """).fetchall()
+    return frozenset(name for name, in rows)
+
+
+@lru_cache(maxsize=256)
+def _pure_macro(name, expanding):
+    if name in expanding:
+        return False
+    definitions = _parser().execute("""
+        SELECT DISTINCT macro_definition FROM duckdb_functions()
+        WHERE internal AND database_name = 'system' AND schema_name = 'main'
+          AND function_type = 'macro' AND function_name = ?
+    """, [name]).fetchall()
+    if not definitions:
+        return False
+    for definition, in definitions:
+        if not definition:
+            return False
+        body = _parse_select("SELECT " + definition)
+        if body is None or _check_node(body, frozenset(), frozenset(), expanding | {name}):
+            return False
+    return True
+
+
+_SESSION_NAMES = frozenset("current_date current_time current_timestamp localtime localtimestamp "
+                           "current_user session_user current_role current_schema current_catalog user".split())
+# These produce rows solely from their arguments; file, catalog and dynamic SQL
+# table functions must not be admitted based on a same-named scalar overload.
+_ARGUMENT_TABLES = {"unnest", "range", "generate_series"}
+
+
+def _check_node(node, tables, aliases, expanding):
+    if isinstance(node, list):
+        for item in node:
+            reason = _check_node(item, tables, aliases, expanding)
+            if reason:
+                return reason
+        return None
+    if not isinstance(node, dict):
+        return None
+    kind = node.get("type")
+    if node.get("cte_map"):
+        aliases = aliases.union(e["key"].lower() for e in node["cte_map"]["map"])
+    if kind == "BASE_TABLE":
+        source = node["table_name"].lower()
+        schema = node["schema_name"].lower()
+        local_cte = not schema and source in aliases and source.isidentifier()
+        if (node["catalog_name"] or schema not in ("", "main")
+                or not (source in tables or local_cte) or node.get("at_clause")):
+            return "non_benchmark_source"
+    if kind == "TABLE_FUNCTION":
+        func = node["function"]
+        if func.get("function_name") not in _ARGUMENT_TABLES or func.get("schema") or func.get("catalog"):
+            return "external_or_dynamic_table_function"
+    if node.get("sample") or node.get("class") == "PARAMETER" or kind == "SHOW_REF":
         return "context_dependent"
+    if kind == "COLUMN_REF" and len(node["column_names"]) == 1 and node["column_names"][0].lower() in _SESSION_NAMES:
+        return "session_dependent"
+    if node.get("class") == "FUNCTION" or node.get("class") == "WINDOW":
+        name = node["function_name"]
+        if (node.get("catalog") not in ("", "system") or node.get("schema") not in ("", "main")
+                or (name not in _ARGUMENT_TABLES and name not in _stable_functions()
+                    and not _pure_macro(name, expanding))):
+            return "unstable_or_unverified_function"
+    modifiers = [item["type"] for item in node.get("modifiers", [])]
+    if any("LIMIT" in m for m in modifiers) and "ORDER_MODIFIER" not in modifiers:
+        return "unordered_limit"
+    return _check_node(list(node.values()), tables, aliases, expanding)
+
+
+def _parse_select(sql):
+    parsed = json.loads(_parser().execute("SELECT json_serialize_sql(?)", [sql]).fetchone()[0],
+                        object_hook=_without_source_positions)
+    statements = parsed.get("statements", [])
+    if len(statements) == 1 and not statements[0].get("named_param_map"):
+        return statements[0]["node"]
     return None
+
+
+def _without_source_positions(node):
+    node.pop("query_location", None)
+    node.pop("query_location_length", None)
+    return node
+
+
+@lru_cache(maxsize=2048)
+def _classify(sql, tables):
+    try:
+        node = _parse_select(sql)
+        if node is None:
+            return "not_single_parameter_free_select", sql
+        reason = _check_node(node, tables, frozenset(), frozenset())
+        if reason:
+            return reason, sql
+        encoded = json.dumps(node, separators=(",", ":")).encode()
+        return None, hashlib.sha256(encoded).digest()
+    except (duckdb.Error, ValueError, RecursionError):
+        return "unparsed", sql
+
+
+def eligible(sql, tables):
+    return _classify(sql, frozenset(tables))[0]
 
 
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
@@ -182,7 +241,7 @@ class Catalog:
         view = dict(status=status, sql=sql, columns=columns, row_count=row_count)
         return json.dumps(view, ensure_ascii=False, separators=(",", ":")) if self.preformat else view
 
-    def reserve(self, key, source, analytical, task=None, *, admit=True, gold_only=False):
+    def reserve(self, key, source, analytical, task=None, *, admit=True, gold_only=False, sql=None):
         with self.lock:
             if key in self.ready and (not gold_only or self.ready[key].get("gold")):
                 self.ready.move_to_end(key)
@@ -191,21 +250,23 @@ class Catalog:
                 return "bypass", None
             if key in self.running:
                 return "coalesced", self.running[key]
-            entry = dict(source=source, future=Future(), started_ns=time.time_ns(), analytical=analytical,
+            sql = key[1] if sql is None else sql
+            entry = dict(source=source, sql=sql, future=Future(), started_ns=time.time_ns(), analytical=analytical,
                          admit=admit)
             if analytical:
                 task = task or {}
-                entry.update(origin=task.get("task_id"), vector=task.get("embedding"), terms=terms(key[1]),
-                             view=self.view("RUNNING", key[1], None, None))
+                entry.update(origin=task.get("task_id"), vector=task.get("embedding"), terms=terms(sql),
+                             view=self.view("RUNNING", sql, None, None))
             self.running[key] = entry
             return "miss", entry
 
-    def seed_gold(self, key, source, task, columns, rows):
+    def seed_gold(self, key, source, task, columns, rows, *, sql=None):
         future = Future()
         future.set_result((columns, rows, 0., None, None))
-        entry = dict(source=source, analytical=True, gold=True, future=future,
-                     origin=task["task_id"], vector=task["embedding"], terms=terms(key[1]),
-                     view=self.view("CACHED", key[1], columns, len(rows)))
+        sql = key[1] if sql is None else sql
+        entry = dict(source=source, sql=sql, analytical=True, gold=True, future=future,
+                     origin=task["task_id"], vector=task["embedding"], terms=terms(sql),
+                     view=self.view("CACHED", sql, columns, len(rows)))
         with self.lock:
             if key in self.running:
                 self.running[key]["superseded"] = True
@@ -220,7 +281,7 @@ class Catalog:
             del self.running[key]
             if result[3] is None and entry["admit"] and not entry.get("superseded", False):
                 if entry["analytical"]:
-                    entry["view"] = self.view("CACHED", key[1], result[0], count)
+                    entry["view"] = self.view("CACHED", entry["sql"], result[0], count)
                 self.ready[key] = entry
                 if len(self.ready) > self.capacity:
                     _, old = self.ready.popitem(last=False)
@@ -284,7 +345,9 @@ class Catalog:
 
 def install(tools, trace, tables, *, scope="private", awareness="live", full_results=True, result_trace=None,
             catalog_policy="relevant", catalog_k=DEFAULT_CATALOG_K, catalog_chars=DEFAULT_CATALOG_CHARS,
-            gold_enabled=False, preformat=False):
+            gold_enabled=False, preformat=False, agent_sql_timeout_s=None):
+    if agent_sql_timeout_s is not None and agent_sql_timeout_s <= 0:
+        raise ValueError("Agent SQL timeout must be positive")
     if catalog_policy not in ("recent", "relevant") or catalog_k < 1 or catalog_chars < 64:
         raise ValueError("Catalog requires a supported policy, k >= 1 and a character budget >= 64")
     original_call = tools.call
@@ -355,17 +418,21 @@ def install(tools, trace, tables, *, scope="private", awareness="live", full_res
             call_id=call["id"] if call else None,
         )
         primary = bool(call and call["name"] == "execute_sql" and sql == call["sql"])
+        if primary and agent_sql_timeout_s is not None:
+            timeout = agent_sql_timeout_s
         role = "agent_sql" if primary else ("tool_internal" if call else "grading")
-        key = (db, sql, max_rows)
         catalog = catalogs[task["worker"] if scope == "private" else 0]
         source = uuid.uuid4().hex
         metadata = call and call["name"] in ("list_tables", "describe_table")
-        reason = "disabled" if awareness == "off" else (eligible(sql, tables[db]) if primary else role)
+        reason, identity = ("disabled" if awareness == "off" else role), sql
+        if awareness != "off" and (primary or metadata):
+            reason, identity = _classify(sql, frozenset(tables[db]))
+        key = (db, identity, max_rows)
         if metadata and awareness != "off":
             reason = None
         if reason is None:
             admit = not (primary and task.get("gold_seed_task"))
-            outcome, entry = catalog.reserve(key, source, primary, task, admit=admit)
+            outcome, entry = catalog.reserve(key, source, primary, task, admit=admit, sql=sql)
         elif primary and gold_enabled and awareness != "off":
             outcome, entry = catalog.reserve(key, source, primary, task, gold_only=True)
             if outcome == "hit":
@@ -378,10 +445,14 @@ def install(tools, trace, tables, *, scope="private", awareness="live", full_res
             lookup=source,
             source=entry["source"] if entry else source,
             role=role,
+            timeout_s=timeout,
             db=db,
             sql=sql,
             outcome=outcome,
             bypass_reason=reason,
+            eligibility_policy="duckdb_snapshot_v2",
+            key_policy="duckdb_ast_v1",
+            matched_different_sql=outcome in ("hit", "coalesced") and entry["sql"] != sql,
         )
         if outcome in ("hit", "coalesced"):
             begin = time.monotonic_ns()
@@ -472,7 +543,9 @@ def install(tools, trace, tables, *, scope="private", awareness="live", full_res
         source = uuid.uuid4().hex
         rows, columns = prepared["rows"], prepared["columns"]
         catalog = catalogs[task["worker"] if scope == "private" else 0]
-        evicted = catalog.seed_gold((db, record["gold_sql"], tools.MAX_ROWS), source, task, columns, rows)
+        sql = record["gold_sql"]
+        _, identity = _classify(sql, frozenset(tables[db]))
+        evicted = catalog.seed_gold((db, identity, tools.MAX_ROWS), source, task, columns, rows, sql=sql)
         trace.emit("gold_cache_seed", task_id=task["task_id"], worker=task["worker"], db=db,
                    stream_index=task["stream_index"], qid=record["qid"], source=source,
                    sql=record["gold_sql"], columns=columns, row_count=len(rows), evicted=evicted)

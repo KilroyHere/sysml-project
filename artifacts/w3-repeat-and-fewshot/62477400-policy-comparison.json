@@ -1,0 +1,390 @@
+{
+  "arms": {
+    "control": {
+      "job": "62475218-truncated-canonical",
+      "drain_s": null,
+      "distinct_sets": 172,
+      "all": {
+        "terminal": 1000,
+        "answered": 982,
+        "correct": 248,
+        "statuses": {
+          "answered": 982,
+          "no_sql": 12,
+          "exception": 6
+        },
+        "median_answer_s": 122.52334991800001,
+        "mean_answer_s": 222.2610492559338,
+        "first_calls": 1000,
+        "first_prompt_tokens": 8869.827,
+        "first_uncached_tokens": 2068.147,
+        "first_hit_fraction": 0.7668334455677659
+      },
+      "common_window": {
+        "terminal": 762,
+        "answered": 748,
+        "correct": 223,
+        "statuses": {
+          "answered": 748,
+          "no_sql": 9,
+          "exception": 5
+        },
+        "median_answer_s": 61.930840191,
+        "mean_answer_s": 119.82991698783155,
+        "first_calls": 1000,
+        "first_prompt_tokens": 8869.827,
+        "first_uncached_tokens": 2068.147,
+        "first_hit_fraction": 0.7668334455677659
+      }
+    },
+    "admission": {
+      "job": "62477400-truncated-canonical-admission",
+      "drain_s": null,
+      "distinct_sets": 172,
+      "all": {
+        "terminal": 1000,
+        "answered": 983,
+        "correct": 226,
+        "statuses": {
+          "answered": 983,
+          "no_sql": 13,
+          "exception": 4
+        },
+        "median_answer_s": 146.558963394,
+        "mean_answer_s": 230.38943109703968,
+        "first_calls": 1000,
+        "first_prompt_tokens": 8869.827,
+        "first_uncached_tokens": 1927.539,
+        "first_hit_fraction": 0.7826858404340918
+      },
+      "common_window": {
+        "terminal": 687,
+        "answered": 678,
+        "correct": 192,
+        "statuses": {
+          "answered": 678,
+          "no_sql": 7,
+          "exception": 2
+        },
+        "median_answer_s": 62.523457483499996,
+        "mean_answer_s": 113.48844426709292,
+        "first_calls": 1000,
+        "first_prompt_tokens": 8869.827,
+        "first_uncached_tokens": 1927.539,
+        "first_hit_fraction": 0.7826858404340918
+      }
+    },
+    "substitute": {
+      "job": "62477400-truncated-canonical-substitute",
+      "drain_s": null,
+      "distinct_sets": 172,
+      "all": {
+        "terminal": 1000,
+        "answered": 984,
+        "correct": 229,
+        "statuses": {
+          "answered": 984,
+          "no_sql": 13,
+          "exception": 3
+        },
+        "median_answer_s": 95.49390969449999,
+        "mean_answer_s": 171.91500827802642,
+        "first_calls": 999,
+        "first_prompt_tokens": 8822.494494494495,
+        "first_uncached_tokens": 1437.2852852852852,
+        "first_hit_fraction": 0.8370885596831831
+      },
+      "common_window": {
+        "terminal": 805,
+        "answered": 796,
+        "correct": 220,
+        "statuses": {
+          "answered": 796,
+          "no_sql": 7,
+          "exception": 2
+        },
+        "median_answer_s": 60.3382242215,
+        "mean_answer_s": 103.46660682206281,
+        "first_calls": 999,
+        "first_prompt_tokens": 8822.494494494495,
+        "first_uncached_tokens": 1437.2852852852852,
+        "first_hit_fraction": 0.8370885596831831
+      }
+    }
+  },
+  "retention": {
+    "admission": {
+      "totals": {
+        "admissions": 98,
+        "decisions": 1000,
+        "known_resident": 337,
+        "audited_resident": 337,
+        "confirmed_full_hits": 337
+      },
+      "by_agent": {
+        "3": {
+          "admissions": 16,
+          "decisions": 300,
+          "known_resident": 111,
+          "audited_resident": 111,
+          "confirmed_full_hits": 111
+        },
+        "1": {
+          "admissions": 36,
+          "decisions": 243,
+          "known_resident": 62,
+          "audited_resident": 62,
+          "confirmed_full_hits": 62
+        },
+        "0": {
+          "admissions": 21,
+          "decisions": 265,
+          "known_resident": 76,
+          "audited_resident": 76,
+          "confirmed_full_hits": 76
+        },
+        "2": {
+          "admissions": 25,
+          "decisions": 192,
+          "known_resident": 88,
+          "audited_resident": 88,
+          "confirmed_full_hits": 88
+        }
+      },
+      "demotions": {
+        "3": 11,
+        "1": 27,
+        "0": 16,
+        "2": 15
+      },
+      "max_pinned_blocks": {
+        "3": 1705,
+        "1": 1698,
+        "0": 1704,
+        "2": 1706
+      },
+      "served_schema_sets": 181,
+      "substitution_gaps": null
+    },
+    "substitute": {
+      "totals": {
+        "admissions": 101,
+        "decisions": 1000,
+        "known_resident": 524,
+        "audited_resident": 523,
+        "confirmed_full_hits": 523,
+        "substituted": 171
+      },
+      "by_agent": {
+        "3": {
+          "admissions": 28,
+          "decisions": 224,
+          "known_resident": 125,
+          "audited_resident": 125,
+          "confirmed_full_hits": 125,
+          "substituted": 35
+        },
+        "1": {
+          "admissions": 32,
+          "decisions": 228,
+          "known_resident": 105,
+          "audited_resident": 105,
+          "confirmed_full_hits": 105,
+          "substituted": 26
+        },
+        "2": {
+          "admissions": 15,
+          "decisions": 297,
+          "known_resident": 163,
+          "audited_resident": 163,
+          "confirmed_full_hits": 163,
+          "substituted": 58
+        },
+        "0": {
+          "admissions": 26,
+          "decisions": 251,
+          "known_resident": 131,
+          "audited_resident": 130,
+          "confirmed_full_hits": 130,
+          "substituted": 52
+        }
+      },
+      "demotions": {
+        "3": 16,
+        "1": 20,
+        "2": 10,
+        "0": 20
+      },
+      "max_pinned_blocks": {
+        "3": 1701,
+        "1": 1707,
+        "2": 1705,
+        "0": 1696
+      },
+      "served_schema_sets": 158,
+      "substitution_gaps": {
+        "mean": 0.008582296775795563,
+        "median": 0.008372624715169271,
+        "p95": 0.017739613850911457,
+        "p99": 0.01977882782618205
+      }
+    }
+  },
+  "paired": {
+    "control_vs_admission": {
+      "n": 968,
+      "arms": {
+        "control": {
+          "latency": {
+            "mean": 220.73054484647727,
+            "median": 120.13680181800001,
+            "p95": 703.7816597682,
+            "p99": 937.3960091255607
+          },
+          "ttft": {
+            "mean": 3.5708106716964325,
+            "median": 0.5063537263336507,
+            "p95": 16.33441890103987,
+            "p99": 21.591143077071827
+          },
+          "tpot": {
+            "mean": 22.961457819809738,
+            "median": 15.900874677197148,
+            "p95": 63.908629513312405,
+            "p99": 77.73433792273032
+          },
+          "correct": 248
+        },
+        "admission": {
+          "latency": {
+            "mean": 228.8755309712975,
+            "median": 144.618502625,
+            "p95": 700.7950249564,
+            "p99": 894.77130145869
+          },
+          "ttft": {
+            "mean": 3.9862451608745935,
+            "median": 0.44004094390575554,
+            "p95": 24.827376763828926,
+            "p99": 32.33886614338566
+          },
+          "tpot": {
+            "mean": 21.448871681010463,
+            "median": 14.70925407100205,
+            "p95": 56.916107805554674,
+            "p99": 73.99666703559119
+          },
+          "correct": 226
+        }
+      },
+      "gained": 37,
+      "lost": 59
+    },
+    "admission_vs_substitute": {
+      "n": 971,
+      "arms": {
+        "admission": {
+          "latency": {
+            "mean": 227.28491589685788,
+            "median": 144.057981707,
+            "p95": 692.225033054,
+            "p99": 894.7468606719
+          },
+          "ttft": {
+            "mean": 3.8798122824611405,
+            "median": 0.4279101136295746,
+            "p95": 23.266626659577014,
+            "p99": 31.63049490355767
+          },
+          "tpot": {
+            "mean": 21.31856193231824,
+            "median": 14.668399021217619,
+            "p95": 56.5682352385992,
+            "p99": 73.95636784155806
+          },
+          "correct": 225
+        },
+        "substitute": {
+          "latency": {
+            "mean": 171.1618919479629,
+            "median": 93.191224758,
+            "p95": 571.757597932,
+            "p99": 795.5443918625
+          },
+          "ttft": {
+            "mean": 2.916186996007707,
+            "median": 0.31017305952263996,
+            "p95": 16.028746398291936,
+            "p99": 20.812795664426506
+          },
+          "tpot": {
+            "mean": 21.106971772646396,
+            "median": 15.074629363599088,
+            "p95": 57.62494044448893,
+            "p99": 72.12047199541907
+          },
+          "correct": 229
+        }
+      },
+      "gained": 41,
+      "lost": 38
+    },
+    "control_vs_substitute": {
+      "n": 968,
+      "arms": {
+        "control": {
+          "latency": {
+            "mean": 219.22380621043493,
+            "median": 119.180698769,
+            "p95": 703.0951053313,
+            "p99": 916.594441207241
+          },
+          "ttft": {
+            "mean": 3.4945742416751604,
+            "median": 0.4947485157215592,
+            "p95": 15.932275757956054,
+            "p99": 21.591143077071827
+          },
+          "tpot": {
+            "mean": 22.80933775756147,
+            "median": 15.861407615560793,
+            "p95": 63.860782597254385,
+            "p99": 77.73433792273032
+          },
+          "correct": 247
+        },
+        "substitute": {
+          "latency": {
+            "mean": 171.23899992155268,
+            "median": 93.1983478905,
+            "p95": 571.9879653415,
+            "p99": 795.5541943650501
+          },
+          "ttft": {
+            "mean": 2.9552760735537196,
+            "median": 0.3111880319290018,
+            "p95": 16.037174426986407,
+            "p99": 20.82224915319979
+          },
+          "tpot": {
+            "mean": 21.205915560542664,
+            "median": 15.107614913587234,
+            "p95": 57.63177756873509,
+            "p99": 72.14438016855136
+          },
+          "correct": 229
+        }
+      },
+      "gained": 35,
+      "lost": 54
+    }
+  },
+  "substituted_questions": {
+    "n": 171,
+    "correct": {
+      "control": 27,
+      "admission": 24,
+      "substitute": 16
+    }
+  }
+}

@@ -1,0 +1,21 @@
+```sql
+SELECT
+    sn.n_name AS supplier_nation,
+    cn.n_name AS customer_nation,
+    EXTRACT(YEAR FROM l.l_shipdate) AS ship_year,
+    SUM(l.l_extendedprice * (1 - l.l_discount)) AS revenue
+FROM lineitem AS l
+JOIN supplier AS s ON s.s_suppkey = l.l_suppkey
+JOIN nation AS sn ON sn.n_nationkey = s.s_nationkey
+JOIN orders AS o ON o.o_orderkey = l.l_orderkey
+JOIN customer AS c ON c.c_custkey = o.o_custkey
+JOIN nation AS cn ON cn.n_nationkey = c.c_nationkey
+WHERE l.l_shipdate >= DATE '1995-01-01'
+  AND l.l_shipdate < DATE '1997-01-01'
+  AND (
+      (sn.n_name = 'MOZAMBIQUE' AND cn.n_name = 'VIETNAM')
+      OR (sn.n_name = 'VIETNAM' AND cn.n_name = 'MOZAMBIQUE')
+  )
+GROUP BY 1, 2, 3
+ORDER BY 1, 2, 3;
+```

@@ -1,0 +1,26 @@
+```sql
+SELECT
+    AVG(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 0 AND 5) AS avg_list_price_0_5,
+    COUNT(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 0 AND 5) AS list_price_count_0_5,
+    COUNT(DISTINCT ss_list_price) FILTER (WHERE ss_quantity BETWEEN 0 AND 5) AS distinct_list_price_count_0_5,
+    AVG(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 6 AND 10) AS avg_list_price_6_10,
+    COUNT(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 6 AND 10) AS list_price_count_6_10,
+    COUNT(DISTINCT ss_list_price) FILTER (WHERE ss_quantity BETWEEN 6 AND 10) AS distinct_list_price_count_6_10,
+    AVG(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 11 AND 15) AS avg_list_price_11_15,
+    COUNT(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 11 AND 15) AS list_price_count_11_15,
+    COUNT(DISTINCT ss_list_price) FILTER (WHERE ss_quantity BETWEEN 11 AND 15) AS distinct_list_price_count_11_15,
+    AVG(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 16 AND 20) AS avg_list_price_16_20,
+    COUNT(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 16 AND 20) AS list_price_count_16_20,
+    COUNT(DISTINCT ss_list_price) FILTER (WHERE ss_quantity BETWEEN 16 AND 20) AS distinct_list_price_count_16_20,
+    AVG(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 21 AND 25) AS avg_list_price_21_25,
+    COUNT(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 21 AND 25) AS list_price_count_21_25,
+    COUNT(DISTINCT ss_list_price) FILTER (WHERE ss_quantity BETWEEN 21 AND 25) AS distinct_list_price_count_21_25,
+    AVG(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 26 AND 30) AS avg_list_price_26_30,
+    COUNT(ss_list_price) FILTER (WHERE ss_quantity BETWEEN 26 AND 30) AS list_price_count_26_30,
+    COUNT(DISTINCT ss_list_price) FILTER (WHERE ss_quantity BETWEEN 26 AND 30) AS distinct_list_price_count_26_30
+FROM store_sales
+WHERE ss_quantity BETWEEN 0 AND 30
+  AND (ss_list_price BETWEEN 55 AND 65
+       OR ss_coupon_amt BETWEEN 3322 AND 4322
+       OR ss_wholesale_cost BETWEEN 35 AND 55);
+```

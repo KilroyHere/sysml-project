@@ -1,0 +1,1 @@
+{"qid": "teacher-0007", "correct": true, "error": null, "sql": "SELECT SUM(l_extendedprice * l_discount) AS total\nFROM lineitem\nWHERE l_shipdate >= DATE '1997-01-01'\n  AND l_shipdate < DATE '1998-01-01'\n  AND l_quantity < 24\n  AND l_discount BETWEEN 0.04 AND 0.06;"}

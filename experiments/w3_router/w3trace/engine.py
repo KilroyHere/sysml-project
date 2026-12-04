@@ -189,3 +189,6 @@ def register():
 
     instrument_cache(SuffixDecodingCache)
     instrument(Scheduler, SuffixDecodingProposer, InputProcessor)
+    if os.environ.get("W3_DEMO_POLICY"):
+        from .admission import install
+        install(Scheduler, emit)

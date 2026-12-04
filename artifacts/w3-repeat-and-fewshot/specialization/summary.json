@@ -1,0 +1,66 @@
+{
+  "similarity": {
+    "totals": [
+      267,
+      221,
+      237,
+      275
+    ],
+    "peak": [
+      123,
+      123,
+      49,
+      120
+    ],
+    "last_active": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "combinations": 282,
+    "top10": 189,
+    "singletons": 110,
+    "combination": {
+      "accuracy": 0.532,
+      "seen": 0.774
+    },
+    "template": {
+      "accuracy": 0.536,
+      "seen": 0.96
+    },
+    "baseline": 0.278
+  },
+  "canonical": {
+    "totals": [
+      216,
+      245,
+      286,
+      253
+    ],
+    "peak": [
+      113,
+      108,
+      49,
+      113
+    ],
+    "last_active": [
+      15,
+      8,
+      0,
+      13
+    ],
+    "combinations": 282,
+    "top10": 189,
+    "singletons": 110,
+    "combination": {
+      "accuracy": 0.452,
+      "seen": 0.774
+    },
+    "template": {
+      "accuracy": 0.488,
+      "seen": 0.96
+    },
+    "baseline": 0.28
+  }
+}

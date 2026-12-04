@@ -1,0 +1,15 @@
+```sql
+SELECT
+    n.n_name AS country,
+    EXTRACT(YEAR FROM o.o_orderdate) AS year,
+    SUM(l.l_extendedprice * (1 - l.l_discount) - ps.ps_supplycost * l.l_quantity) AS profit
+FROM part AS p
+JOIN lineitem AS l ON l.l_partkey = p.p_partkey
+JOIN partsupp AS ps ON ps.ps_partkey = l.l_partkey AND ps.ps_suppkey = l.l_suppkey
+JOIN orders AS o ON o.o_orderkey = l.l_orderkey
+JOIN supplier AS s ON s.s_suppkey = l.l_suppkey
+JOIN nation AS n ON n.n_nationkey = s.s_nationkey
+WHERE regexp_matches(p.p_name, '\baquamarine\b')
+GROUP BY n.n_name, EXTRACT(YEAR FROM o.o_orderdate)
+ORDER BY country ASC, year DESC;
+```
