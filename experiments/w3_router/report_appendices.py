@@ -5,6 +5,7 @@ from io import BytesIO
 import base64
 import csv
 import subprocess
+from zipfile import ZipFile
 
 from docx import Document
 from docx.oxml.ns import qn
@@ -62,8 +63,14 @@ def add_table(doc, element):
         doc.add_paragraph().paragraph_format.space_after=Pt(0)
 
 
-def add_study(doc, source):
-    tree=html.fromstring(source.read_text(encoding="utf-8"))
+def add_study(doc, folder):
+    source = folder / "report.html"
+    if source.is_file():
+        markup = source.read_bytes()
+    else:
+        with ZipFile(next(folder.glob("*-analysis.zip"))) as archive:
+            markup = archive.read("report.html")
+    tree=html.fromstring(markup.decode("utf-8"))
     for element in tree.find("body"):
         if element.tag in ("h1","h2"):
             doc.add_heading(cell_text(element),1 if element.tag=="h1" else 2)
@@ -79,10 +86,10 @@ def add_study(doc, source):
 
 
 def append_studies(doc,root):
-    append_routing(doc,next((root/"w3-router-20261129-1k60").glob("*.docx")))
+    append_routing(doc,root/"w3-router-20261129-1k60"/"W3 semantic routing report.docx")
     for folder in ("gold-62262467","preformat-62262862"):
         doc.add_page_break()
-        add_study(doc,root/folder/"report.html")
+        add_study(doc,root/folder)
 
 
 if __name__=="__main__":
@@ -109,5 +116,5 @@ if __name__=="__main__":
     for folder in ("gold-62262467","preformat-62262862"):
         doc=Document()
         doc.sections[0].left_margin=doc.sections[0].right_margin=Inches(.9)
-        add_study(doc,root/folder/"report.html")
+        add_study(doc,root/folder)
         doc.save(root/folder/"report.docx")

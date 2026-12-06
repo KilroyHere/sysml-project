@@ -103,7 +103,7 @@ python analyze_preformat.py "$out/preformat"
 
 For interpretation use the generated tables and charts for the new IDs. The checked-in narrative reports describe the published runs. Input order and arrival seed are reproducible; concurrent tool completion, routing decisions and cache history can vary. Use matched question IDs for latency, all measured arrivals for accuracy and deadline success, and positions 101–1,000 for the primary gold-seeding comparison.
 
-To rebuild the **published reports** from the repository's bundled evidence, install `pandas numpy pillow python-docx lxml cairosvg` with a working Cairo runtime. Run `python experiments/w3_router/report_appendices.py` then `python experiments/w3_router/report_combined.py`. The Word documents can be exported as PDFs with Word or LibreOffice. The original routing figures, HTML reports, per-call and per-question tables, and archived reports remain in their respective artifact directories. Multi-gigabyte raw traces, generated databases and model weights are external inputs.
+To rebuild the **published reports** from the repository's bundled evidence, install `pandas numpy pillow python-docx lxml cairosvg` with a working Cairo runtime. Run `python experiments/w3_router/report_appendices.py` then `python experiments/w3_router/report_combined.py`. The Word documents can be exported as PDFs with Word or LibreOffice. The original routing figures, per-call and per-question tables, and archived reports remain in their respective artifact directories. Multi-gigabyte raw traces, generated databases and model weights are external inputs.
 
 ## December campaign replay guides
 

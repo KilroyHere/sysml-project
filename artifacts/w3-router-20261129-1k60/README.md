@@ -6,7 +6,6 @@ Both runs replayed the same 1,000 W3 questions at 60 arrivals per minute. Random
 
 - [Word report](W3%20semantic%20routing%20report.docx) covers the experiment, findings, limitations and all 17 comparative figures.
 - [Figure book](comparative-figures.pdf) contains the vector plots. The [figures directory](figures/) holds individual SVGs.
-- [Web report](report.html) includes the summary and a navigable figure index.
 - [Analysis tables](tables/) include 100-question cohorts, per-worker cohorts, matched questions, GPU telemetry in 30-second bins, template distributions and similarity by worker pair.
 - [Reduced data](comparison.json) contains the plot inputs, counts, paired summaries, engine join diagnostics and run settings.
 
