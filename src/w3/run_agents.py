@@ -47,6 +47,9 @@ class TurnHTTP:
         task["request_id"] = req
         fields = dict(task_id=task["task_id"], worker=task["worker"], turn=task["turn"], request_id=req)
         body = dict(json, request_id=req)
+        if "W3_THINKING" in os.environ:
+            body["chat_template_kwargs"] = dict(body.get("chat_template_kwargs") or {},
+                                                 enable_thinking=os.environ["W3_THINKING"] == "1")
         messages = body["messages"]
         if "demonstrations" in task:
             messages = [messages[0], *task["demonstrations"], *messages[1:]]
@@ -107,6 +110,10 @@ async def run(args, trace, result_trace):
     sys.path.insert(0, str(args.agent_dir.resolve()))
     import run_w as agent
 
+    if os.environ.get("W3_GRANITE_PROMPT") == "1":
+        from granite_final_prompt import LAST_TURN, system_prompt
+        agent.SYSTEM = system_prompt(agent.SYSTEM)
+        agent.LAST = LAST_TURN
     data, digest = load_work(args)
     fewshot = None
     if os.getenv("W3_FEWSHOT_ORDER"):
@@ -185,7 +192,7 @@ async def run(args, trace, result_trace):
     settings = dict(
         model=args.model,
         max_turns=15,
-        max_tokens=1024,
+        max_tokens=int(os.environ.get("W3_MAX_TOKENS", "1024")),
         brief_by_bench=briefs,
         brief_text="",
         brief_name="w3_compact",
@@ -259,6 +266,9 @@ async def run(args, trace, result_trace):
             state = dict(task_id=tid, stream_index=i, gold_seed_task=i < seed_count,
                          turn=0, worker=None, request_id=None, last_reply_ns=None,
                          question_terms=terms(record["question"]))
+            if args.scope == "task":
+                from sql_context import Catalog
+                state["session_catalog"] = Catalog(256, args.catalog_preformat)
             context = TURN.set(state)
             released = False
 
@@ -375,6 +385,12 @@ async def run(args, trace, result_trace):
             return status
 
         jobs = [asyncio.create_task(one(i, t)) for i, t in enumerate(data)]
+        drain = int(os.environ.get("W3_DRAIN_S", "0"))
+        if drain:
+            remaining = origin / 1e9 + offsets[-1] + drain - time.monotonic()
+            _, pending = await asyncio.wait(jobs, timeout=max(0, remaining))
+            for job in pending:
+                job.cancel()
         results = await asyncio.gather(*jobs, return_exceptions=True)
         if any(isinstance(x, Exception) for x in results) or all(
             not isinstance(x, str) or x.startswith(("exception", "llm_error")) for x in results
@@ -392,7 +408,7 @@ if __name__ == "__main__":
     p.add_argument("--assignment", choices=["semantic", "random"], default="semantic")
     p.add_argument("--assignment-seed", type=int, default=0)
     p.add_argument("--model", default="Qwen/Qwen3-8B")
-    p.add_argument("--scope", choices=["private", "shared"], default="private")
+    p.add_argument("--scope", choices=["private", "shared", "task"], default="private")
     p.add_argument("--awareness", choices=["off", "cached", "live"], default="live")
     p.add_argument("--catalog-policy", choices=["relevant", "recent"], default="relevant")
     p.add_argument("--catalog-delivery", choices=["dispatch", "tool", "vram"],

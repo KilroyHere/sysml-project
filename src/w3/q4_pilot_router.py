@@ -65,16 +65,19 @@ def main():
     p.add_argument("--port",type=int,default=9100)
     args = p.parse_args()
     trace = Trace(args.trace_dir,"router")
-    catalog_trace = Trace(args.trace_dir,"catalog-encoder")
+    separate = os.environ.get("W3_ENCODER_SCOPE", "routing") == "routing"
+    catalog_trace = Trace(args.trace_dir,"catalog-encoder") if separate else None
     routing = BatchEncoder(Q4(args.q4_dir),trace,args.embedding_batch)
-    catalog = BatchEncoder(MiniLM(args.model_dir),catalog_trace,args.embedding_batch)
-    router = PilotRouter(routing,args.seed,args.history_size,32,trace)
-    router.catalog = catalog
+    if separate:
+        router = PilotRouter(routing,args.seed,args.history_size,32,trace)
+        router.catalog = BatchEncoder(MiniLM(args.model_dir),catalog_trace,args.embedding_batch)
+    else:
+        router = Router(routing,args.seed,args.history_size,32,trace)
     trace.emit("router_config",model_dir=str(args.q4_dir),model_revision="36a6d64",
                model="Qwen3-Embedding-0.6B",precision="model_q4.onnx",encoder_input=Q4.prompt,
                max_tokens=256,max_batch=args.embedding_batch,seed=args.seed,history_size=args.history_size,
-               warmup=32,capacity_fraction=.30,catalog_encoder="MiniLM",
-               catalog_revision=(args.model_dir/"REVISION").read_text().strip())
+               warmup=32,capacity_fraction=.30,catalog_encoder="MiniLM" if separate else "Qwen-Q4",
+               catalog_revision=(args.model_dir/"REVISION").read_text().strip() if separate else "36a6d64")
     def stop(*_):
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM,stop)
@@ -86,9 +89,11 @@ def main():
         pass
     finally:
         routing.close()
-        catalog.close()
+        if separate:
+            router.catalog.close()
         trace.close()
-        catalog_trace.close()
+        if catalog_trace:
+            catalog_trace.close()
 
 
 if __name__ == "__main__":

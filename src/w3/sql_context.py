@@ -6,6 +6,7 @@ from contextvars import ContextVar
 from functools import lru_cache
 import hashlib
 import json
+import os
 import re
 import threading
 import time
@@ -354,6 +355,18 @@ def install(tools, trace, tables, *, scope="private", awareness="live", full_res
     result_trace = result_trace or trace
     catalogs = [Catalog(256, preformat) for _ in range(4)] if scope == "private" else [Catalog(1024, preformat)]
 
+    plain = os.environ.get("W3_SQL_POLICY") == "plain"
+    def classify(sql, names):
+        if plain:
+            from plain_select import eligible as eligible_plain
+            return eligible_plain(sql, names), sql
+        return _classify(sql, frozenset(names))
+
+    def catalog_for(task):
+        if scope == "task":
+            return task["session_catalog"]
+        return catalogs[task["worker"] if scope == "private" else 0]
+
     def execute(db, sql, timeout, max_rows, source, fields, full):
         start = time.perf_counter()
         con = timer = None
@@ -421,12 +434,12 @@ def install(tools, trace, tables, *, scope="private", awareness="live", full_res
         if primary and agent_sql_timeout_s is not None:
             timeout = agent_sql_timeout_s
         role = "agent_sql" if primary else ("tool_internal" if call else "grading")
-        catalog = catalogs[task["worker"] if scope == "private" else 0]
+        catalog = catalog_for(task)
         source = uuid.uuid4().hex
         metadata = call and call["name"] in ("list_tables", "describe_table")
         reason, identity = ("disabled" if awareness == "off" else role), sql
         if awareness != "off" and (primary or metadata):
-            reason, identity = _classify(sql, frozenset(tables[db]))
+            reason, identity = classify(sql, tables[db])
         key = (db, identity, max_rows)
         if metadata and awareness != "off":
             reason = None
@@ -450,8 +463,8 @@ def install(tools, trace, tables, *, scope="private", awareness="live", full_res
             sql=sql,
             outcome=outcome,
             bypass_reason=reason,
-            eligibility_policy="duckdb_snapshot_v2",
-            key_policy="duckdb_ast_v1",
+            eligibility_policy="plain_select" if plain else "duckdb_snapshot_v2",
+            key_policy="exact_sql" if plain else "duckdb_ast_v1",
             matched_different_sql=outcome in ("hit", "coalesced") and entry["sql"] != sql,
         )
         if outcome in ("hit", "coalesced"):
@@ -484,7 +497,7 @@ def install(tools, trace, tables, *, scope="private", awareness="live", full_res
         return result
 
     def retrieve(db, task, hints):
-        catalog = catalogs[task["worker"] if scope == "private" else 0]
+        catalog = catalog_for(task)
         return catalog.retrieve(db, task, hints, live=awareness == "live", policy=catalog_policy,
                                 k=catalog_k, max_chars=catalog_chars)
 
@@ -542,9 +555,9 @@ def install(tools, trace, tables, *, scope="private", awareness="live", full_res
     def seed(db, task, record, prepared):
         source = uuid.uuid4().hex
         rows, columns = prepared["rows"], prepared["columns"]
-        catalog = catalogs[task["worker"] if scope == "private" else 0]
+        catalog = catalog_for(task)
         sql = record["gold_sql"]
-        _, identity = _classify(sql, frozenset(tables[db]))
+        _, identity = classify(sql, tables[db])
         evicted = catalog.seed_gold((db, identity, tools.MAX_ROWS), source, task, columns, rows, sql=sql)
         trace.emit("gold_cache_seed", task_id=task["task_id"], worker=task["worker"], db=db,
                    stream_index=task["stream_index"], qid=record["qid"], source=source,

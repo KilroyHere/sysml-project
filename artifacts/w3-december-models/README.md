@@ -19,7 +19,7 @@ The team archive `runtime-and-driver-logs.tar.zst` preserves the Perlmutter laun
 | `reasoning-p2P1gI7Z` | Qwen and Granite 8B thinking runs. Arms are `qroute`, `qformat`, `qsub40`, `qsub60`, `gformat`, and `gsub` |
 | `qwen14-think-three` | Qwen 14B, 80 GB GPUs, reasoning, 90 s agent SQL timeout |
 
-For a replay, start with the [Perlmutter environment setup](../../experiments/w3_router/REPRODUCE.md). Extract the runtime and workload archives under your W3 scratch root. The frozen scripts record the original owner's paths. Map these to the corresponding model snapshots, runtime, reference traces and immutable databases in your account. The pilot-reference check compares database paths and modification times with the recorded reference, so a relocated installation needs a corresponding reference mapping. With that environment prepared, the 14B entry point is `bash qwen14-think-three/submit.sh qsub14`. For 8B reasoning use `bash reasoning-p2P1gI7Z/submit.sh qsub60` (or the matching arm). For independent Granite three-shot use `submit-gsub-retry.sh gsub` from that directory. The interactive jobs request four hours and release their allocation when the launcher exits.
+For a replay, start with the [Perlmutter environment setup](../../src/w3/REPRODUCE.md). Extract the runtime and workload archives under your W3 scratch root. The frozen scripts record the original owner's paths. Map these to the corresponding model snapshots, runtime, reference traces and immutable databases in your account. The pilot-reference check compares database paths and modification times with the recorded reference, so a relocated installation needs a corresponding reference mapping. With that environment prepared, the 14B entry point is `bash qwen14-think-three/submit.sh qsub14`. For 8B reasoning use `bash reasoning-p2P1gI7Z/submit.sh qsub60` (or the matching arm). For independent Granite three-shot use `submit-gsub-retry.sh gsub` from that directory. The interactive jobs request four hours and release their allocation when the launcher exits.
 
 ## Shared Perlmutter files
 
@@ -28,5 +28,5 @@ The project directory is `/global/cfs/cdirs/m4999/team19/shared/w3-router-pilot-
 From the shared subdirectory, run `sha256sum -c SHA256SUMS` to verify the fifteen archives. The [same manifest](SHA256SUMS) is versioned here. To regenerate the compact exports, extract the trace archives into one directory and run the following from your repo checkout using Python 3.11.
 
 ```sh
-python experiments/w3_router/export_december_runs.py output /path/to/extracted/traces/626* /path/to/extracted/traces/627*
+python src/w3/export_december_runs.py output /path/to/extracted/traces/626* /path/to/extracted/traces/627*
 ```

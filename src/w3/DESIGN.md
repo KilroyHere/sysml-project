@@ -1,6 +1,4 @@
-# Routed W3 SQL agents
-
-The [final experiment index](../../README.md#w3-sql-agent-experiments) links the measured runs. The [reproduction guide](REPRODUCE.md) covers setup, baseline controls and the subsequent model, workload and embedding experiments. The design notes below describe the original few-shot proposal.
+# W3 design notes and historical deployment
 
 ## Proposed experiment on verified few-shot traces
 

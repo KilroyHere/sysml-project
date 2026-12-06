@@ -1,4 +1,6 @@
-# Reproduce the four W3 runs
+# W3 historical reproduction guide
+
+For a new evaluation, follow the [common setup and profile commands](../../README.md#run-an-evaluation). The commands below document the original deployments.
 
 For historical runs, restore the corresponding [published runtime and per-arm settings](../../artifacts/w3-repeat-and-fewshot/published/README.md) before submission. This matters for the original plain-SELECT cache, the five-shot drain deadline, and the later admission and timeout arms. See [all eleven results](../../agent_summary.md).
 
@@ -26,7 +28,7 @@ From the root of this checkout, deploy the code to your own scratch. The upstrea
 export W3_CODE="$SCRATCH/w3-router/cpu-router"
 export CPU_ACCOUNT=m4999 GPU_ACCOUNT=m4999_g  # replace with your NERSC allocations
 mkdir -p "$W3_CODE"
-rsync -a --exclude='__pycache__' experiments/w3_router/ "$W3_CODE/"
+rsync -a --exclude='__pycache__' src/w3/ "$W3_CODE/"
 cd "$W3_CODE"
 bash setup.sh
 bash setup_agents.sh --model
@@ -103,7 +105,7 @@ python analyze_preformat.py "$out/preformat"
 
 For interpretation use the generated tables and charts for the new IDs. The checked-in narrative reports describe the published runs. Input order and arrival seed are reproducible; concurrent tool completion, routing decisions and cache history can vary. Use matched question IDs for latency, all measured arrivals for accuracy and deadline success, and positions 101–1,000 for the primary gold-seeding comparison.
 
-To rebuild the **published reports** from the repository's bundled evidence, install `pandas numpy pillow python-docx lxml cairosvg` with a working Cairo runtime. Run `python experiments/w3_router/report_appendices.py` then `python experiments/w3_router/report_combined.py`. The Word documents can be exported as PDFs with Word or LibreOffice. The original routing figures, per-call and per-question tables, and archived reports remain in their respective artifact directories. Multi-gigabyte raw traces, generated databases and model weights are external inputs.
+To rebuild the **published reports** from the repository's bundled evidence, install `pandas numpy pillow python-docx lxml cairosvg` with a working Cairo runtime. Run `python src/w3/report_appendices.py` then `python src/w3/report_combined.py`. The Word documents can be exported as PDFs with Word or LibreOffice. The original routing figures, per-call and per-question tables, and archived reports remain in their respective artifact directories. Multi-gigabyte raw traces, generated databases and model weights are external inputs.
 
 ## December campaign replay guides
 

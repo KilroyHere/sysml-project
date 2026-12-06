@@ -173,7 +173,12 @@ def install(scheduler, emit):
                     msg = json.loads(self.rfile.readline(65536))
                     op = msg.pop("op")
                     with lock:
-                        if op == "select":
+                        if op == "initialize_layouts":
+                            if state.counts or state.pending or state.resident:
+                                raise ValueError("Cannot replace layouts after admission has started")
+                            state.layouts = json.loads(Path(os.environ["W3_DEMO_LAYOUTS"]).read_bytes())["layouts"]
+                            reply = {"layouts": len(state.layouts)}
+                        elif op == "select":
                             reply = state.select(**msg)
                         elif op == "release":
                             state.release(msg["tid"])

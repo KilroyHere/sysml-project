@@ -10,7 +10,7 @@ try:
 except ModuleNotFoundError:
     if __name__ == "__main__":
         raise
-    raise unittest.SkipTest("The CPU router has a separate environment. See experiments/w3_router/setup.sh.")
+    raise unittest.SkipTest("The CPU router has a separate environment. See src/w3/setup.sh.")
 from router import MiniLM, Router, make_server
 
 

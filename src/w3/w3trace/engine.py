@@ -187,6 +187,9 @@ def register():
     from vllm.v1.spec_decode.suffix_decoding import SuffixDecodingProposer
     from arctic_inference.suffix_decoding import SuffixDecodingCache
 
+    if os.environ.get("W3_PUBLIC_LAYOUTS"):
+        from isolation import install as isolate_prefixes
+        isolate_prefixes()
     instrument_cache(SuffixDecodingCache)
     instrument(Scheduler, SuffixDecodingProposer, InputProcessor)
     if os.environ.get("W3_DEMO_POLICY"):

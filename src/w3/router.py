@@ -176,6 +176,12 @@ class Router:
                 # Dot product is linear. Do not normalize the mean: that changes the routing policy.
                 scores = ((self.profile_sums @ vector) / [len(h) for h in self.history]).tolist()
                 ranked = sorted(order, key=lambda i: (-scores[i], self.load[i]))
+            complexity = {}
+            if os.environ.get("W3_POOL") == "mixed":
+                from complexity import estimate
+                score, cues, tier = estimate(question)
+                ranked = [i for i in ranked if (i >= 2) == (tier == "granite")]
+                complexity = dict(complexity_score=score, cues=cues, tier=tier)
             score_ns = time.monotonic_ns() - score_start
             total_after = sum(self.load) + 1
             cap = 3 * total_after // 10  # largest integer count at or below 30%
@@ -202,7 +208,7 @@ class Router:
                 history.append(vector)
                 self.profile_sums[worker] += vector
                 self.profile_ids[worker].append(route)
-            decision = dict(task_id=task_id, route=route, worker=worker, ranked=ranked, similarities=scores,
+            decision = dict(**complexity, task_id=task_id, route=route, worker=worker, ranked=ranked, similarities=scores,
                             active_before=before, active_after=self.load.copy(), capacity=cap,
                             reason=reason, phase="warmup" if warming else "specialized", reused_assignment=False,
                             profile_score_ns=score_ns,

@@ -6,7 +6,7 @@ Job `62757962` served the first 1,000 questions of W3's seed-0 mixed stream at 6
 
 ## Replaying the published job
 
-Use the [W3 runtime setup](../../experiments/w3_router/REPRODUCE.md) and the [December dependencies](../w3-december-models/README.md). The [frozen runtime](runtime.tar.zst) contains the exact run scripts. Extract it under `$SCRATCH/w3-router`. For a fresh checkout, connect `q4-all-1k/qsub60/env`, `model` and `versions.txt` to the corresponding CPU-router environment, historical MiniLM reference metadata and version manifest. The historical reference check reads MiniLM's revision file. Qwen Q4 performs all three embedding operations. Set `q4-all-1k/qwen.path` to the local Qwen3-8B snapshot and map database and trace paths as described in the base setup.
+Use the [W3 runtime setup](../../src/w3/REPRODUCE.md) and the [December dependencies](../w3-december-models/README.md). The [frozen runtime](runtime.tar.zst) contains the exact run scripts. Extract it under `$SCRATCH/w3-router`. For a fresh checkout, connect `q4-all-1k/qsub60/env`, `model` and `versions.txt` to the corresponding CPU-router environment, historical MiniLM reference metadata and version manifest. The historical reference check reads MiniLM's revision file. Qwen Q4 performs all three embedding operations. Set `q4-all-1k/qwen.path` to the local Qwen3-8B snapshot and map database and trace paths as described in the base setup.
 
 The team archive is `/global/cfs/cdirs/m4999/team19/shared/w3-router-pilot-1k/runs-20261206-q4`. Copy or link its `qwen-q4` directory to `$SCRATCH/w3-router/encoder-comparison/qwen-q4`. It contains the exact ONNX weights and tokenizer. The archive also contains the full raw trace in `62757962.tar.zst`. From the shared archive directory, run `sha256sum -c SHA256SUMS` to verify all inputs and outputs against the [published manifest](SHA256SUMS).
 
@@ -20,4 +20,4 @@ salloc -A m4999_g -q interactive -C 'gpu&hbm40g' -N1 -n1 -c128 \
   srun -N1 -n1 -c128 --gpus-per-node=4 --cpu-bind=none bash ./one.sh qsub60
 ```
 
-The entry point regenerates teacher rankings, initializes the token layouts on the four live workers and checks their reasoning responses before opening the arrival stream. The allocation exits with the experiment. The [deployment script](../../experiments/w3_router/deploy_full_q4.py) records how the final lane was derived from the prior router-only runtime.
+The entry point regenerates teacher rankings, initializes the token layouts on the four live workers and checks their reasoning responses before opening the arrival stream. The allocation exits with the experiment. The [deployment script](../../src/w3/deploy_full_q4.py) records how the final lane was derived from the prior router-only runtime.

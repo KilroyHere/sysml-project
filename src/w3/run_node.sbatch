@@ -43,6 +43,8 @@ case "$assignment" in
     *) echo "W3_ASSIGNMENT must be semantic or random"; exit 2 ;;
 esac
 code=${W3_CODE:-$base/cpu-router}
+cpu=${W3_ROUTER_HOME:-$code}
+served=${W3_SERVED_MODEL:-Qwen/Qwen3-8B}
 data=${W3_DB_ROOT:-$SCRATCH/dbkv}
 w3=${W3_DATA:-/global/cfs/cdirs/m4999/team19/ap2568/dbkv-data/w3}
 stream=${W3_STREAM:-$w3/streams/w3_mix_s0.jsonl}
@@ -55,7 +57,7 @@ for f in "$model/config.json" "$stream" "$w3/brief_tpch_compact.txt" "$w3/brief_
     [[ -s $f ]] || { echo "Missing $f"; exit 1; }
 done
 if [[ ${1:-} == --check-only ]]; then exit 0; fi
-out=$base/traces/${SLURM_JOB_ID:?}
+out=$base/traces/${SLURM_JOB_ID:?}${W3_PROFILE:+-$W3_PROFILE}
 if [[ -n ${W3_FEWSHOT_ORDER:-} ]]; then
     case "$W3_FEWSHOT_ORDER" in similarity|canonical) ;; *) exit 2 ;; esac
     case "${W3_FEWSHOT_CONTENT:?}" in full|truncated|compact) ;; *) exit 2 ;; esac
@@ -63,13 +65,19 @@ if [[ -n ${W3_FEWSHOT_ORDER:-} ]]; then
 fi
 if [[ -n ${W3_DEMO_POLICY:-} ]]; then
     case "$W3_DEMO_POLICY" in admission|substitute) ;; *) exit 2 ;; esac
-    [[ ${W3_FEWSHOT_K:-5} == 3 && ${W3_FEWSHOT_ORDER:-} == canonical && -s "$W3_DEMO_LAYOUTS" ]]
+    [[ ${W3_FEWSHOT_K:-5} == 3 && ${W3_FEWSHOT_ORDER:-} == canonical && ( -s ${W3_DEMO_LAYOUTS:-} || ${W3_BUILD_LAYOUTS:-0} == 1 ) ]]
     out="$out-$W3_DEMO_POLICY"
 fi
 mkdir -p "$(dirname "$out")"
 mkdir "$out"
+if [[ -n ${W3_PROFILE_CONFIG:-} ]]; then printf '%s\n' "$W3_PROFILE_CONFIG" > "$out/profile.json"; fi
 if [[ -n ${W3_DEMO_POLICY:-} ]]; then
-    cp "$W3_DEMO_LAYOUTS" "$out/token-layouts.json"
+    if [[ ${W3_BUILD_LAYOUTS:-0} == 1 ]]; then
+        echo '{"block_tokens":16,"layouts":{}}' > "$out/token-layouts.json"
+        export W3_DEMO_IPC=$(mktemp -d "${TMPDIR:-/tmp}/w3-demo.XXXXXXXX")
+    else
+        cp "$W3_DEMO_LAYOUTS" "$out/token-layouts.json"
+    fi
     export W3_DEMO_LAYOUTS="$out/token-layouts.json"
 fi
 export W3_TRACE_DIR="$out" HF_HOME=$SCRATCH/huggingface HF_HUB_OFFLINE=1
@@ -87,12 +95,16 @@ fi
 [[ -r "$python_headers/Python.h" ]] || { echo "Missing Python headers in $python_headers" >&2; exit 1; }
 export CPATH="$python_headers${CPATH:+:$CPATH}"
 python -m pip freeze > "$out/agent-versions.txt"
-cp "$code/versions.txt" "$out/router-versions.txt"
+cp "$cpu/versions.txt" "$out/router-versions.txt"
 cp "$code"/{router,encoder,run_agents,sql_context,prepare_gold}.py "$out/"
 if [[ -n ${W3_FEWSHOT_ORDER:-} ]]; then
     cp "$code/fewshot.py" "$W3_FEWSHOT_PLAN" "$W3_FEWSHOT_BANK" "$out/"
     export W3_FEWSHOT_PLAN="$out/$(basename "$W3_FEWSHOT_PLAN")"
     export W3_FEWSHOT_BANK="$out/$(basename "$W3_FEWSHOT_BANK")"
+fi
+cp "$code"/{plain_select,granite_final_prompt,q4_pilot_router}.py "$out/"
+if [[ -n ${W3_POOL:-} ]]; then
+    cp "$code"/split_pool/{check_pool,complexity,isolation,proxy}.py "$out/"
 fi
 cp -r "$code/w3trace" "$out/"
 mkdir "$out/agent"
@@ -107,29 +119,47 @@ pids=()
 cleanup() {
     for pid in "${pids[@]}"; do kill -TERM -- "-$pid" 2>/dev/null || true; done
     for pid in "${pids[@]}"; do wait "$pid" 2>/dev/null || true; done
+    if [[ ${W3_BUILD_LAYOUTS:-0} == 1 ]]; then rmdir "$W3_DEMO_IPC" 2>/dev/null || true; fi
 }
 trap cleanup EXIT
 setsid nvidia-smi --query-gpu=timestamp,uuid,utilization.gpu,utilization.memory,memory.used,power.draw,clocks.sm \
     --format=csv,nounits --loop=1 > "$out/gpu-samples.csv" 2> "$out/gpu-sampler.log" &
 pids+=("$!")
-setsid "$code/env/bin/python" "$out/router.py" --model-dir "$code/model" --trace-dir "$out" \
+router_script=router.py
+if [[ ${W3_ENCODER_SCOPE:-minilm} != minilm ]]; then
+    router_script=q4_pilot_router.py
+    cpu_args+=(--q4-dir "${W3_Q4_DIR:?}")
+fi
+setsid "$cpu/env/bin/python" "$out/$router_script" --model-dir "$cpu/model" --trace-dir "$out" \
     --embedding-batch "${W3_BATCH:-16}" "${cpu_args[@]}" > "$out/$cpu_log" 2>&1 &
 pids+=("$!")
 urls=()
-for i in 0 1 2 3; do
-    port=$((9120+i))
-    urls+=("http://127.0.0.1:$port")
-    printf '%s\t%s\t%s\n' "$i" "${gpus[i]}" "$port" >> "$out/workers.tsv"
-    CUDA_VISIBLE_DEVICES=${gpus[i]} W3_WORKER=$i setsid "$VIRTUAL_ENV/bin/python" "$VIRTUAL_ENV/bin/vllm" serve "$model" \
-        --served-model-name Qwen/Qwen3-8B --port "$port" --host 127.0.0.1 --tensor-parallel-size 1 \
-        --max-model-len 32768 --gpu-memory-utilization 0.90 --seed 0 --enable-prefix-caching \
-        --enable-per-request-metrics --enable-prompt-tokens-details --enable-auto-tool-choice \
-        --tool-call-parser hermes --no-async-scheduling \
-        --speculative-config '{"method":"suffix","num_speculative_tokens":24}' > "$out/server-$i.log" 2>&1 &
-    pids+=("$!")
-done
+if [[ -n ${W3_POOL:-} ]]; then
+    source "$code/split_pool/launch_backends.sh"
+else
+    parser_args=(--tool-call-parser hermes)
+    if [[ $served == ibm-granite/* ]]; then
+        parser_args=(--tool-call-parser qwen3_coder)
+        if [[ ${W3_THINKING:-0} == 1 ]]; then parser_args+=(--reasoning-parser granite_thinking_parser); fi
+    elif [[ ${W3_THINKING:-0} == 1 ]]; then
+        parser_args+=(--reasoning-parser qwen3)
+    fi
+    for i in 0 1 2 3; do
+        port=$((9120+i))
+        urls+=("http://127.0.0.1:$port")
+        printf '%s\t%s\t%s\n' "$i" "${gpus[i]}" "$port" >> "$out/workers.tsv"
+        CUDA_VISIBLE_DEVICES=${gpus[i]} W3_WORKER=$i setsid "$VIRTUAL_ENV/bin/python" "$VIRTUAL_ENV/bin/vllm" serve "$model" \
+            --served-model-name "$served" --port "$port" --host 127.0.0.1 --tensor-parallel-size 1 \
+            --max-model-len 32768 --gpu-memory-utilization 0.90 --seed 0 --enable-prefix-caching \
+            --enable-per-request-metrics --enable-prompt-tokens-details --enable-auto-tool-choice \
+            "${parser_args[@]}" --no-async-scheduling \
+            --speculative-config '{"method":"suffix","num_speculative_tokens":24}' > "$out/server-$i.log" 2>&1 &
+        pids+=("$!")
+    done
+    physical_urls=("${urls[@]}")
+fi
 deadline=$((SECONDS+1500))
-for endpoint in http://127.0.0.1:9100/status "${urls[@]/%//health}"; do
+for endpoint in http://127.0.0.1:9100/status "${physical_urls[@]/%//health}"; do
     until curl -fsS --max-time 2 "$endpoint" >/dev/null 2>&1; do
         for pid in "${pids[@]}"; do kill -0 "$pid" || { echo "Startup failed; see $out"; exit 1; }; done
         (( SECONDS < deadline )) || { echo "Startup timed out"; exit 1; }
@@ -140,7 +170,9 @@ if [[ ${W3_CATALOG_DELIVERY:-tool} == vram ]]; then
     # CUDA ordinals in the driver must match the UUID ordering of the four vLLM endpoints.
     export CUDA_VISIBLE_DEVICES="$(IFS=,; echo "${gpus[*]}")"
 fi
-python "$out/run_agents.py" --agent-dir "$out/agent" --stream "$stream" --brief-dir "$w3" \
+if [[ ${W3_BUILD_LAYOUTS:-0} == 1 ]]; then python "$code/build_layouts.py"; fi
+if [[ -n ${W3_POOL:-} ]]; then python "$out/check_pool.py"; fi
+python "$out/run_agents.py" --model "$served" --agent-dir "$out/agent" --stream "$stream" --brief-dir "$w3" \
     --db-root "$data" --trace-dir "$out" --urls "${urls[@]}" --n "${W3_N:-1000}" --rate "${W3_RATE:-60}" \
     --assignment "$assignment" --assignment-seed "$assignment_seed" --seed "${W3_SEED:-0}" \
     --scope "${W3_SQL_SCOPE:-private}" --awareness "${W3_AWARENESS:-live}" --results "${W3_RESULTS:-full}" \
