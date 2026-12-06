@@ -1,0 +1,27 @@
+{
+  "run": "62717505-truncated-canonical-substitute",
+  "answers": 1000,
+  "correct": 414,
+  "median_s": 33.5302928985,
+  "mean_s": 40.947304273712,
+  "p90_s": 79.0274578586,
+  "p95_s": 103.9171794087,
+  "p99_s": 134.97827477148,
+  "first_prefill_pct": 89.32979789629249,
+  "all_prefill_pct": 89.32979789629249,
+  "db_hit_pct": null,
+  "suffix_accept_pct": 36.251733961248576,
+  "accepted_per_100_reported_output": 56.488171526519885,
+  "catalog_task_pct": 0.0,
+  "accuracy_pct": 41.4,
+  "engine_flush_markers": 8,
+  "arm": "qsub14",
+  "reasoning": true,
+  "max_output_tokens": 8192,
+  "verified_requests": 1000,
+  "reply_finish_reasons": {
+    "stop": 1000
+  },
+  "deadline_answers": 1000,
+  "deadline_median_s": 33.5302928985
+}

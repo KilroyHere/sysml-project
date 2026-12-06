@@ -1,0 +1,4 @@
+# Team-only copies are distributed through the documented CFS archive.
+*.tar.zst
+results/*.csv.gz
+results/audits/

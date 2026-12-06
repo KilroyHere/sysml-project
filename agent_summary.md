@@ -1,14 +1,14 @@
 # Agent-aware SQL serving on Perlmutter
 
-This is the experiment record for the Cornell team’s four-worker W3 pilot. CPU preformatting with semantic routing produced the lowest median time to final SQL (9.3 s). Three canonical demonstrations with ordinary prefix-cache management produced the highest execution accuracy (248/1,000), at a median of 122.5 s. Protecting frequent prefixes and substituting similar resident examples raised first-turn prefix reuse and shortened latency relative to the three-example control, with 19 fewer correct answers. Each reported arm represents one workload replay.
+This is the experiment record for the Cornell team’s four-worker W3 pilot. CPU preformatting with semantic routing produced the lowest median time to final SQL (9.3 s). In the original non-thinking Qwen3-8B series, three canonical demonstrations with ordinary prefix-cache management produced the highest execution accuracy (248/1,000), at a median of 122.5 s. Protecting frequent prefixes and substituting similar resident examples raised first-turn prefix reuse and shortened latency relative to the three-example control, with 19 fewer correct answers. Each reported arm represents one workload replay.
 
 ## Workload and measurement
 
-All eleven completed arms replayed the first 1,000 questions from Aryan’s seed-0 mixed W3 stream at 60 Poisson arrivals/minute. An instance is one parameterized SQL query on one database. A template is the family that generates such instances. Multiple questions can express the same instance. The database files are immutable TPC-H SF10, TPC-H SF100, and TPC-DS SF10 snapshots. The separate 3,000-task repeat-factor variants and the 20 held-out teachers are workload assets. All timing and accuracy measurements below use the 1,000-task pilot.
+The original eleven completed arms replayed the first 1,000 questions from Aryan’s seed-0 mixed W3 stream at 60 Poisson arrivals/minute. An instance is one parameterized SQL query on one database. A template is the family that generates such instances. Multiple questions can express the same instance. The database files are immutable TPC-H SF10, TPC-H SF100, and TPC-DS SF10 snapshots. The separate 3,000-task repeat-factor variants and the 20 held-out teachers are workload assets. All timing and accuracy measurements below use the 1,000-task pilot.
 
-Each of four A100-40GB GPUs ran an independent Qwen3-8B vLLM worker capable of serving several tasks concurrently. An assignment pins the whole conversation to one worker. Workers have private prefix KV, suffix histories, SQL result caches and catalogs. The live agent has a 32,768-token context, a 1,024-token per-reply allowance and up to 15 assistant replies. Tools include schema inspection, table samples, SQL execution and retrieval of earlier SQL. A shared 32-worker CPU pool services tools and grading. Grading compares query results to the reference, so a different SQL spelling can earn full credit.
+In the original series, each of four A100-40GB GPUs ran an independent Qwen3-8B vLLM worker capable of serving several tasks concurrently. An assignment pins the whole conversation to one worker. Workers have private prefix KV, suffix histories, SQL result caches and catalogs. The live agent has a 32,768-token context, a 1,024-token per-reply allowance and up to 15 assistant replies. Tools include schema inspection, table samples, SQL execution and retrieval of earlier SQL. A shared 32-worker CPU pool services tools and grading. Grading compares query results to the reference, so a different SQL spelling can earn full credit.
 
-Latency runs from recorded arrival to final reply for tasks producing SQL. Accuracy counts all 1,000 submissions, including unanswered tasks as incorrect. A task’s grading time falls outside its latency, though grading competes with other tasks for CPU resources. The original four arms and the five-shot arms used a 180-second drain deadline. Unfinished tasks are absent from latency percentiles. All three-shot arms waited for completion.
+Latency runs from recorded arrival to final reply for tasks producing SQL. Accuracy counts all 1,000 submissions, including unanswered tasks as incorrect. A task’s grading time falls outside its latency, though grading competes with other tasks for CPU resources. The original four arms and the five-shot arms used a 180-second drain deadline. Unfinished tasks are absent from latency percentiles. The original three-shot arms used no benchmark drain deadline. Later Granite jobs still faced a four-hour Slurm wall-time limit.
 
 ## Results across runs
 
@@ -102,6 +102,37 @@ The final arm increased the agent SQL timeout from 60 to 90 s while retaining a 
 
 [Combined cached-SQL experiment](artifacts/w3-repeat-and-fewshot/62554329-combined-cache-results.json) · [60 vs. 90 seconds](artifacts/w3-repeat-and-fewshot/62560805-timeout90-results.json)
 
+## 6. December model, reasoning and load experiments
+
+The team replayed the same 1,000 W3 questions in twelve additional arms. Nine finished the workload. The initial Granite pilot was interrupted for a prompt revision, and two Granite reasoning runs reached Slurm's four-hour wall-time limit. A thirteenth trace directory records the independent Granite tokenizer bootstrap. It contains no benchmark tasks. Each three-shot arm used canonical ordering with frequency-based prefix admission and substitution. The table uses 60 tasks/min unless labeled 40/min.
+
+The first five rows used thinking disabled with 1,024 output tokens per reply. The remaining seven enabled thinking with 8,192 tokens per reply. The 8B models used four 40 GB A100s and Qwen3-14B used four 80 GB A100s. Accuracy here counts a correct grade only when the agent produced final SQL. Latency covers answered tasks from arrival to final reply and excludes grading.
+
+| Model and arm | Job | Finished / answered | Correct SQL / 1,000 | Median (s) |
+|---|---:|---:|---:|---:|
+| Granite 8B, initial prompt, interrupted | 62672731 | 443 / 116 | 58 | 100.3 |
+| Qwen 8B, 3-shot, 40/min, broader cache | 62672784 | 1000 / 977 | 218 | 51.0 |
+| Granite 8B, revised prompt, 0-shot | 62674754 | 1000 / 758 | 155 | 814.4 |
+| Granite 8B, revised prompt, 3-shot | 62674754 | 1000 / 845 | 321 | 657.8 |
+| Qwen 8B, 3-shot, 40/min, original cache | 62675726 | 1000 / 983 | 228 | 38.7 |
+| Qwen 8B, semantic routing | 62677205 | 1000 / 998 | 243 | 382.8 |
+| Qwen 8B, preformatted SQL catalog | 62678917 | 1000 / 1000 | 226 | 328.7 |
+| Granite 8B, 0-shot, timeout | 62681833 | 960 / 685 | 356 | 3,092.6 |
+| Qwen 8B, 3-shot, 40/min | 62682403 | 1000 / 1000 | 370 | 24.8 |
+| Qwen 8B, 3-shot, 60/min | 62683660 | 1000 / 999 | 346 | 37.3 |
+| Granite 8B, 3-shot, timeout | 62692534 | 863 / 829 | 433 | 2,192.4 |
+| Qwen 14B, 3-shot, 80 GB GPUs | 62717505 | 1000 / 1000 | 414 | 33.5 |
+
+**Qwen and the effect of demonstrations.** At 60/min with thinking enabled, three-shot Qwen3-8B produced 346 correct answers versus 226 for the zero-shot preformatted catalog. Median latency fell from 328.7 to 37.3 seconds, and tool calls fell from 2,202 to 149. At 40/min, the ordinary-cache three-shot comparison went from 228 to 370 correct and from 38.7 to 24.8 seconds median with thinking and the larger output allowance. These two settings changed together. The separate 40/min broader-cache control used a 90-second agent SQL timeout and returned 218 correct.
+
+**Qwen3-14B.** All 1,000 answers arrived in one reply each. Tools were available and the agent made zero calls. It produced 414 correct SQL answers versus 346 for Qwen3-8B at 60/min. Median latency improved from 37.3 to 33.5 seconds, while p95 increased from 95.7 to 103.9 seconds. First-turn prefix reuse reached 89.33%, and 36.25% of valid suffix proposals were accepted. Every protected prefix hit in the audit (601/601), and 169 tasks received a substitute combination. DB result-cache hit rate is undefined with zero lookups. The GPU memory tier, model, and broker settings differed between these runs.
+
+**Granite.** The revised final-answer prompt produced 155 correct final SQL answers in the non-thinking zero-shot run and 321 in the three-shot run. With thinking enabled, those counts rose to 356 and 433 by the allocation cutoff. The three-shot reasoning run took 36.5 minutes median among its 829 answered tasks, with 137 tasks unfinished. Granite delivered 19 more correct answers than Qwen3-14B by cutoff, at about 65 times the observed median latency. Completion order makes these partial latency distributions particularly sensitive to censoring.
+
+**Counting corrections.** The final zero-shot Granite reasoning trace contains 960 terminal task records, compared with 959 outcome lines in the live console count. Four terminal records flagged correct had no final SQL. The non-thinking revised three-shot trace contains 322 correct flags and 321 correct final SQL answers. Both counts are preserved in the exports.
+
+[December metrics and location of the per-question archive](artifacts/w3-december-models/README.md)
+
 ## Reproduction and data locations
 
 Download [the raw trace release](https://github.com/MadBonzz/sysml-project/releases/tag/w3-perlmutter-results-2026-12-04) for call-level, token-level and GPU analysis. Each zstd-compressed tar archive contains one run directory’s contents. Its name matches the run column of the metrics CSV. The [archive manifest](artifacts/w3-consolidated/raw-assets.json) lists the filename, byte length and SHA-256 in that order. The release includes the interrupted staging pilot as a separate archive.
@@ -114,4 +145,4 @@ Download [the raw trace release](https://github.com/MadBonzz/sysml-project/relea
 
 ## Interpretation
 
-These runs address different objectives. For low median latency the strongest measured arm was semantic routing with the preformatted live catalog. For highest observed execution accuracy it was the three-example canonical control. For understanding the tradeoff, compare shared-deadline completions, latency on matched question IDs, SQL work and prefix hits together. Question-level pairing controls workload identity, but concurrency changes completion order and therefore which cache entries are visible. Multiple replay seeds or repeated schedules would be needed to estimate run-to-run variance. A suffix proposal frequency or position cutoff remains an untested idea.
+These runs address different objectives. For low median latency the strongest measured arm was semantic routing with the preformatted live catalog. Within the original eleven arms, the three-example canonical control produced the most correct answers. The December follow-ups below compare larger models, thinking mode and longer outputs. For understanding the tradeoff, compare shared-deadline completions, latency on matched question IDs, SQL work and prefix hits together. Question-level pairing controls workload identity, but concurrency changes completion order and therefore which cache entries are visible. Multiple replay seeds or repeated schedules would be needed to estimate run-to-run variance. A suffix proposal frequency or position cutoff remains an untested idea.

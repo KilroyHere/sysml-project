@@ -2,7 +2,7 @@
 
 ## W3 SQL agent experiments
 
-The [experiment record](agent_summary.md) and [PDF edition](artifacts/w3-consolidated/agent_summary.pdf) cover all eleven completed Perlmutter arms, including few-shot demonstrations, prefix admission and substitution, broader SQL caching, and the 90-second timeout. See the [full metric table](artifacts/w3-consolidated/all-methods.csv), [per-arm replay guide](artifacts/w3-repeat-and-fewshot/published/README.md) and [raw trace release](https://github.com/MadBonzz/sysml-project/releases/tag/w3-perlmutter-results-2026-12-04).
+The [experiment record](agent_summary.md) and [PDF edition](artifacts/w3-consolidated/agent_summary.pdf) cover the original eleven completed arms and twelve December follow-ups on Qwen3-8B, Granite 4.2-8B and Qwen3-14B. The [December results and replay files](artifacts/w3-december-models/README.md) include aggregate metrics for completed and partial runs and directions to the question-level outcomes, frozen launchers and workload inputs on team storage. For the original series, see the [metric table](artifacts/w3-consolidated/all-methods.csv), [per-arm replay guide](artifacts/w3-repeat-and-fewshot/published/README.md) and [raw trace release](https://github.com/MadBonzz/sysml-project/releases/tag/w3-perlmutter-results-2026-12-04).
 
 The W3 study compares uniform random assignment, load-aware semantic routing, gold-seeded SQL caches and CPU-preformatted cache entries on four A100 workers. The [complete 30-page report](artifacts/w3-consolidated/W3%20SQL%20agent%20experiments.pdf) includes all 17 original routing figures and both follow-up analyses. An [editable Word copy](artifacts/w3-consolidated/W3%20SQL%20agent%20experiments.docx) is also available.
 

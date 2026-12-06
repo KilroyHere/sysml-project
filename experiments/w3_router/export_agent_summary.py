@@ -41,7 +41,7 @@ def export():
             story.append(Paragraph(inline(block[2:]), styles["Title"]))
         elif block.startswith("## "):
             title = block[3:]
-            if title.startswith(("Cache and", "2.", "3.", "4.", "5.", "Reproduction")):
+            if title.startswith(("Results across", "Cache and", "2.", "3.", "4.", "5.", "6.", "Reproduction")):
                 story.append(PageBreak())
             story.append(Paragraph(inline(title), styles["Heading2"]))
         elif block.startswith("|"):
