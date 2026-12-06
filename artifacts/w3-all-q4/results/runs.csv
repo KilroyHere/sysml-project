@@ -1,0 +1,2 @@
+run,model,rate,thinking,max_tokens,arrivals,finished,answered,correct_final_sql,correct_flags,median_s,mean_s,p90_s,p95_s,p99_s,first_prefill_pct,all_prefill_pct,db_hits,db_lookups,catalog_tasks,tool_calls,output_tokens
+62757962-truncated-canonical-substitute,Qwen/Qwen3-8B,60.0,True,8192,1000,1000,1000,335,335,41.6663772665,52.875192191179,104.8122584524,137.26739081800002,197.71255297790998,86.52534208996802,87.30305738215624,0,18,33,83,1706661

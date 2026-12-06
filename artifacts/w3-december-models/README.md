@@ -1,5 +1,7 @@
 # W3 model experiments, December 4–5, 2026
 
+The [campaign-wide question metrics](../w3-task-outcomes/metrics/) include these twelve arms, with an explicit row for each unfinished arrival.
+
 [The experiment summary](../../agent_summary.md) identifies the model, cache policy and status of each replay. [runs.csv](results/runs.csv) gives one row per workload. The twelve compressed question CSVs in the team archive under `results/` each contain all 1,000 arrivals, keyed by the original W3 question ID. Match on `qid` to compare the same questions. The two arms under job 62674754 used the same allocation and have separate trace directories. Job 62692534 also created a tokenizer setup directory before the three-shot workload.
 
 The accuracy numerator `correct_final_sql` requires both an answered status and a correct grade. `correct_flags` counts all positive grader flags. Latency covers arrival to final reply for answered tasks, in seconds. Blank latency means no observed final SQL. For partial runs, per-task reply and token counts include work logged before termination. Prefix hit rates are token weighted. Divide `db_hits` by `db_lookups` only when the denominator is positive. The [14B audit metrics](qsub14-metrics.json) include accepted suffix tokens and all eight flush markers.

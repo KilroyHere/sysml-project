@@ -1,5 +1,7 @@
 # W3 expanded streams, encoder and GPU serving pilots
 
+The [versioned workloads](workloads/) contain gzip copies of the exact three 3,000-task streams and their demonstration plans. Decompress a file with `gzip -dc` to reproduce the original bytes. Use the shared-path stream copies below when reading from the team databases.
+
 The team archive is `/global/cfs/cdirs/m4999/team19/shared/w3-router-pilot-1k/runs-20261206`. From this directory, run `sha256sum -c SHA256SUMS` to verify the release. [Run results and interpretation](../../agent_summary.md)
 
 * `workloads/w3_repeat{2,4,8}.jsonl` preserve the exact inputs used on Perlmutter. Use their `-shared.jsonl` counterparts to read the databases directly from the common workspace. Only the database path field changes. `workloads/plan{2,4,8}.json` contain the example-selection plans. The [stream inventory](streams.json) records the original hashes and family counts. The three DuckDB snapshots and their checksum manifest are one directory above the archive.

@@ -2,7 +2,14 @@
 
 ## W3 SQL agent experiments
 
-The [experiment record](agent_summary.md) and [PDF edition](artifacts/w3-consolidated/agent_summary.pdf) cover the original eleven completed arms and twelve December follow-ups on Qwen3-8B, Granite 4.2-8B and Qwen3-14B. The [December results and replay files](artifacts/w3-december-models/README.md) include aggregate metrics for completed and partial runs and directions to the question-level outcomes, frozen launchers and workload inputs on team storage. For the original series, see the [metric table](artifacts/w3-consolidated/all-methods.csv), [per-arm replay guide](artifacts/w3-repeat-and-fewshot/published/README.md) and [raw trace release](https://github.com/MadBonzz/sysml-project/releases/tag/w3-perlmutter-results-2026-12-04).
+The [experiment record](agent_summary.md) and [PDF edition](artifacts/w3-consolidated/agent_summary.pdf) cover the Perlmutter campaign through December 6. The [cross-run index](artifacts/w3-task-outcomes/index.csv) includes all 33 runs with recorded arrivals, including interrupted and failed runs. The [per-question metrics and generated SQL](artifacts/w3-task-outcomes/metrics/) cover 42,337 arrivals across replays.
+
+| Experiment series | Results and reproduction files |
+|---|---|
+| Random versus semantic routing, gold seeding, cache preformatting, few-shot ordering, frequency admission, substitution, SQL eligibility and timeouts | [Comparison table](artifacts/w3-consolidated/all-methods.csv), [frozen replay settings](artifacts/w3-repeat-and-fewshot/published/README.md), [original raw trace release](https://github.com/MadBonzz/sysml-project/releases/tag/w3-perlmutter-results-2026-12-04) |
+| Qwen3-8B, Qwen3-14B and Granite 4.2-8B, thinking modes and arrival rates | [December model results](artifacts/w3-december-models/README.md) |
+| Expanded 3,000-task repeat factors, CPU encoders, mixed-model routing, split prefill and decode | [Results and archive guide](artifacts/w3-december-repeat/README.md), [exact streams and rankings](artifacts/w3-december-repeat/workloads/), [offline encoder comparison](artifacts/w3-encoder-comparison/) |
+| Qwen Q4 across routing, SQL retrieval and demonstration selection | [Final results, model hashes and replay](artifacts/w3-all-q4/README.md) |
 
 The W3 study compares uniform random assignment, load-aware semantic routing, gold-seeded SQL caches and CPU-preformatted cache entries on four A100 workers. The [complete 30-page report](artifacts/w3-consolidated/W3%20SQL%20agent%20experiments.pdf) includes all 17 original routing figures and both follow-up analyses. An [editable Word copy](artifacts/w3-consolidated/W3%20SQL%20agent%20experiments.docx) is also available.
 

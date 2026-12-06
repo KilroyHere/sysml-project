@@ -1,5 +1,7 @@
 # Routed W3 SQL agents
 
+The [final experiment index](../../README.md#w3-sql-agent-experiments) links the measured runs. The [reproduction guide](REPRODUCE.md) covers setup, baseline controls and the subsequent model, workload and embedding experiments. The design notes below describe the original few-shot proposal.
+
 ## Proposed experiment on verified few-shot traces
 
 Build a fixed bank of 20 question–SQL demonstrations from a disjoint calibration workload. Have a stronger model solve them using the deployed agent's tools. Execute its SQL and verify the answers against calibration references. Preserve the observable tool calls, bounded tool outputs and final SQL. Embed the example questions and retrieve five by cosine similarity. Use a frozen order for the selected examples and place them before the current question, after the stable instructions and schema context.

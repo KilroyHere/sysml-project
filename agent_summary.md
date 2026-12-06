@@ -156,7 +156,21 @@ The complexity gate sent 957 questions to Qwen (371 correct) and 43 to Granite (
 
 [Run metrics and per-question exports](artifacts/w3-december-repeat/results/) include mean, median, p90, p95, p99, prefix reuse, SQL cache hits, tool calls and generated tokens. The [archive guide](artifacts/w3-december-repeat/README.md) locates the raw traces, launch inputs and team-accessible streams.
 
+## Final embedding comparison on the original 1,000 questions
+
+All three runs served Qwen3-8B with thinking enabled and three canonical demonstrations at 60 tasks/min. Job 62741900 changed the assignment vector alone. Job 62757962 reused the same 1,024-dimensional Qwen Q4 question vector for routing and SQL-catalog scoring, and ranked the 20 demonstrations with Qwen Q4. It prepared rankings for 776 distinct incoming question texts and initialized 171 benchmark-specific demonstration prefixes on each worker. The 8,192-token reply limit, frequency admission and substitution policy remained enabled.
+
+| Embedding scope | Job | Correct / submitted | Median / p95 (s) | First-turn prefix hit |
+|---|---:|---:|---:|---:|
+| MiniLM throughout | 62683660 | 346 / 1,000 | 37.3 / 95.7 | 83.51% |
+| Qwen Q4 for routing | 62741900 | 320 / 1,000 | 40.7 / 118.2 | 84.20% |
+| Qwen Q4 throughout | 62757962 | 335 / 1,000 | 41.7 / 137.3 | 86.53% |
+
+All 1,000 tasks in the final run returned SQL. Mean arrival-to-final-reply time was 52.9 s, p90 was 104.8 s and p99 was 197.7 s. Agents made 83 tool calls, 33 tasks consulted the SQL catalog, and none of the 18 executed SQL lookups hit the result cache. Extending Q4 to both retrieval paths recovered 15 correct answers relative to routing alone. MiniLM delivered 11 more correct answers than the all-Q4 run and finished sooner at every reported latency percentile. These are single replays, and the two retrieval paths changed together. [Final task results, selection plan and replay](artifacts/w3-all-q4/README.md)
+
 ## Reproduction and data locations
+
+The [cross-run inventory](artifacts/w3-task-outcomes/index.csv) covers all 42,337 recorded arrivals from 33 runs. Each run has a [per-question metrics and final-SQL file](artifacts/w3-task-outcomes/metrics/). The [data dictionary](artifacts/w3-task-outcomes/README.md) explains how to retrieve generated SQL, turn records and grading outcomes on team storage. Launches that ended before receiving a benchmark question are accounted for separately in their Slurm manifests.
 
 Download [the raw trace release](https://github.com/MadBonzz/sysml-project/releases/tag/w3-perlmutter-results-2026-12-04) for call-level, token-level and GPU analysis. Each zstd-compressed tar archive contains one run directory’s contents. Its name matches the run column of the metrics CSV. The [archive manifest](artifacts/w3-consolidated/raw-assets.json) lists the filename, byte length and SHA-256 in that order. The release includes the interrupted staging pilot as a separate archive.
 
@@ -168,4 +182,4 @@ Download [the raw trace release](https://github.com/MadBonzz/sysml-project/relea
 
 ## Interpretation
 
-These runs address different objectives. For low median latency the strongest measured arm was semantic routing with the preformatted live catalog. Within the original eleven arms, the three-example canonical control produced the most correct answers. The December follow-ups below compare larger models, thinking mode and longer outputs. For understanding the tradeoff, compare shared-deadline completions, latency on matched question IDs, SQL work and prefix hits together. Question-level pairing controls workload identity, but concurrency changes completion order and therefore which cache entries are visible. Multiple replay seeds or repeated schedules would be needed to estimate run-to-run variance. A suffix proposal frequency or position cutoff remains an untested idea.
+These runs address different objectives. For low median latency the strongest measured arm was semantic routing with the preformatted live catalog. Within the original eleven arms, the three-example canonical control produced the most correct answers. The December follow-ups compare larger models, thinking mode and longer outputs. For understanding the tradeoff, compare shared-deadline completions, latency on matched question IDs, SQL work and prefix hits together. Question-level pairing controls workload identity, but concurrency changes completion order and therefore which cache entries are visible. Multiple replay seeds or repeated schedules would be needed to estimate run-to-run variance. A suffix proposal frequency or position cutoff remains an untested idea.
