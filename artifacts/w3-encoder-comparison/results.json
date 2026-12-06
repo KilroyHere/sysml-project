@@ -1,0 +1,154 @@
+{
+  "platform": "Perlmutter CPU, 16 Slurm CPUs per process, ONNX Runtime CPU",
+  "token_limit": 256,
+  "batch_size": 16,
+  "singleton_sample": 64,
+  "pilot": [
+    {
+      "model": "minilm",
+      "distinct": 785,
+      "batch_seconds": 7.739161411067471,
+      "onnx_bytes": 90405214,
+      "singleton_median_ms": 5.848275031894445,
+      "singleton_p95_ms": 8.911921095568685,
+      "counts": {
+        "rephrasing": 528,
+        "rephrasing@1": 97,
+        "rephrasing@5": 342,
+        "family": 771,
+        "family@1": 699,
+        "family@5": 729
+      }
+    },
+    {
+      "model": "bge-small",
+      "distinct": 785,
+      "batch_seconds": 14.08713714312762,
+      "onnx_bytes": 133093490,
+      "singleton_median_ms": 11.570095433853567,
+      "singleton_p95_ms": 17.46647158870473,
+      "counts": {
+        "rephrasing": 528,
+        "rephrasing@1": 68,
+        "rephrasing@5": 327,
+        "family": 771,
+        "family@1": 700,
+        "family@5": 738
+      }
+    },
+    {
+      "model": "mpnet",
+      "distinct": 785,
+      "batch_seconds": 40.97029994009063,
+      "onnx_bytes": 435826548,
+      "singleton_median_ms": 30.45225504320115,
+      "singleton_p95_ms": 44.46350233629345,
+      "counts": {
+        "rephrasing": 528,
+        "rephrasing@1": 51,
+        "rephrasing@5": 281,
+        "family": 771,
+        "family@1": 684,
+        "family@5": 722
+      }
+    },
+    {
+      "model": "e5",
+      "distinct": 785,
+      "batch_seconds": 41.07681738212705,
+      "onnx_bytes": 435811516,
+      "singleton_median_ms": 36.105792969465256,
+      "singleton_p95_ms": 57.29517022846263,
+      "counts": {
+        "rephrasing": 528,
+        "rephrasing@1": 80,
+        "rephrasing@5": 379,
+        "family": 771,
+        "family@1": 707,
+        "family@5": 741
+      }
+    },
+    {
+      "model": "bge-base",
+      "distinct": 785,
+      "batch_seconds": 40.222689896821976,
+      "onnx_bytes": 435811539,
+      "singleton_median_ms": 33.28979550860822,
+      "singleton_p95_ms": 49.9061854672618,
+      "counts": {
+        "rephrasing": 528,
+        "rephrasing@1": 80,
+        "rephrasing@5": 359,
+        "family": 771,
+        "family@1": 706,
+        "family@5": 738
+      }
+    },
+    {
+      "model": "qwen",
+      "distinct": 785,
+      "batch_seconds": 169.82772513199598,
+      "onnx_bytes": 613527539,
+      "singleton_median_ms": 95.35522945225239,
+      "singleton_p95_ms": 142.94380602659658,
+      "counts": {
+        "rephrasing": 528,
+        "rephrasing@1": 136,
+        "rephrasing@5": 482,
+        "family": 771,
+        "family@1": 732,
+        "family@5": 758
+      }
+    }
+  ],
+  "expanded_repeat2_first1000": [
+    {
+      "model": "minilm",
+      "distinct": 947,
+      "batch_seconds": 7.709063151036389,
+      "onnx_bytes": 90405214,
+      "singleton_median_ms": 5.211879994021729,
+      "singleton_p95_ms": 9.094856149749825,
+      "counts": {
+        "rephrasing": 232,
+        "rephrasing@1": 59,
+        "rephrasing@5": 162,
+        "family": 942,
+        "family@1": 857,
+        "family@5": 901
+      }
+    },
+    {
+      "model": "e5",
+      "distinct": 947,
+      "batch_seconds": 43.869775218947325,
+      "onnx_bytes": 435811516,
+      "singleton_median_ms": 28.215258003911003,
+      "singleton_p95_ms": 42.82286968664265,
+      "counts": {
+        "rephrasing": 232,
+        "rephrasing@1": 78,
+        "rephrasing@5": 180,
+        "family": 942,
+        "family@1": 863,
+        "family@5": 905
+      }
+    },
+    {
+      "model": "qwen",
+      "distinct": 947,
+      "batch_seconds": 195.258130047936,
+      "onnx_bytes": 613527539,
+      "singleton_median_ms": 89.47896189056337,
+      "singleton_p95_ms": 140.7174908206798,
+      "counts": {
+        "rephrasing": 232,
+        "rephrasing@1": 101,
+        "rephrasing@5": 210,
+        "family": 942,
+        "family@1": 894,
+        "family@5": 936
+      }
+    }
+  ]
+}

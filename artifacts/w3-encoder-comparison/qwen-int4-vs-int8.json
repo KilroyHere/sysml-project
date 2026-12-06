@@ -1,0 +1,79 @@
+{
+  "job": 62734252,
+  "slurm_cpus_per_process": 16,
+  "singleton_sample": 64,
+  "rows": [
+    {
+      "model": "qwen",
+      "distinct": 785,
+      "batch_seconds": 157.14079406415112,
+      "onnx_bytes": 613527539,
+      "singleton_median_ms": 98.47729606553912,
+      "singleton_p95_ms": 142.47300355928016,
+      "counts": {
+        "rephrasing": 528,
+        "rephrasing@1": 136,
+        "rephrasing@5": 482,
+        "family": 771,
+        "family@1": 732,
+        "family@5": 758
+      },
+      "workload": "pilot",
+      "precision": "int8"
+    },
+    {
+      "model": "qwen",
+      "distinct": 785,
+      "batch_seconds": 270.4959299569018,
+      "onnx_bytes": 914121462,
+      "singleton_median_ms": 173.5855711158365,
+      "singleton_p95_ms": 258.75266230432317,
+      "counts": {
+        "rephrasing": 528,
+        "rephrasing@1": 135,
+        "rephrasing@5": 489,
+        "family": 771,
+        "family@1": 735,
+        "family@5": 765
+      },
+      "workload": "pilot",
+      "precision": "q4"
+    },
+    {
+      "model": "qwen",
+      "distinct": 947,
+      "batch_seconds": 185.57255031098612,
+      "onnx_bytes": 613527539,
+      "singleton_median_ms": 88.4403355885297,
+      "singleton_p95_ms": 140.50215048482642,
+      "counts": {
+        "rephrasing": 232,
+        "rephrasing@1": 101,
+        "rephrasing@5": 210,
+        "family": 942,
+        "family@1": 894,
+        "family@5": 936
+      },
+      "workload": "expanded_repeat2_first1000",
+      "precision": "int8"
+    },
+    {
+      "model": "qwen",
+      "distinct": 947,
+      "batch_seconds": 312.786322287051,
+      "onnx_bytes": 914121462,
+      "singleton_median_ms": 159.009356983006,
+      "singleton_p95_ms": 255.3803263697773,
+      "counts": {
+        "rephrasing": 232,
+        "rephrasing@1": 101,
+        "rephrasing@5": 223,
+        "family": 942,
+        "family@1": 908,
+        "family@5": 932
+      },
+      "workload": "expanded_repeat2_first1000",
+      "precision": "q4"
+    }
+  ]
+}

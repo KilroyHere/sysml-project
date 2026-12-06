@@ -4,7 +4,7 @@ This is the experiment record for the Cornell team’s four-worker W3 pilot. CPU
 
 ## Workload and measurement
 
-The original eleven completed arms replayed the first 1,000 questions from Aryan’s seed-0 mixed W3 stream at 60 Poisson arrivals/minute. An instance is one parameterized SQL query on one database. A template is the family that generates such instances. Multiple questions can express the same instance. The database files are immutable TPC-H SF10, TPC-H SF100, and TPC-DS SF10 snapshots. The separate 3,000-task repeat-factor variants and the 20 held-out teachers are workload assets. All timing and accuracy measurements below use the 1,000-task pilot.
+The original eleven completed arms replayed the first 1,000 questions from Aryan’s seed-0 mixed W3 stream at 60 Poisson arrivals/minute. An instance is one parameterized SQL query on one database. A template is the family that generates such instances. Multiple questions can express the same instance. The database files are immutable TPC-H SF10, TPC-H SF100, and TPC-DS SF10 snapshots. The separate 3,000-task repeat-factor variants and the 20 held-out teachers are workload assets. The expanded-workload section reports 3,000-task measurements. All other sections use the 1,000-task pilot.
 
 In the original series, each of four A100-40GB GPUs ran an independent Qwen3-8B vLLM worker capable of serving several tasks concurrently. An assignment pins the whole conversation to one worker. Workers have private prefix KV, suffix histories, SQL result caches and catalogs. The live agent has a 32,768-token context, a 1,024-token per-reply allowance and up to 15 assistant replies. Tools include schema inspection, table samples, SQL execution and retrieval of earlier SQL. A shared 32-worker CPU pool services tools and grading. Grading compares query results to the reference, so a different SQL spelling can earn full credit.
 
@@ -133,6 +133,29 @@ The first five rows used thinking disabled with 1,024 output tokens per reply. T
 
 [December metrics and location of the per-question archive](artifacts/w3-december-models/README.md)
 
+## Expanded workloads and serving pilots, December 5–6
+
+Each expanded stream contains 3,000 arrivals at 60 tasks/min across 138 SQL families. Repeat factors 2, 4 and 8 use 1,500, 750 and 375 distinct parameterized instances. The database snapshots are identical across runs. The three 1,000-task pilots below replay the original workload. All eight measured arms enabled thinking with an 8,192-token reply allowance.
+
+| Model and workload | Slurm job | Answered / submitted | Correct SQL | Median / p95 (s) |
+|---|---:|---:|---:|---:|
+| Qwen3-8B, 2× | 62734030 | 2,999 / 3,000 | 1,425 (47.5%) | 22.6 / 72.6 |
+| Qwen3-8B, 4× | 62736782 | 3,000 / 3,000 | 1,386 (46.2%) | 22.1 / 75.5 |
+| Qwen3-8B, 8× | 62740019 | 3,000 / 3,000 | 1,366 (45.5%) | 23.2 / 78.0 |
+| Qwen3-14B, 2× | 62733724 | 3,000 / 3,000 | 1,561 (52.0%) | 23.1 / 80.9 |
+| Qwen3-14B, 4×, failed | 62736056 | 1,499 / 3,000 | 1,109 (37.0%) | 1,063.0 / 1,732.6 |
+| Qwen3-8B, Q4 question encoder | 62741900 | 999 / 1,000 | 320 (32.0%) | 40.7 / 118.2 |
+| Two Qwen and two Granite workers | 62743865 | 987 / 1,000 | 377 (37.7%) | 294.1 / 762.8 |
+| Qwen, two prefill and two decode GPUs | 62743935 | 1,000 / 1,000 | 358 (35.8%) | 296.0 / 681.4 |
+
+Accuracy uses all submitted tasks. Latency covers answered tasks from arrival to final model reply. Qwen3-8B's median stayed within 1.1 seconds across the three repeat factors. First-turn prefix hit rates were 85.3%, 85.6% and 84.9%. Higher repetition did not improve either metric in these streams. The set of instances also changes. On the same 2× stream, the 14B arm returned 136 more correct answers than the 8B arm. The 14B 4× arm recorded 1,501 exceptions. Its latency is conditional on the surviving answers. The 14B 8× allocation was canceled after 52 seconds before any task trace. Two initial 2× attempts also ended before the workload.
+
+The CPU encoder comparison found the same instance among the top five for 342 of 528 eligible pilot questions with MiniLM, 482 with Qwen INT8 and 489 with Qwen Q4. Median singleton encoding took 5.8, 98.5 and 173.6 ms respectively in the recorded CPU tests. In the live Q4 pilot Qwen3-8B delivered 320 correct answers at 40.7 s median, compared with 346 at 37.3 s in the earlier MiniLM run. Improving offline retrieval did not translate into higher end-to-end accuracy in this replay. [Offline encoder results](artifacts/w3-encoder-comparison/)
+
+The complexity gate sent 957 questions to Qwen (371 correct) and 43 to Granite (6 correct, 13 without final SQL). On those same 43 questions the split Qwen run got 3 correct. The split run's median stage times across 1,134 handoffs, including four startup probes, were 15.2 s for prefill and 207.4 s for decode. Both intervals include waiting. Both pilots used task-private SQL catalogs and disabled cross-task suffix reuse and demonstration substitution. Prior four-replica runs therefore differ in cache policy as well as topology.
+
+[Run metrics and per-question exports](artifacts/w3-december-repeat/results/) include mean, median, p90, p95, p99, prefix reuse, SQL cache hits, tool calls and generated tokens. The [archive guide](artifacts/w3-december-repeat/README.md) locates the raw traces, launch inputs and team-accessible streams.
+
 ## Reproduction and data locations
 
 Download [the raw trace release](https://github.com/MadBonzz/sysml-project/releases/tag/w3-perlmutter-results-2026-12-04) for call-level, token-level and GPU analysis. Each zstd-compressed tar archive contains one run directory’s contents. Its name matches the run column of the metrics CSV. The [archive manifest](artifacts/w3-consolidated/raw-assets.json) lists the filename, byte length and SHA-256 in that order. The release includes the interrupted staging pilot as a separate archive.
@@ -141,7 +164,7 @@ Download [the raw trace release](https://github.com/MadBonzz/sysml-project/relea
 * Aryan’s original W3 bank, full streams and schemas are under `/global/cfs/cdirs/m4999/team19/ap2568/dbkv-data/w3/`. The reference full stream is `streams/w3_mix_s0.jsonl`, SHA-256 `88898f95cd68dc5506b979056e0a88d23bd8ab61f014375b8a5f08fb08f75490`. Historical launch checks use the full stream and select the first 1,000. The extracted pilot and path-rewritten pilot have different file hashes.
 * Recorded runs reside under `/pscratch/sd/s/sj945/w3-router/traces/<run>`. The CSV’s run column distinguishes arms sharing a Slurm ID. Scratch is subject to retention policies. Source snapshots and launch provenance are in the published runtime bundle. The editable agent, router, broker and reducers live in [the experiment directory](experiments/w3_router/).
 * [Setup and original arm commands](experiments/w3_router/REPRODUCE.md) cover the environment, reference checks, DB placement and report regeneration. For later arms use the frozen per-run settings described in [the published input and runtime inventory](artifacts/w3-repeat-and-fewshot/published/). Start with four fresh workers and identical data, model, rate and timeout settings when comparing arms. Do not substitute the latest broker for the historical plain-SELECT control.
-* [Alternative workloads](artifacts/w3-repeat-and-fewshot/summary.json) use 1,500 instances repeated twice and 375 instances repeated eight times. They change workload repeatability without requiring new physical databases. Neither is a measured 3,000-task GPU result in this report.
+* [Alternative workloads](artifacts/w3-repeat-and-fewshot/summary.json) use 1,500 instances repeated twice and 375 instances repeated eight times. They change workload repeatability without requiring new physical databases. The expanded-workload section uses the later 138-family streams.
 
 ## Interpretation
 
